@@ -34,11 +34,11 @@ export async function loadKit(admin) {
   return { React, renderToStaticMarkup, PortalTop, Hero, PortalSection, HouseNode };
 }
 
-/** What is still hand-written: the needs and offers shown while none is published, and the joining section. */
-const EXAMPLE_ASKS = [
-  { who: 'ReFi Barcelona', kind: 'need', title: 'Facilitators for a bioregional funding round in the Penedès, spring 2027', reply: 'reply on refibcn.cat' },
-  { who: 'ReFi DAO', kind: 'offer', title: 'Round design and Gitcoin operations, from four local-node rounds', reply: 'ask on refidao.com' },
-  { who: 'Regen Coordination', kind: 'need', title: 'A host for the Knowledge Commons WG’s spring in-person', reply: 'ask in its forum' },
+/** What is still hand-written: the needs and offers shown while none is published (invented, and so are the organisations), and the joining section. */
+export const EXAMPLE_ASKS = [
+  { who: 'Riverbend Seed Library', kind: 'need', title: 'Cold storage for 40 kg of seed over the winter', reply: 'reply to the library' },
+  { who: 'Valley Commons', kind: 'offer', title: 'A shared cold room, two shelves free until March', reply: 'ask the commons' },
+  { who: 'Hillside Tool Co-op', kind: 'need', title: 'A spring workshop for its members', reply: 'reply to the co-op' },
 ];
 
 export function renderPage(kit, model) {
@@ -178,7 +178,7 @@ export function renderPage(kit, model) {
             realAsks.length
               ? h('ul', { className: 'portal-ledger' }, realAsks)
               : h(F, null,
-                h('p', { className: 'portal-card-p nx-quiet nx-gap' }, 'No organisation publishes needs or offers yet: the two record types stay drafts until they are designed with Weave. The rows below show what one would look like.'),
+                h('p', { className: 'portal-card-p nx-quiet nx-gap' }, 'No organisation publishes needs or offers yet: the two record types stay drafts until they are designed with Weave. The rows below show what one would look like; the organisations in them are invented.'),
                 h('ul', { className: 'portal-ledger' }, exampleAsks))),
           h(PortalSection, { id: 'know', no: '03', name: 'What they know', lead: knowLead },
             model.topics.length

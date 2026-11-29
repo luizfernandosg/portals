@@ -44,3 +44,22 @@ test('the mock-up shows the same three rows, in its source and in its built page
   assert.ok(!realWords().some((w) => asks.toLowerCase().includes(w)));
   for (const text of [source, page]) assert.match(text, /The organisations named in needs and offers are invented\./);
 });
+
+test('the window’s mock-up is of the same invented organisations, and gives no real one a need or an offer', () => {
+  const mockup = read('explorations/window-mockup/index.html');
+  for (const a of EXAMPLE_ASKS) assert.ok(mockup.includes(a.who), a.who);
+  const asks = [...mockup.matchAll(/<div class="side-[no]">.*/g)].map((m) => m[0].toLowerCase());
+  assert.equal(asks.length, 4);
+  assert.deepEqual(asks.filter((x) => realWords().some((w) => x.includes(w))).length, 0);
+});
+
+test('the window’s mock-up says its records are read from a test account, on each of them, and calls none a publisher’s own', () => {
+  const mockup = read('explorations/window-mockup/index.html');
+  assert.match(mockup, /The knowledge records are real: read from the local index, which reads a test account of ReFi DAO's commons\./);
+  assert.match(mockup, /Real records, read from a test account\./);
+  assert.match(mockup, /\(ReFi DAO, from a test account, 1,607;/);
+  const rows = mockup.split('\n').filter((l) => l.includes('<div class="row"><div><span class="kind">'));
+  assert.ok(rows.length >= 5, String(rows.length));
+  for (const r of rows) assert.ok(r.includes('ReFi DAO, from a test account'), r);
+  assert.doesNotMatch(mockup, /real publisher|own account|ReFi DAO commons/i);
+});

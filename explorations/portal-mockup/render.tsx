@@ -97,9 +97,9 @@ const orgs: Org[] = [
 ]
 
 const asks: { who: string; kind: 'Need' | 'Offer'; title: string; reply: string }[] = [
-  { who: 'ReFi Barcelona', kind: 'Need', title: 'Facilitators for a bioregional funding round in the Penedès, spring 2027', reply: 'reply on refibcn.cat' },
-  { who: 'ReFi DAO', kind: 'Offer', title: 'Round design and Gitcoin operations, from four local-node rounds', reply: 'ask on refidao.com' },
-  { who: 'Regen Coordination', kind: 'Need', title: 'A host for the Knowledge Commons WG’s spring in-person', reply: 'ask in its forum' },
+  { who: 'Riverbend Seed Library', kind: 'Need', title: 'Cold storage for 40 kg of seed over the winter', reply: 'reply to the library' },
+  { who: 'Valley Commons', kind: 'Offer', title: 'A shared cold room, two shelves free until March', reply: 'ask the commons' },
+  { who: 'Hillside Tool Co-op', kind: 'Need', title: 'A spring workshop for its members', reply: 'reply to the co-op' },
 ]
 
 const records: { kind: string; title: string; topic: string }[] = [
@@ -119,6 +119,7 @@ function Page() {
     <div className="portal-page">
       <a className="skip" href="#portal-main">Skip to the portal</a>
       <p className="portal-notice">Mock-up of the network portal, built from the Hub portal’s own components. The commons records and ReFi Barcelona’s words are real (read from the index); what is marked <span className="nx-ex">example</span>, and every need and offer, is invented.</p>
+      <p className="portal-notice">The organisations named in needs and offers are invented.</p>
       <div className="portal">
         <PortalTop
           org={{ name: 'The org-os network' } as never}

@@ -63,7 +63,7 @@ offer behind the `--experimental-sqlite` flag. These commands were run from a fr
 older versions were not tried.
 
 ```bash
-git clone <this repository> org-os-network
+git clone https://github.com/luizfernandosg/org-os-network.git
 cd org-os-network
 npm ci                    # installs @atproto/lexicon, the one dependency (dev only)
 npm test                  # every test; offline

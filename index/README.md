@@ -3,8 +3,8 @@
 A rebuildable reading of what organisations in the org-os network have published on atproto. It
 reads only the types the network follows, only from the accounts on its list (`members.json`, kept
 by the index's keeper; [Q12](../docs/DESIGN.md#decisions)), and only by GET. Being on the list is
-not membership of anything: nobody is a member of the org-os network, and joining is always to *a*
-network, by link records. The code still calls the list "members"; renaming it is proposed, not done. It holds no accounts, writes to no
+not membership of anything: nobody is a member of the org-os network, joining is always to *a*
+network, by link records, and none of the four has published one yet. The code still calls the list "members"; renaming it is proposed, not done. It holds no accounts, writes to no
 repository, and runs locally (on `127.0.0.1`) for now. Where it is hosted is left for phase 4 ([phases](../docs/DESIGN.md#phases)).
 
 ## Rebuildable
@@ -100,7 +100,7 @@ Privacy floor:
 
 ## Smoke run, 2026-11-23
 
-`npm run index:rebuild` against the real list, read-only, 00:27 UTC. 1,608 records, no errors.
+`npm run index:rebuild` against the four organisations listed, read-only, 00:27 UTC. 1,608 records, no errors.
 
 | Organisation | Record type | Records |
 |---|---|---|

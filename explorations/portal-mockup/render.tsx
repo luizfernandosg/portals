@@ -119,7 +119,7 @@ function Page() {
     <div className="portal-page">
       <a className="skip" href="#portal-main">Skip to the portal</a>
       <p className="portal-notice">Mock-up of the network portal, built from the Hub portal’s own components. The commons records and ReFi Barcelona’s words are real (read from the index); what is marked <span className="nx-ex">example</span>, and every need and offer, is invented.</p>
-      <p className="portal-notice">The organisations named in needs and offers are invented.</p>
+      <p className="portal-notice">None of the organisations shown has joined a network by a published link, or agreed to what is shown. The organisations named in needs and offers are invented.</p>
       <div className="portal">
         <PortalTop
           org={{ name: 'The org-os network' } as never}

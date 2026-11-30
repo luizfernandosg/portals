@@ -35,10 +35,12 @@ own repository. It is mutual when both sides have published it. Invite tokens an
 not public stay on org-os's file and GitHub transports.
 
 **Q12. The first accounts the index reads.** The four in `index/members.json`, the first
-organisations expected to publish this way. Every other organisation is read through Certified until it publishes from its own
+organisations expected to publish this way. None has published a link yet (Q8). Every other organisation is
+read through Certified until it publishes from its own
 account. *Amended 27 Nov 2026:* decided on 22 Nov as "the first members"; nobody is a member of the
 org-os network, which nobody admits anyone to, so the list is what the index reads, kept by its
-keeper. Membership belongs to a network (Q8).
+keeper. Membership belongs to a network: an organisation is a member once it and the network it joins
+have each published the link (Q8).
 
 **Q18. Who speaks for an organisation.** The account its org-os instance names.
 

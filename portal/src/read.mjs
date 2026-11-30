@@ -4,11 +4,12 @@ import path from 'node:path';
 import { INDEX_DIR, loadConfig, loadMembers } from '../../index/src/config.mjs';
 import { getMeta, openDb } from '../../index/src/db.mjs';
 
-/** The members as members.json lists them, validated by the index's own loader, with their caveats. */
+/** The members as members.json lists them, validated by the index's own loader, with their caveats and whether an account is a test. */
 export function readRoster(dir = INDEX_DIR) {
   const raw = JSON.parse(readFileSync(path.join(dir, 'members.json'), 'utf8')).members;
   const caveats = new Map(raw.map((m) => [m.name, m.caveat ?? null]));
-  return loadMembers(dir).map((m) => ({ ...m, caveat: caveats.get(m.name) ?? null }));
+  const tests = new Set(raw.filter((m) => m.did && m.test === true).map((m) => m.did));
+  return loadMembers(dir).map((m) => ({ ...m, caveat: caveats.get(m.name) ?? null, test: tests.has(m.did) }));
 }
 
 /** The index's members, records and rebuild time, from an open database. */

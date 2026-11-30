@@ -14,7 +14,7 @@ open with the index's host (Q6).
 
 | From | What |
 |---|---|
-| `index/members.json` | The members, in order: names, DIDs, handles, caveats. One map node and one card each. |
+| `index/members.json` | The members, in order: names, DIDs, handles, caveats, and whether an account is a test (`test`: then every place that names it over what was read says so). One map node and one card each. |
 | `index/data/index.sqlite` | What the last `npm run index:rebuild` read: each member's PDS and its followed records. |
 | org-os `packages/admin` | `PortalTop`, `Hero`, `PortalSection` (`app/src/portal/`) and `HouseNode` (`app/src/map/`), and the React they use. Read, never written. |
 | `explorations/portal-mockup/assets/` | The house stylesheet (`hub.css`) and the fonts with their licences, copied into `out/assets/`. |
@@ -46,7 +46,8 @@ Read from the index (no `example` marker):
   are counted, never drawn or named. With no link record the map draws no line and says so;
 - what they know: the records' topics (their `domain`) and the latest records of each member, by the
   date each record gives itself (`createdAt`, else `last_reviewed`; ties by URI), titled only where
-  the record has a title;
+  the record has a title. One drafted with AI says what its record says, with no day of review; one whose title states an
+  amount of money is left out;
 - needs and offers, when any `org.orgosnetwork.need` or `.offer` is published;
 - the hero's figures and the date of the reading.
 

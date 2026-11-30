@@ -6,7 +6,8 @@
       "did": "did:plc:ie6nze3zltsffksdwlhl2hbw",
       "handle": "refidao-commons.bsky.social",
       "source": "The ReFi DAO Knowledge Commons repository (publishes xyz.regencoordination.kb.*): the commons' development identity, opened 2026-09-21. DID document read at plc.directory 2026-11-22.",
-      "caveat": "The commons' notes call this a disposable dev identity, to be replaced at a later phase of the commons' own plan. ReFi DAO has no Certified account yet."
+      "caveat": "The commons' notes call this a disposable dev identity, to be replaced at a later phase of the commons' own plan. ReFi DAO has no Certified account yet.",
+      "test": true
     },
     {
       "name": "ReFi BCN",

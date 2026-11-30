@@ -2,7 +2,7 @@
 // ORG_OS_ADMIN points at it (ORG_OS_ADMIN=<path> npm test), and is skipped otherwise.
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { after, before, test } from 'node:test';
@@ -14,13 +14,13 @@ const skip = ADMIN ? false : 'set ORG_OS_ADMIN to org-os packages/admin to draw 
 const BUILD = new URL('../../portal/src/build.mjs', import.meta.url).pathname;
 let dir;
 
-function build(records, name) {
+function build(records, name, roster = ROSTER_DIR) {
   const db = path.join(dir, `${name}.sqlite`);
   const h = openDb(db);
   replaceAll(h, { members, records: records.map(({ record, ...r }) => ({ ...r, cid: null, value: record })), indexedAt: REBUILT_AT, meta: { rebuilt_at: REBUILT_AT } });
   h.close();
   const out = path.join(dir, name);
-  const run = spawnSync(process.execPath, [BUILD, '--admin', ADMIN, '--db', db, '--out', out, '--roster', ROSTER_DIR], { encoding: 'utf8' });
+  const run = spawnSync(process.execPath, [BUILD, '--admin', ADMIN, '--db', db, '--out', out, '--roster', roster], { encoding: 'utf8' });
   assert.equal(run.status, 0, run.stderr);
   return { out, html: readFileSync(path.join(out, 'index.html'), 'utf8') };
 }
@@ -71,4 +71,34 @@ test('link records draw lines, mutual solid and one-sided faint, and never the o
   assert.match(html, /1 link to organisations outside the network is not drawn/);
   assert.match(card(html, 'riverbend-seeds'), /member of Valley Commons/);
   assert.ok(!html.includes(OUTSIDER));
+});
+
+test('a note drafted with AI is drawn with what its record says and no day of review; a title that states an amount is not drawn', { skip }, () => {
+  const kb = (rkey, record) => ({ uri: `at://${members[0].did}/xyz.regencoordination.kb.signal/${rkey}`, did: members[0].did, collection: 'xyz.regencoordination.kb.signal', rkey, record: { public_use: 'ok-with-caveat', ai_assisted: true, maturity: 'reviewed', last_reviewed: '2026-09-21', ...record } });
+  const { html } = build([...recordsNoLinks.filter((r) => !r.collection.includes('.kb.')), kb('both', { title: 'Says both' }), kb('money', { title: 'Grants of $100,000' }), kb('draft', { title: 'A draft of an agent', maturity: 'draft' })], 'words');
+  const row = (t) => { const s = section(html, 'know'), i = s.indexOf(t); assert.ok(i > 0, t); return s.slice(i, s.indexOf('</li>', i)); };
+  assert.match(row('Says both'), /its record says reviewed and drafted with AI/); assert.doesNotMatch(row('Says both'), /21 Sep|2026/);
+  assert.ok(!html.includes('$100,000'));
+  assert.match(row('A draft of an agent'), /unreviewed/); assert.doesNotMatch(row('A draft of an agent'), /21 Sep|2026/);
+});
+
+test('what is read from a test account is drawn as that, wherever its organisation is named over it; with no test account, as before', { skip }, () => {
+  const { html } = build(recordsNoLinks, 'tests');
+  assert.match(section(html, 'plate-h'), /Read from each organisation’s account \(Riverbend Seeds: a test account\) · /);
+  assert.match(section(html, 'plate-h'), /test account · 2 records/);
+  assert.match(html, /know from their own accounts \(of Riverbend Seeds, a test account\)\. This page/);
+  assert.match(card(html, 'riverbend-seeds'), /on atproto · certified\.example · a test account/);
+  assert.doesNotMatch(card(html, 'valley-commons'), /test account/);
+  assert.match(section(html, 'asks'), /Riverbend Seeds, from a test account/);
+  const know = section(html, 'know');
+  assert.match(know, /Those of Riverbend Seeds come from a test account\./);
+  const row = know.slice(know.indexOf('Advice on cold storage'));
+  assert.match(row.slice(0, row.indexOf('</li>')), /Riverbend Seeds, from a test account/);
+  assert.doesNotMatch(html, /Valley Commons, from a test account/);
+  const plain = path.join(dir, 'plain-roster'); mkdirSync(plain);
+  const list = JSON.parse(readFileSync(path.join(ROSTER_DIR, 'members.json'), 'utf8'));
+  writeFileSync(path.join(plain, 'members.json'), JSON.stringify({ members: list.members.map(({ test: _t, caveat: _c, ...m }) => m) }));
+  const before = build(recordsNoLinks, 'plain', plain).html;
+  assert.match(before, /Read from each organisation’s own account · /); assert.match(before, /know from their own accounts\. This page/);
+  assert.doesNotMatch(before, /test account/);
 });

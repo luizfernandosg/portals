@@ -3,15 +3,10 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
+import { SAYS_BOTH as WORDS, statesAmount } from '../../portal/src/words.mjs';
 
 const read = (f) => readFileSync(new URL(`../../explorations/${f}`, import.meta.url), 'utf8');
-const WORDS = 'its record says reviewed and drafted with AI';
 const FILES = { 'window-mockup/index.html': 6, 'portal-mockup/index.html': 2, 'portal-mockup/render.tsx': 2 };
-/** As org-os's walls ask it of a title (server/portal/v2/titles.ts). */
-const SUM = '\\d[\\d.,]*\\s?(?:k|m|bn|thousand|million|billion)?\\s?', CODE = '(?:USD[CT]?|cUSD|cEUR|EUR|GBP|BRL|DAI)';
-const AMOUNTS = [/[$€£¥₿]\s?\d/, new RegExp(`${SUM}(?:${CODE}|W?ETH|CELO|BTC|GTC|USDGLO|dollars?|euros?|pounds?|reais)\\b`, 'i'), new RegExp(`\\b${CODE}\\s?\\d`, 'i'), new RegExp(`${SUM}(?:BREAD|GLO|MATIC|POL|OP|ARB)\\b`)];
-const statesAmount = (t) => AMOUNTS.some((a) => a.test(t));
-
 for (const [file, times] of Object.entries(FILES)) test(`${file}: "reviewed" is said only with what else the record says`, () => {
   const page = read(file);
   assert.equal(page.split(WORDS).length - 1, times);

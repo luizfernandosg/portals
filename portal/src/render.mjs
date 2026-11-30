@@ -11,6 +11,7 @@ import { PORTAL_DIR, parseArgs } from './args.mjs';
 import { layoutMap } from './layout.mjs';
 import { formatCount, plural, portalModel } from './model.mjs';
 import { readIndexFile, readRoster } from './read.mjs';
+import { firstWords, headOf, testsWords } from './words.mjs';
 
 /** The house stylesheet and fonts, as copied for the mock-up from the Hub's build. */
 export const ASSETS_DIR = path.resolve(PORTAL_DIR, '../explorations/portal-mockup/assets');
@@ -69,7 +70,7 @@ export function renderPage(kit, model) {
     h('section', { className: 'portal-plate', 'aria-labelledby': 'plate-h' },
       h('div', { className: 'portal-plate-h' },
         h('h2', { className: 'portal-plate-t', id: 'plate-h' }, 'How the network is arranged'),
-        h('p', { className: 'portal-eyebrow' }, `Read from each organisation’s own account${model.readDay ? ` · ${model.readDay}` : ''}`)),
+        h('p', { className: 'portal-eyebrow' }, `${headOf(model.tests)}${model.readDay ? ` · ${model.readDay}` : ''}`)),
       h('div', { className: 'hmap hmap-portal nx-wide' },
         h('div', { className: 'hmap-canvas nx-canvas', role: 'group', 'aria-label': 'The network, drawn', style: { blockSize: layout.height } },
           h('svg', { className: 'nx-edges', viewBox: `0 0 ${layout.width} ${layout.height}`, style: { blockSize: layout.height }, 'aria-hidden': 'true' },
@@ -85,7 +86,7 @@ export function renderPage(kit, model) {
 
   // ---- 01 organisations: everything here is read from the index and members.json
   const accountWord = (o) =>
-    o.state === 'no-account' ? 'no atproto account yet' : o.state === 'not-read' ? 'account not read yet' : `on atproto${o.host ? ` · ${o.host}` : ''}`;
+    o.state === 'no-account' ? 'no atproto account yet' : o.state === 'not-read' ? 'account not read yet' : `on atproto${o.host ? ` · ${o.host}` : ''}${o.test ? ' · a test account' : ''}`;
   const pills = (o) =>
     map.edges
       .filter((e) => e.from === o.id || e.to === o.id)
@@ -136,7 +137,7 @@ export function renderPage(kit, model) {
 
   // ---- 03 what they know: topics and the latest records, read from the index
   const knowLead = totals.records
-    ? `${formatCount(totals.records)} ${plural('record', totals.records)}, read from the accounts of ${totals.publishing} ${plural('member', totals.publishing)} in the vocabularies the network follows. Each stays in its publisher’s own repository.`
+    ? `${formatCount(totals.records)} ${plural('record', totals.records)}, read from the accounts of ${totals.publishing} ${plural('member', totals.publishing)} in the vocabularies the network follows. Each stays in its publisher’s own repository.${testsWords(model.tests)}`
     : 'Nothing published yet in the vocabularies the network follows.';
   const latestRows = orgs.flatMap((o) =>
     o.latest.map((r) =>
@@ -144,7 +145,7 @@ export function renderPage(kit, model) {
         h('span', { className: 'portal-row-id' }, r.kind),
         h('span', { className: 'portal-row-m' },
           h('span', { className: 'portal-row-t' }, r.title ?? h('span', { className: 'nx-quiet' }, `untitled ${r.kind}`)),
-          h('span', { className: 'portal-row-s' }, [r.topic, o.name, r.day].filter(Boolean).join(' · '))))));
+          h('span', { className: 'portal-row-s' }, [r.topic, o.from, r.mark, r.day].filter(Boolean).join(' · '))))));
 
   const Page = () =>
     h('div', { className: 'portal-page' },
@@ -163,7 +164,7 @@ export function renderPage(kit, model) {
             org: {
               name: 'The org-os network', kind: 'A network of organisations', since: '2026',
               tagline: 'Regenerative organisations, each in its own place, knowing together.', phrase: 'knowing together.',
-              description: 'Local nodes, cooperatives and working groups who publish what they do, need and know from their own accounts. This page reads what they chose to make public; the network holds nothing of its own.',
+              description: `Local nodes, cooperatives and working groups who publish what they do, need and know ${firstWords(model.tests)} This page reads what they chose to make public; the network holds nothing of its own.`,
             },
             facts: [
               { figure: formatCount(totals.organisations), label: plural('organisation', totals.organisations) },
@@ -265,7 +266,7 @@ async function main(argv) {
   writeFileSync(path.join(args.out, 'index.html'), html);
   writeFileSync(path.join(args.out, 'model.json'), JSON.stringify(model, null, 2) + '\n');
   copyAssets(args.out);
-  console.log(`portal: ${path.join(args.out, 'index.html')} (${model.totals.records} records, ${model.orgs.length} organisations, ${model.map.edges.length} lines on the map)`);
+  console.log(`portal: ${path.join(args.out, 'index.html')} (${model.totals.records} records, ${model.orgs.length} organisations, ${model.map.edges.length} lines on the map${model.amounts ? `; ${model.amounts} titles left out: they state an amount` : ''})`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

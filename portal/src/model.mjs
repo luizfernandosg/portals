@@ -2,10 +2,12 @@
 //
 //   portalModel({ roster, members, records, rebuiltAt }, { latest, topics }) → model
 //
-// roster:  the members as index/members.json lists them ({ name, did, handle, caveat }), in its order.
+// roster:  the members as index/members.json lists them ({ name, did, handle, caveat, test }), in its order.
 // members: the index's members table ({ name, did, handle, pds }): what the last rebuild read.
 // records: the index's records ({ uri, did, collection, rkey, record }), record being the parsed JSON.
 // rebuiltAt: the index's rebuilt_at (an ISO date), or null.
+
+import { fromWhom, markOf, statesAmount } from './words.mjs';
 
 export const NETWORK = 'org.orgosnetwork';
 export const LINK = `${NETWORK}.link`;
@@ -212,6 +214,8 @@ export function portalModel({ roster, members = [], records = [], rebuiltAt = nu
   const byDid = new Map();
   for (const r of own) byDid.set(r.did, [...(byDid.get(r.did) ?? []), r]);
 
+  let amounts = 0;
+  const isTest = (m) => Boolean(m.did) && m.test === true;
   const orgs = roster.map((m) => {
     const id = slug(m.name);
     const mine = m.did ? byDid.get(m.did) ?? [] : [];
@@ -228,13 +232,19 @@ export function portalModel({ roster, members = [], records = [], rebuiltAt = nu
         title: recordTitle(r.record),
         topic: nonEmpty(r.record?.domain) ? domainWords(r.record.domain) : null,
         date: dateOf(r.record),
+        mark: markOf(r.record, rebuiltAt),
+        created: dateOf({ createdAt: r.record?.createdAt }),
       }))
+      .filter((r) => { const out = statesAmount(r.title); if (out) amounts++; return !out; })
       .sort(byDateThenUri)
       .slice(0, latest)
-      .map((r) => ({ ...r, day: r.date ? formatDay(r.date) : null }));
+      // beside a mark, the day of a review is not drawn: it would read as a review of these words
+      .map(({ created, ...r }) => ({ ...r, date: r.mark ? created : r.date, day: formatDay(r.mark ? created : r.date) }));
     return {
       id,
       name: m.name,
+      test: isTest(m),
+      from: fromWhom(m.name, isTest(m)),
       did: m.did ?? null,
       handle: m.handle ?? row?.handle ?? null,
       pds: row?.pds ?? null,
@@ -255,9 +265,9 @@ export function portalModel({ roster, members = [], records = [], rebuiltAt = nu
     state: o.state,
     facts:
       o.state === 'publishing'
-        ? `${formatCount(o.records)} ${plural('record', o.records)}`
+        ? `${o.test ? 'test account · ' : ''}${formatCount(o.records)} ${plural('record', o.records)}`
         : o.state === 'quiet'
-          ? 'account · nothing followed yet'
+          ? `${o.test ? 'test ' : ''}account · nothing followed yet`
           : o.state === 'not-read'
             ? 'not read yet'
             : 'no account yet',
@@ -270,7 +280,7 @@ export function portalModel({ roster, members = [], records = [], rebuiltAt = nu
       uri: r.uri,
       kind: r.collection === NEED ? 'need' : 'offer',
       title: recordTitle(r.record),
-      who: orgs.find((o) => o.did === r.did)?.name ?? null,
+      who: orgs.find((o) => o.did === r.did)?.from ?? null,
       status: nonEmpty(r.record?.status),
       date: dateOf(r.record),
     }))
@@ -297,9 +307,11 @@ export function portalModel({ roster, members = [], records = [], rebuiltAt = nu
       records: own.length,
     },
     orgs,
+    tests: orgs.filter((o) => o.test).map((o) => o.name),
     map: { nodes, edges: map.edges, links: map.links, empty: map.empty },
     collections,
     topics: topicList,
     asks,
+    amounts,
   };
 }

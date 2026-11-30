@@ -1,0 +1,108 @@
+{
+  "note": "Written by org-os-kms itself: its publish (the gate, then the static writer) run on feat/library-review (077316ec, unreleased) over a sample library with publish.unreviewed: marked. No network, no account. Sample notes only.",
+  "files": {
+    "/.well-known/knowledge.json": {
+      "@context": "https://www.daostar.org/schemas",
+      "type": "KnowledgeManifest",
+      "domains": [],
+      "sources": [],
+      "exchange": {
+        "published_domains": [],
+        "subscribed_domains": []
+      }
+    },
+    "/api/index.json": {
+      "name": "t knowledge API",
+      "description": "Static, read-only JSON-LD over the published knowledge objects of this instance. Entries carry atUri when published to AT Proto.",
+      "endpoints": [
+        {
+          "path": "https://library.example/api/encyclopedia-entry.json",
+          "description": "All encyclopedia-entry entries."
+        },
+        {
+          "path": "https://library.example/api/encyclopedia-entry/{id}.json",
+          "description": "One encyclopedia-entry by id."
+        },
+        {
+          "path": "https://library.example/api/resource.json",
+          "description": "All resource entries."
+        },
+        {
+          "path": "https://library.example/api/resource/{id}.json",
+          "description": "One resource by id."
+        }
+      ],
+      "access": {
+        "readOnly": true,
+        "authentication": "none"
+      }
+    },
+    "/api/encyclopedia-entry.json": {
+      "@context": "https://library.example/api/context.jsonld",
+      "type": "encyclopedia-entry",
+      "count": 1,
+      "items": [
+        {
+          "id": "77777777-7777-4777-8777-777777777777",
+          "title": "A marked entry",
+          "type": "encyclopedia-entry",
+          "summary": "Words.",
+          "maturity": "raw",
+          "ai_assisted": true,
+          "public_use": "source-linked-unreviewed",
+          "@context": "https://library.example/api/context.jsonld"
+        }
+      ]
+    },
+    "/api/resource.json": {
+      "@context": "https://library.example/api/context.jsonld",
+      "type": "resource",
+      "count": 5,
+      "items": [
+        {
+          "id": "11111111-1111-4111-8111-111111111111",
+          "title": "Reviewed by a person",
+          "type": "resource",
+          "maturity": "reviewed",
+          "public_use": "reviewed-for-explanation",
+          "last_reviewed": "2026-11-20",
+          "@context": "https://library.example/api/context.jsonld"
+        },
+        {
+          "id": "33333333-3333-4333-8333-333333333333",
+          "title": "A marked draft",
+          "type": "resource",
+          "maturity": "raw",
+          "ai_assisted": true,
+          "public_use": "source-linked-unreviewed",
+          "@context": "https://library.example/api/context.jsonld"
+        },
+        {
+          "id": "44444444-4444-4444-8444-444444444444",
+          "title": "Source-linked, marked",
+          "type": "resource",
+          "maturity": "source-linked",
+          "public_use": "source-linked-unreviewed",
+          "last_reviewed": "2026-11-21",
+          "@context": "https://library.example/api/context.jsonld"
+        },
+        {
+          "id": "55555555-5555-4555-8555-555555555555",
+          "title": "Reviewed maturity, marked",
+          "type": "resource",
+          "maturity": "reviewed",
+          "public_use": "source-linked-unreviewed",
+          "@context": "https://library.example/api/context.jsonld"
+        },
+        {
+          "id": "66666666-6666-4666-8666-666666666666",
+          "title": "A named reviewer",
+          "type": "resource",
+          "maturity": "draft",
+          "public_use": "ok-with-caveat",
+          "@context": "https://library.example/api/context.jsonld"
+        }
+      ]
+    }
+  }
+}

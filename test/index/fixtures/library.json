@@ -1,0 +1,183 @@
+{
+  "note": "Written by org-os-kms's own writeStaticSurface (0.7.6; its static writer and the framework are unchanged on the 0.7.7 branch it was run from), over sample notes. Sample people only.",
+  "files": {
+    "/.well-known/knowledge.json": {
+      "@context": "https://www.daostar.org/schemas",
+      "type": "KnowledgeManifest",
+      "domains": [],
+      "sources": [
+        {
+          "title": "S",
+          "url": "https://s.example",
+          "steward": "A Person"
+        }
+      ],
+      "exchange": {
+        "published_domains": [
+          "org.example.kb.claimEvidence",
+          "org.example.kb.contributionRecord",
+          "org.example.kb.encyclopediaEntry",
+          "org.example.kb.relationshipRecord",
+          "org.example.kb.resource"
+        ],
+        "subscribed_domains": []
+      }
+    },
+    "/api/index.json": {
+      "name": "example-library knowledge API",
+      "description": "Static, read-only JSON-LD over the published knowledge objects of this instance. Entries carry atUri when published to AT Proto.",
+      "endpoints": [
+        {
+          "path": "https://library.example/api/claim-evidence.json",
+          "description": "All claim-evidence entries."
+        },
+        {
+          "path": "https://library.example/api/claim-evidence/{id}.json",
+          "description": "One claim-evidence by id."
+        },
+        {
+          "path": "https://library.example/api/contribution-record.json",
+          "description": "All contribution-record entries."
+        },
+        {
+          "path": "https://library.example/api/contribution-record/{id}.json",
+          "description": "One contribution-record by id."
+        },
+        {
+          "path": "https://library.example/api/encyclopedia-entry.json",
+          "description": "All encyclopedia-entry entries."
+        },
+        {
+          "path": "https://library.example/api/encyclopedia-entry/{id}.json",
+          "description": "One encyclopedia-entry by id."
+        },
+        {
+          "path": "https://library.example/api/relationship-record.json",
+          "description": "All relationship-record entries."
+        },
+        {
+          "path": "https://library.example/api/relationship-record/{id}.json",
+          "description": "One relationship-record by id."
+        },
+        {
+          "path": "https://library.example/api/resource.json",
+          "description": "All resource entries."
+        },
+        {
+          "path": "https://library.example/api/resource/{id}.json",
+          "description": "One resource by id."
+        }
+      ],
+      "access": {
+        "readOnly": true,
+        "authentication": "none"
+      }
+    },
+    "/api/claim-evidence.json": {
+      "@context": "https://library.example/api/context.jsonld",
+      "type": "claim-evidence",
+      "count": 1,
+      "items": [
+        {
+          "id": "33333333-3333-4333-8333-333333333333",
+          "type": "claim-evidence",
+          "public_use": "reviewed-for-explanation",
+          "maturity": "reviewed",
+          "title": "Recurring beats one-off",
+          "claim": "Recurring funding beats one-off grants.",
+          "evidence": "https://study.example/",
+          "evidence_stance": "supports",
+          "@context": "https://library.example/api/context.jsonld"
+        }
+      ]
+    },
+    "/api/contribution-record.json": {
+      "@context": "https://library.example/api/context.jsonld",
+      "type": "contribution-record",
+      "count": 1,
+      "items": [
+        {
+          "id": "44444444-4444-4444-8444-444444444444",
+          "type": "contribution-record",
+          "public_use": "ok-with-caveat",
+          "maturity": "reviewed",
+          "title": "Who did what",
+          "contributor": "A Person",
+          "@context": "https://library.example/api/context.jsonld"
+        }
+      ]
+    },
+    "/api/encyclopedia-entry.json": {
+      "@context": "https://library.example/api/context.jsonld",
+      "type": "encyclopedia-entry",
+      "count": 1,
+      "items": [
+        {
+          "id": "11111111-1111-4111-8111-111111111111",
+          "type": "encyclopedia-entry",
+          "public_use": "ok-with-caveat",
+          "maturity": "reviewed",
+          "title": "Matching funds",
+          "summary": "A pool matches what people give.",
+          "domain": "funding-public-goods",
+          "last_reviewed": "2026-11-20",
+          "provenance": {
+            "origin": "https://source.example/matching",
+            "authorship": "A Person",
+            "transformation": "summary"
+          },
+          "@context": "https://library.example/api/context.jsonld"
+        }
+      ]
+    },
+    "/api/relationship-record.json": {
+      "@context": "https://library.example/api/context.jsonld",
+      "type": "relationship-record",
+      "count": 1,
+      "items": [
+        {
+          "id": "66666666-6666-4666-8666-666666666666",
+          "type": "relationship-record",
+          "public_use": "ok-with-caveat",
+          "maturity": "reviewed",
+          "title": "Who knows whom",
+          "subject": "A Person",
+          "predicate": "works with",
+          "object": "B Person",
+          "@context": "https://library.example/api/context.jsonld"
+        }
+      ]
+    },
+    "/api/resource.json": {
+      "@context": "https://library.example/api/context.jsonld",
+      "type": "resource",
+      "count": 2,
+      "items": [
+        {
+          "id": "22222222-2222-4222-8222-222222222222",
+          "type": "resource",
+          "public_use": "ok-with-caveat",
+          "maturity": "seed",
+          "title": "A funding calendar",
+          "summary": "Dates of open calls.",
+          "domain": "funding-public-goods",
+          "url": "https://calendar.example/",
+          "ai_assisted": true,
+          "source_lineage": "https://calendar.example/about",
+          "@context": "https://library.example/api/context.jsonld"
+        },
+        {
+          "id": "55555555-5555-4555-8555-555555555555",
+          "type": "resource",
+          "public_use": "ok-with-caveat",
+          "maturity": "reviewed",
+          "title": "Also on AT Protocol",
+          "domain": "climate-finance",
+          "@context": "https://library.example/api/context.jsonld",
+          "atUri": "at://did:plc:commonsaaaaaaaaaaaaaaaaaa/org.example.kb.resource/55555555-5555-4555-8555-555555555555",
+          "cid": "bafyx"
+        }
+      ]
+    }
+  }
+}

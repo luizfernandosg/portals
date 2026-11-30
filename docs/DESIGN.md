@@ -20,7 +20,7 @@ org-os already has. What is inside a membrane stays in the instance: in its file
 the Hub's sign-in.
 
 **Q6. The index.** At first it is run by the project's maintainer on a small host. It is handed to a steward
-group once one exists. It reads only the network's types, only from organisations that have joined.
+group once one exists. It reads only the network's types, only from the accounts on its list (Q12), which its keeper keeps.
 It is read-only, it can be rebuilt from the network at any time, and it holds no accounts.
 
 **Q7. The vocabulary.** One shared vocabulary, under the network's own domain, for the types that
@@ -34,17 +34,21 @@ published under it; need and offer stay drafts until they are co-designed with W
 own repository. It is mutual when both sides have published it. Invite tokens and requests that are
 not public stay on org-os's file and GitHub transports.
 
-**Q12. The first members.** ReFi DAO, ReFi Barcelona, Regen Coordination (through its Knowledge
-Commons working group) and Brasil Regenerativo. Every other organisation is read through Certified
-until it asks to join.
+**Q12. The first accounts the index reads.** The four in `index/members.json`, the first
+organisations expected to publish this way. Every other organisation is read through Certified until it publishes from its own
+account. *Amended 27 Nov 2026:* decided on 22 Nov as "the first members"; nobody is a member of the
+org-os network, which nobody admits anyone to, so the list is what the index reads, kept by its
+keeper. Membership belongs to a network (Q8).
 
 **Q18. Who speaks for an organisation.** The account its org-os instance names.
 
 **Q20 to Q24. The network portal.**
 
-- It is for organisations deciding whether to join, and for funders.
-- Organisations, what they do, and their needs and offers come first.
-- Knowledge appears as summaries that link to the publisher's own site.
+- It is for groups deciding whether to publish this way or to join one of its networks, and for funders.
+- What the organisations know comes first: knowledge moving between their libraries, read as
+  summaries that link to the publisher's own site. Organisations, what they do, and their needs and
+  offers follow. *Amended 27 Nov 2026:* decided on 23 Nov the other way round, with knowledge "a
+  strong second"; commoning knowledge is now the network's first and leading use.
 - A section shows only when something public exists for it.
 - It is its own small app, reading the index.
 
@@ -64,8 +68,8 @@ not yet registered; nothing is published under it.
 ## Not doing
 
 - No fork of other projects' lexicons. Changes go upstream.
-- The network runs no hosted accounts or PDS for groups, and no labeler. Hosting is a role a member may take
-  instead: one organisation may host another's files, portal or Hub by an agreement the two publish; the
+- The network runs no hosted accounts or PDS for groups, and no labeler. Hosting is a role an organisation in the
+  network may take instead: one organisation may host another's files, portal or Hub by an agreement the two publish; the
   hosted one keeps its own account, can see who hosts it, and can leave with its files and its private store.
 - Nothing from inside a membrane on the open network.
 - No republishing of individuals' data.
@@ -75,3 +79,13 @@ not yet registered; nothing is published under it.
 - Registering `orgosnetwork.org` and publishing profile and link under it (Q7; see
   [PUBLISHING.md](PUBLISHING.md)).
 - Where the index is hosted (Q6).
+- Renaming the index's list from "members" to "accounts" (Q12), proposed 27 Nov 2026 and not done. The
+  prose already says "the accounts the index reads". A rename would touch: `index/members.json` (the file
+  and its `members` field); `index/src/config.mjs` (`loadMembers`); `index/src/db.mjs` (the `members`
+  table, `memberDids`), which changes the database's shape, so every reader must move with it, including
+  org-os's member's window (`server/network-index/read.ts` on its unmerged `feat/network-window`
+  branch selects from `members`); `index/src/backfill.mjs` and `follow.mjs`; `index/src/serve.mjs` (the
+  `/members` route, which would keep answering for a while, and the page's "Members" heading);
+  `portal/src/read.mjs` and `model.mjs`; and the tests and fixtures under `test/index/` and
+  `test/portal/`. Proposed order: the file and loader first, accepting both names; the table and route
+  with org-os's reader in the same step; then drop the old names.

@@ -19,7 +19,7 @@ Status: the domain is chosen and not registered. Nothing is published.
 1. **Register `orgosnetwork.org`.**
 
 2. **Create the network's own atproto account**, with the handle `orgosnetwork.org`. This account
-   holds the schemas and nothing else. It is the network's account, not a member's or a person's.
+   holds the schemas and nothing else. It is the network's account, not an organisation's or a person's.
    Verifying the handle needs its own DNS record (`_atproto.orgosnetwork.org`), which the account
    host shows when you set the handle. Note the account's DID (`did:plc:...`) and create an
    **app password** for it.

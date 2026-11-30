@@ -1,5 +1,5 @@
 {
-  "note": "The first members of the network (decision Q12 in docs/DESIGN.md, 2026-11-22). The index reads only these DIDs. A null DID means the member has no atproto account yet; it is listed and read nothing.",
+  "note": "The accounts the index reads, kept by its keeper (decision Q12 in docs/DESIGN.md, 2026-11-22; amended 2026-11-27). Being listed is not membership: nobody is a member of the org-os network, and joining is always to a network, by link records. The index reads only these DIDs. A null DID means the organisation has no atproto account yet; it is listed and read nothing.",
   "members": [
     {
       "name": "ReFi DAO",

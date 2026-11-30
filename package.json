@@ -16,6 +16,11 @@
     "index:rebuild": "node index/src/backfill.mjs rebuild",
     "index:follow": "node index/src/follow.mjs",
     "index:serve": "node index/src/serve.mjs",
+    "index:certified": "node index/src/certified.mjs",
+    "index:libraries": "node index/src/libraries.mjs",
+    "index:invented": "node test/index/check-invented.mjs",
+    "index:keep": "node index/src/keep.mjs",
+    "index:snapshot": "node index/src/snapshot.mjs",
     "portal:build": "node portal/src/build.mjs"
   },
   "devDependencies": {

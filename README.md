@@ -1,7 +1,8 @@
 # org-os network
 
-The network over which organisations' org-os instances publish to each other, each from its own
-atproto repository: what they know, their members and roles, what they need and offer, and, through
+The network over which organisations publish to each other, each from its own atproto repository,
+and read what the others publish. First, what they know: knowledge moving between their libraries,
+each note staying in its own. Then their members and roles, what they need and offer, and, through
 Certified, what they did and funded. Every org-os instance is a **window** onto it.
 
 This repository holds the design of the network: its shared vocabulary (`lexicons/`), a small
@@ -32,13 +33,17 @@ is `org.orgosnetwork`. The domain is not registered yet and nothing here is publ
 ## Words
 
 - **org-os network**: many organisations publishing to each other from their own repositories.
-  A knowledge commons is one kind of member; the network holds nothing of its own.
+  There is one, and nobody owns it or admits anyone to it: an organisation that publishes this way
+  is in it. A knowledge commons is one kind of publisher; the network holds nothing of its own.
+- **Network** (*a* network): an organisation whose members are other organisations, such as ReFi
+  DAO with its local nodes. There are many, each with its own rules for who is in. One joins *a*
+  network, by a link both sides publish; nobody joins the org-os network.
 - **Window**: what an org-os instance is to the network for its operator and members.
 - **Membrane**: the boundary an organisation draws around who can see and take part in what
   (public, network peers, members, council, private). Only what lies outside every membrane is
   published on the open network.
-- **Index**: a rebuildable reading of what members have published. It holds nothing a member has
-  not published itself.
+- **Index**: a rebuildable reading of what organisations in the network have published. It reads a
+  list of accounts kept by its keeper, and holds nothing an organisation has not published itself.
 
 ## Layout
 
@@ -47,7 +52,7 @@ is `org.orgosnetwork`. The domain is not registered yet and nothing here is publ
 | `lexicons/` | The network's shared types: what crosses federations (window profile, links, needs, offers) |
 | `index/` | The read-only index prototype |
 | `explorations/` | Two static HTML mock-ups: a member's window (`window-mockup/`) and the visitor's portal (`portal-mockup/`) |
-| `docs/` | `DESIGN.md`: the decisions (Q1, Q2, ...), the phases, what is not being done and what is open. `PUBLISHING.md`: how the types get published |
+| `docs/` | `DESIGN.md`: the decisions (Q1, Q2, ...), the phases, what is not being done and what is open. `PUBLISHING.md`: how the types get published. `SHELVES.md`: what a collection needs from the index. `SNAPSHOT.md`: the index's first public form, a snapshot (design notes) |
 | `scripts/` | The lexicon build and the publish script |
 | `test/` | Tests for the lexicons, the examples, the build, the publish script and the index |
 
@@ -88,7 +93,7 @@ of how the portal page was made; it does not run from this repository.
 - Lexicons of others (Certified, Hypercerts, Leaflet) are never forked; changes go upstream.
 - Nothing from inside a membrane is published. No individuals' data is republished.
 - The network itself runs no accounts or hosting for groups; the index is its one service, and it can be rebuilt
-  from the network. A member organisation may host another's files, portal or Hub, by an agreement the two
+  from the network. An organisation in the network may host another's files, portal or Hub, by an agreement the two
   publish; the hosted organisation keeps its own account, can see who hosts it, and can leave with its files.
 
 ## Licence

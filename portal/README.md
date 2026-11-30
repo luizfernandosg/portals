@@ -47,7 +47,7 @@ Read from the index (no `example` marker):
 - what they know: the records' topics (their `domain`) and the latest records of each member, by the
   date each record gives itself (`createdAt`, else `last_reviewed`; ties by URI), titled only where
   the record has a title. One drafted with AI says what its record says, with no day of review; one whose title states an
-  amount of money is left out;
+  amount of money, where the page can tell that it does, or is longer than 300 characters is left out;
 - needs and offers, when any `org.orgosnetwork.need` or `.offer` is published;
 - the hero's figures and the date of the reading.
 

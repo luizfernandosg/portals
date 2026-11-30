@@ -11,7 +11,7 @@ import { PORTAL_DIR, parseArgs } from './args.mjs';
 import { layoutMap } from './layout.mjs';
 import { formatCount, plural, portalModel } from './model.mjs';
 import { readIndexFile, readRoster } from './read.mjs';
-import { firstWords, headOf, testsWords } from './words.mjs';
+import { firstWords, headOf, leftOutWords, testsWords } from './words.mjs';
 
 /** The house stylesheet and fonts, as copied for the mock-up from the Hub's build. */
 export const ASSETS_DIR = path.resolve(PORTAL_DIR, '../explorations/portal-mockup/assets');
@@ -266,7 +266,7 @@ async function main(argv) {
   writeFileSync(path.join(args.out, 'index.html'), html);
   writeFileSync(path.join(args.out, 'model.json'), JSON.stringify(model, null, 2) + '\n');
   copyAssets(args.out);
-  console.log(`portal: ${path.join(args.out, 'index.html')} (${model.totals.records} records, ${model.orgs.length} organisations, ${model.map.edges.length} lines on the map${model.amounts ? `; ${model.amounts} titles left out: they state an amount` : ''})`);
+  console.log(`portal: ${path.join(args.out, 'index.html')} (${model.totals.records} records, ${model.orgs.length} organisations, ${model.map.edges.length} lines on the map${leftOutWords(model.amounts)})`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

@@ -22,7 +22,7 @@ function build(records, name, roster = ROSTER_DIR) {
   const out = path.join(dir, name);
   const run = spawnSync(process.execPath, [BUILD, '--admin', ADMIN, '--db', db, '--out', out, '--roster', roster], { encoding: 'utf8' });
   assert.equal(run.status, 0, run.stderr);
-  return { out, html: readFileSync(path.join(out, 'index.html'), 'utf8') };
+  return { out, html: readFileSync(path.join(out, 'index.html'), 'utf8'), said: run.stdout };
 }
 
 before(() => {
@@ -80,6 +80,13 @@ test('a note drafted with AI is drawn with what its record says and no day of re
   assert.match(row('Says both'), /its record says reviewed and drafted with AI/); assert.doesNotMatch(row('Says both'), /21 Sep|2026/);
   assert.ok(!html.includes('$100,000'));
   assert.match(row('A draft of an agent'), /unreviewed/); assert.doesNotMatch(row('A draft of an agent'), /21 Sep|2026/);
+});
+
+test('the build says how many titles it left out, and nothing where there is none', { skip }, () => {
+  const kb = (rkey, title) => ({ uri: `at://${members[0].did}/xyz.regencoordination.kb.signal/${rkey}`, did: members[0].did, collection: 'xyz.regencoordination.kb.signal', rkey, record: { title } });
+  const rest = recordsNoLinks.filter((r) => !r.collection.includes('.kb.'));
+  assert.match(build([...rest, kb('money', 'Grants of CHF 300'), kb('long', 'a'.repeat(301))], 'left-out').said, /lines on the map; 2 titles left out: each states an amount, or is too long to be read for one\)/);
+  assert.match(build(rest, 'none-left-out').said, /lines on the map\)/);
 });
 
 test('what is read from a test account is drawn as that, wherever its organisation is named over it; with no test account, as before', { skip }, () => {

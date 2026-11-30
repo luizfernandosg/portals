@@ -19,7 +19,7 @@ const Ex = () => <span className="nx-ex">example</span>
 type N = { id: string; name: string; kind: string; facts: string; x: number; y: number; href: string; linked?: boolean; dim?: boolean }
 const W = 188, H = 56
 const nodes: N[] = [
-  { id: 'refi-dao', name: 'ReFi DAO', kind: 'gardens-community', facts: 'network · 1,607 records', x: 150, y: 28, href: '#orgs' },
+  { id: 'refi-dao', name: 'ReFi DAO', kind: 'gardens-community', facts: 'test account · 1,607', x: 150, y: 28, href: '#orgs' },
   { id: 'rc', name: 'Regen Coordination', kind: 'gardens-community', facts: 'network · not on atproto yet', x: 560, y: 28, href: '#orgs', dim: true },
   { id: 'refi-bcn', name: 'ReFi Barcelona', kind: 'meeting', facts: 'Barcelona · Certified', x: 40, y: 196, href: '#orgs' },
   { id: 'local', name: 'Local nodes', kind: 'meeting', facts: 'not on atproto yet', x: 262, y: 196, href: '#orgs', dim: true },
@@ -50,7 +50,7 @@ function Plate() {
     <section className="portal-plate" aria-labelledby="plate-h">
       <div className="portal-plate-h">
         <h2 className="portal-plate-t" id="plate-h">How the network is arranged</h2>
-        <p className="portal-eyebrow">Read from each organisation’s own account · 23 Nov</p>
+        <p className="portal-eyebrow">Read from each organisation’s account (ReFi DAO: a test account) · 23 Nov</p>
       </div>
       <div className="hmap hmap-portal nx-wide">
         <div className="hmap-canvas nx-canvas" role="group" aria-label="The network, drawn">
@@ -81,7 +81,7 @@ const orgs: Org[] = [
   },
   {
     eyebrow: <>Network society · since 2022 <Ex /></>, name: 'ReFi DAO',
-    text: <>Coordinates global and local regenerative finance through shared governance, local autonomy and public goods. <Ex /> Keeps a knowledge commons of 1,607 reviewed records.</>,
+    text: <>Coordinates global and local regenerative finance through shared governance, local autonomy and public goods. <Ex /> Keeps a knowledge commons of 1,607 records, read here from a test account; of each, its record says reviewed and drafted with AI.</>,
     foot: <>refidao.com · <span className="portal-pill">network</span></>,
   },
   {
@@ -131,7 +131,7 @@ function Page() {
             org={{
               name: 'The org-os network', kind: 'A network of organisations', since: '2026',
               tagline: 'Regenerative organisations, each in its own place, knowing together.', phrase: 'knowing together.',
-              description: 'Local nodes, cooperatives and working groups who publish what they do, need and know from their own accounts. This page reads what they chose to make public; the network holds nothing of its own.',
+              description: 'Local nodes, cooperatives and working groups who publish what they do, need and know from their own accounts (of ReFi DAO, a test account). This page reads what they chose to make public; the network holds nothing of its own.',
             } as never}
             facts={[{ figure: '4', label: 'organisations' }, { figure: '2', label: 'networks' }, { figure: '1,607', label: 'shared records' }]}
           />
@@ -162,7 +162,7 @@ function Page() {
               ))}
             </ul>
           </PortalSection>
-          <PortalSection id="know" no="03" name="What they know" lead="1,607 reviewed and sourced records, kept by ReFi DAO’s commons in a vocabulary any group can read and cite.">
+          <PortalSection id="know" no="03" name="What they know" lead="1,607 sourced records; of each, its record says reviewed and drafted with AI. They are ReFi DAO’s, read from a test account, in a vocabulary any group can read and cite.">
             <ul className="portal-facts nx-topics">
               {topics.map(([t, n]) => <li key={t} className="portal-fact"><span className="portal-fact-f">{n}</span> <span className="portal-fact-l">{t}</span></li>)}
             </ul>
@@ -172,7 +172,7 @@ function Page() {
                   <span className="portal-row-id">{r.kind}</span>
                   <span className="portal-row-m">
                     <span className="portal-row-t">{r.title}</span>
-                    <span className="portal-row-s">{r.topic} · ReFi DAO commons</span>
+                    <span className="portal-row-s">{r.topic} · ReFi DAO, from a test account</span>
                   </span>
                 </li>
               ))}

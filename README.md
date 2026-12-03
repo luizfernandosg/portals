@@ -5,6 +5,7 @@ to each other, each from its own atproto repository, and reading what the others
 
 **Status:** early and local. Nothing is published yet, and nobody has joined. The lexicon authority is
 `org.orgosnetwork`, for the domain orgosnetwork.org, which is chosen but not registered.
+What comes next, and what waits for a decision: [ROADMAP.md](ROADMAP.md).
 
 ## What is here
 

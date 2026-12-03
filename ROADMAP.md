@@ -1,0 +1,51 @@
+# Roadmap
+
+The org-os network's shared vocabulary, read-only index and portal. What works, what is built and waiting, what
+comes next, and what waits for someone's decision. No dates are promised here that nobody decided.
+
+## What works today
+
+Shown by a run, not by a plan:
+
+- `npm test`: 918 tests, 912 pass, 6 skipped, offline (on the branch below that carries this file).
+- `npm run check:lexicons`: the four built lexicons match their templates; `publish:lexicons` is a dry run by
+  default and is tested against a fake server only.
+- The index rebuilds, serves and follows from the code in `index/`, tested against a fixture. It has not been run
+  against the live network for this roadmap.
+- The portal builds one static page from the index with the org-os Hub's components, given an org-os checkout.
+
+Nothing is published under `org.orgosnetwork`, the domain is not registered, and nobody has joined.
+
+## Built, not landed
+
+On local branches, each on the one before, not on `main` yet:
+
+| What | Branch, tip |
+|---|---|
+| Example needs and offers are invented organisations'; the mock-ups and portal say what each record says of itself; a snapshot portals can read and the keeper's page; "nobody has joined yet"; the portal's rule for sums in titles | `land/portal-sums-2`, `9dbab16` (eight commits on `main`) |
+| This tidy-up: README leads with what is here, the index's specs in `index/docs/`, tests by area, this roadmap | `tidy/newcomer-1`, on `9dbab16` |
+| The portal hides a section until something public exists for it (decided as Q24) | `feat/portal-hide-empty`, `fc51080`, on `main`; it must be cut again on top of the eight |
+
+## Next, in order
+
+| # | What | Done when |
+|---|---|---|
+| 1 | Land the eight commits, then the tidy-up | they are on `main`, and the open PR they replace is closed |
+| 2 | Cut the hide-empty change again on the new `main`, test first | the portal shows no section with nothing public in it, and the suite is green |
+| 3 | The index reads Open Social's community hierarchy and profile, as it reads Certified (Q30). Pending requests and the name of who asked are never kept | an approved pair on both sides reads as a mutual link, drawn as "written through Open Social" |
+| 4 | Settle the link and profile types before anything is published: name a network by its hub's DID; stop repeating fields Certified already holds; drop or loosen `certifiedProfile`; make limits and relations agree with every reader | the types and the readers say the same, with examples and tests |
+| 5 | Publish `profile` and `link` under `org.orgosnetwork` (phase 2) | a third party resolves one NSID |
+| 6 | The first link on atproto between two organisations, each writing its own side (phase 3 pilot) | it reads as mutual, from both repositories |
+| 7 | Where the index lives, and its first public snapshot (phase 4) | a portal reads a published snapshot |
+| 8 | Proposals back to org-os: every instance a window (phase 5) | the proposals are written and the maintainer has chosen which go upstream |
+| 9 | People's membership per instance: compare Open Social with Atmosphere Groups' group host first (phase 6) | the comparison is written and a choice made; then one instance runs it for its own people |
+
+## Waits for a decision
+
+- Registering `orgosnetwork.org` and creating the network's own account (the maintainer, Luiz).
+- Each landing on `main`, and closing the old PR, by name.
+- Items 4 and 7: which option for each type change; where the index is hosted.
+- `need` and `offer`: they stay drafts until they are designed together with the people who will use them.
+- Renaming the index's list from "members" to "accounts" (proposed, not decided).
+- Whether needs and offers get the portal's rule for sums, or only a length bound; and the portal's
+  joining section, which stays out until each network says how it takes requests in its own words.

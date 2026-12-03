@@ -64,7 +64,7 @@ of how the portal page was made; it does not run from this repository.
 | `explorations/` | Two static HTML mock-ups, a member's window and the visitor's portal ([what each is](explorations/README.md)) |
 | `docs/` | `DESIGN.md`: the decisions (Q1, Q2, ...), the phases, what is not being done and what is open. `PUBLISHING.md`: how the types get published. The index's own specs are in `index/docs/` |
 | `scripts/` | The lexicon build and the publish script |
-| `test/` | Tests, in `lexicons/`, `index/` and `portal/` |
+| `test/` | Tests, in `lexicons/`, `index/`, `links/` and `portal/` |
 
 ## Why
 

@@ -7,7 +7,7 @@ comes next, and what waits for someone's decision. No dates are promised here th
 
 Shown by a run, not by a plan:
 
-- `npm test`: 937 tests, 927 pass, 10 skipped, offline (on `feat/portal-open-social`, the top of the stack below).
+- `npm test`: 953 tests, 943 pass, 10 skipped, offline (on `feat/link-state`, the top of the stack below).
   The skipped ones draw the portal and run when `ORG_OS_ADMIN` points at org-os's `packages/admin`.
 - `npm run check:lexicons`: the four built lexicons match their templates; `publish:lexicons` is a dry run by
   default and is tested against a fake server only.
@@ -26,6 +26,7 @@ On local branches, each on the one before, not on `main` yet:
 | Example needs and offers are invented organisations'; the mock-ups and portal say what each record says of itself; a snapshot portals can read and the keeper's page; "nobody has joined yet"; the portal's rule for sums in titles | `land/portal-sums-2`, `9dbab16` (eight commits on `main`) |
 | This tidy-up: README leads with what is here, the index's specs in `index/docs/`, tests by area, this roadmap | `tidy/newcomer-1`, on `9dbab16` |
 | The portal hides a section until something public exists for it (decided as Q24) | `feat/portal-hide-empty-2`, `8ee8f27`, on the tidy-up (replaces `fc51080`) |
+| The state of a link between two organisations, from both repositories: mutual, claimed, unknown (a side not read) or withdrawn, as org-os reads it (phase 3's core) | `feat/link-state`, on `feat/portal-open-social` |
 | The index reads Open Social's hierarchy and profile, and the portal draws an approved pair dotted, "written through Open Social" (Q30) | `feat/index-reads-open-social`, `07aa6e8`, on the tidy-up; `feat/portal-open-social`, `66efd05`, on both |
 
 ## Next, in order

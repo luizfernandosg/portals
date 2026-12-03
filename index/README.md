@@ -84,6 +84,7 @@ fields are the group's own words, titles among them. A public page shows a group
 | `src/backfill.mjs` | Backfill and rebuild |
 | `src/follow.mjs` | Live follow over Jetstream |
 | `src/serve.mjs` | The read surface |
+| `src/link-state.mjs` | The state of a link between two organisations, from both repositories' `link` records: mutual, claimed, unknown or withdrawn (phase 3; pure, not yet used by the snapshot or the portal) |
 
 Followed record types: the network's own types (`org.orgosnetwork.profile`, `.link`, and the drafts
 `.need` and `.offer`), the federation's `xyz.regencoordination.kb.*`, and
@@ -100,7 +101,8 @@ Privacy floor:
 - Other DIDs that appear inside a record stay inside its JSON; they are never extracted, indexed or
   followed.
 - Attachments are stored as published; no link out of them is fetched.
-- The index does not compute link state (mutual / claimed) yet.
+- Link state is computed by `src/link-state.mjs`, pure and tested, but the snapshot and the portal do not use it
+  yet: the portal still draws mutual or one-sided from the `link` records by itself.
 
 ## Smoke run, 2026-11-23
 

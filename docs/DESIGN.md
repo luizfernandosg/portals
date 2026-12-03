@@ -85,8 +85,8 @@ not yet registered; nothing is published under it.
   prose already says "the accounts the index reads". A rename would touch: `index/members.json` (the file
   and its `members` field); `index/src/config.mjs` (`loadMembers`); `index/src/db.mjs` (the `members`
   table, `memberDids`), which changes the database's shape, so every reader must move with it, including
-  org-os's member's window (`server/network-index/read.ts` on its unmerged `feat/network-window`
-  branch selects from `members`); `index/src/backfill.mjs` and `follow.mjs`; `index/src/serve.mjs` (the
+  org-os's member's window (`server/network-index/read.ts`, not yet merged in org-os, selects
+  from `members`); `index/src/backfill.mjs` and `follow.mjs`; `index/src/serve.mjs` (the
   `/members` route, which would keep answering for a while, and the page's "Members" heading);
   `portal/src/read.mjs` and `model.mjs`; and the tests and fixtures under `test/index/` and
   `test/portal/`. Proposed order: the file and loader first, accepting both names; the table and route

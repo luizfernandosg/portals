@@ -1,7 +1,7 @@
 # What a collection needs from the index
 
-A design note, 27 Nov 2026. Not built, and nothing here changes the index yet. The decisions it would need are
-listed at the end.
+A design note, 27 Nov 2026. Partly built since: the snapshot writes `shelves/<name>.json` for each collection the
+keeper lists; the "cites" lines are off until their own decision. The decisions still needed are listed at the end.
 
 The word was "shelf" until 28 Nov 2026; this file's name, `shelves/` and `--shelves` still say it and
 mean this. AT Protocol's own "collection" is called a record type here. A group's notes held inside someone else's

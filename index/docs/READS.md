@@ -1,7 +1,7 @@
 # What a portal reads
 
 A spec, 28 Nov 2026. Proposed. Publishing a snapshot, and where, stays the
-keeper's word. Built on the snapshot ([SNAPSHOT.md](SNAPSHOT.md), branch `feat/index-snapshot`).
+keeper's word. Built on the snapshot ([SNAPSHOT.md](SNAPSHOT.md)).
 
 ## 1. What exists and what changes
 

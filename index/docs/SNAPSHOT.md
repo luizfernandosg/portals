@@ -1,6 +1,7 @@
 # The index's first public form: a snapshot
 
-A design note, 27 Nov 2026, for a decided thing. Not built. Decided (F2): the index's first public form is
+A design note, 27 Nov 2026, for a decided thing. Built since: `npm run index:snapshot` writes it
+(`index/src/snapshot.mjs`). Decided (F2): the index's first public form is
 a **snapshot**, not a service. It is a set of dated plain files that the keeper rebuilds daily to start, and at once
 when a group withdraws something. Portals and the member's window read it. Beside it is the index's own page, where
 everything it holds can be browsed and searched. The live hosted index comes later, for the feed. Where the

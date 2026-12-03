@@ -18,11 +18,12 @@ import { checkLibraries, checkNote, librariesShown } from './libraries.mjs';
 import { getMeta, openDb } from './db.mjs';
 import { edgeProblem, titleShown } from './edge.mjs';
 import { anyContact, scrub } from './scrub.mjs';
+import { HIERARCHY, OS_PROFILE, asRead, hierarchyPairs } from './open-social.mjs';
 
 /** Collections about persons. A reading that holds any of them is refused: the snapshot shows organisations only. */
-export const PERSON_COLLECTIONS = ['app.bsky.', 'chat.bsky.', 'app.certified.actor.profile'];
+export const PERSON_COLLECTIONS = ['app.bsky.', 'chat.bsky.', 'app.certified.actor.profile', 'community.opensocial.membership', 'community.opensocial.admins'];
 /** The network's bookkeeping and organisation profiles: listed and searchable, never "published lately" or on a shelf. */
-const BOOKKEEPING = new Set(['org.orgosnetwork.profile', 'org.orgosnetwork.link', 'app.certified.actor.organization']);
+const BOOKKEEPING = new Set(['org.orgosnetwork.profile', 'org.orgosnetwork.link', 'app.certified.actor.organization', HIERARCHY, OS_PROFILE]);
 const PROFILE = 'org.orgosnetwork.profile';
 const NOTE = 'A copy of records the organisations named in snapshot.json published from their own atproto accounts, read by the org-os network index. Their repositories are the source; a withdrawn record leaves at the next reading. Read again rather than keep.';
 const CERTIFIED_NOTE = 'A copy of public records organisations published through Certified, read without sign-in: what this reads, never who belongs to anything. Their own accounts are the source; a withdrawn record, or a group that asks to be left off, leaves at the next reading.';
@@ -30,6 +31,7 @@ const LIBRARY_NOTE = 'A copy of notes a group published as plain files at its ow
 /** An organisation's Certified record is copied by these fields only: it can also hold a public email and a legal name. */
 const ORGANISATION = 'app.certified.actor.organization';
 const ORGANISATION_FIELDS = ['$type', 'createdAt', 'displayName', 'name', 'shortDescription', 'description', 'longDescription', 'organizationType', 'urls', 'location', 'langs'];
+const OPEN_SOCIAL_NOTE = 'Parent-and-child links between communities on Open Social that both sides approved, read from the two communities’ own repositories. Both sides were written by one server, Open Social’s, logged in as each community in turn; the org-os network reads them and writes none. A request still pending is not here, nor who asked.';
 const REBUILD = 'npm run index:rebuild && npm run index:snapshot';
 const SUMMARY_MAX = 300;
 // A collection is one subject read across libraries; names in this file that still say shelf mean one (decided 28 Nov 2026).
@@ -141,6 +143,11 @@ export function snapshotFiles(db, { now = new Date(), previous = null, leaveOut 
       const value = JSON.parse(r.record_json);
       if (!value || typeof value !== 'object' || Array.isArray(value)) return [];
       const taken = (v) => { const { value: clean, fields } = scrub(v); return [{ ...r, value: clean, withheld: fields }]; };
+      if (r.collection === HIERARCHY || r.collection === OS_PROFILE) {
+        // Kept by open-social.mjs's rule here too, whatever an older index stored.
+        const read = asRead(r.collection, value);
+        return read === null ? [] : taken(read);
+      }
       if (r.collection !== ORGANISATION) return taken(value);
       if (value.visibility !== undefined && value.visibility !== 'public') return [];
       return taken(Object.fromEntries(ORGANISATION_FIELDS.filter((k) => Object.hasOwn(value, k)).map((k) => [k, value[k]])));
@@ -160,7 +167,7 @@ export function snapshotFiles(db, { now = new Date(), previous = null, leaveOut 
 
   const quiet = new Set([...left, ...nobody]);
   const kept = parsed
-    .filter((r) => listed.has(r.did) && !nobody.has(r.did) && !pointsAt(r.value.subject, quiet))
+    .filter((r) => listed.has(r.did) && !nobody.has(r.did) && !pointsAt(r.value.subject, quiet) && !pointsAt(r.value.counterpartyDid, quiet))
     // New to the index: when it stored the record (the rebuild, or the moment index:follow saw it arrive).
     .map((r) => ({ ...r, firstSeen: seenBefore.get(r.uri) ?? r.indexed_at ?? readAt }))
     .sort(byUri);
@@ -209,6 +216,9 @@ export function snapshotFiles(db, { now = new Date(), previous = null, leaveOut 
   for (const r of kept) count.set(r.did, (count.get(r.did) ?? 0) + 1);
   let collections = [];
   try { collections = JSON.parse(getMeta(db, 'patterns') ?? '[]'); } catch { collections = []; }
+  if (collections.includes(HIERARCHY)) {
+    files.set('links/open-social.json', { note: OPEN_SOCIAL_NOTE, readAt, pairs: hierarchyPairs(kept) });
+  }
   files.set('snapshot.json', {
     note: NOTE,
     readAt,

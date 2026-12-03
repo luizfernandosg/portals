@@ -3,6 +3,7 @@
 import { pathToFileURL } from 'node:url';
 import { loadConfig, matchesCollection } from './config.mjs';
 import { deleteRecord, getMeta, openDb, setMeta, transaction, upsertRecord } from './db.mjs';
+import { asRead } from './open-social.mjs';
 
 const REWIND_ON_RECONNECT_US = 5_000_000;
 
@@ -52,7 +53,13 @@ function applyInner(db, event, memberDids, patterns, now) {
   }
   if (operation === 'create' || operation === 'update') {
     if (!record || typeof record !== 'object') return 'ignored';
-    upsertRecord(db, { uri, did, collection, rkey, cid, value: record }, now().toISOString());
+    // A record kept only in part is stored trimmed; one no longer kept (an Open Social side gone back to pending) leaves.
+    const value = asRead(collection, record);
+    if (value === null) {
+      deleteRecord(db, uri);
+      return 'deleted';
+    }
+    upsertRecord(db, { uri, did, collection, rkey, cid, value }, now().toISOString());
     return operation === 'create' ? 'created' : 'updated';
   }
   return 'ignored';

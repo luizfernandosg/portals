@@ -87,7 +87,11 @@ fields are the group's own words, titles among them. A public page shows a group
 
 Followed record types: the network's own types (`org.orgosnetwork.profile`, `.link`, and the drafts
 `.need` and `.offer`), the federation's `xyz.regencoordination.kb.*`, and
-Certified's `app.certified.actor.organization` and `org.hypercerts.context.attachment`.
+Certified's `app.certified.actor.organization` and `org.hypercerts.context.attachment`, and Open Social's
+`community.opensocial.hierarchy` and `community.opensocial.profile`, read and not adopted
+([Q30](../docs/DESIGN.md#decisions); `src/open-social.mjs`): a hierarchy side is kept only when approved, and never
+with who asked; a profile only by its name, description, joining type and date. Open Social's records about persons
+(membership, admins) are refused like Bluesky's.
 
 Privacy floor:
 

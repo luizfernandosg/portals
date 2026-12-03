@@ -62,6 +62,7 @@ database on the keeper's machine (`ORG_OS_NETWORK_INDEX`, already built).
 |---|---|
 | `snapshot.json` | When it was read; the last withdrawal applied; the followed record types; each account's name, handle, account host, authorities and record count, and how it came onto the list; a SHA-256 of each file; the command that rebuilds it |
 | `records/<collection>.json` | Every record held, as published: address, account, CID, the record, and `firstSeen` (section 5) |
+| `links/open-social.json` | Parent-and-child links on Open Social that both sides approved, `{ parent, child, since }`, said to be written by one server (DESIGN Q30). Written when the index follows the hierarchy |
 | `lately.json` | The newest records across the accounts, newest first, capped (say 50): address, account, date and which date it is, the link, and (as published) title and summary |
 | `search.json` | One row per record for the page's search: address, account, record type, subject, and (as published) title and summary. Never names pulled out of the text |
 | `shelves/<name>.json` | For each collection: the records on it, grouped by library, and the "cites" and "same source" lines ([SHELVES.md](SHELVES.md)) |

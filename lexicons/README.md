@@ -92,7 +92,7 @@ nothing else.
 - `<authority>.<name>.json`: built output, committed.
 - `examples/valid/`, `examples/invalid/`: example records for fictional organisations. The first
   part of each file name is the type. Each invalid example fails for one stated reason
-  (`test/examples.test.mjs`).
+  (`test/lexicons/examples.test.mjs`).
 - `vendor/com.atproto.repo.strongRef.json`: an unchanged copy of the atproto lexicon, used so
   validation runs offline. It is not forked and is never edited here. Certified's and Hypercerts'
   lexicons are not needed to validate these.

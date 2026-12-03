@@ -1,8 +1,8 @@
-// test/helpers.mjs: load the committed lexicons and examples (not a test file; see package.json "test").
+// test/lexicons/helpers.mjs: load the committed lexicons and examples (not a test file; see package.json "test").
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { Lexicons } from '@atproto/lexicon';
-import { LEXICONS_DIR, EXAMPLES_DIR, readAuthority } from '../scripts/build-lexicons.mjs';
+import { LEXICONS_DIR, EXAMPLES_DIR, readAuthority } from '../../scripts/build-lexicons.mjs';
 
 export const AUTHORITY = readAuthority();
 export const NAMES = ['link', 'need', 'offer', 'profile'];

@@ -11,11 +11,11 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   PUBLISHED, DRAFTS, SCHEMA_COLLECTION, ENV, main, parseArgs, selectNames, schemaRecords, txtName, apply, UsageError,
-} from '../scripts/publish-lexicons.mjs';
-import { build, LEXICONS_DIR } from '../scripts/build-lexicons.mjs';
+} from '../../scripts/publish-lexicons.mjs';
+import { build, LEXICONS_DIR } from '../../scripts/build-lexicons.mjs';
 import { AUTHORITY } from './helpers.mjs';
 
-const SCRIPT = fileURLToPath(new URL('../scripts/publish-lexicons.mjs', import.meta.url));
+const SCRIPT = fileURLToPath(new URL('../../scripts/publish-lexicons.mjs', import.meta.url));
 const DID = 'did:plc:aaaaaaaaaaaaaaaaaaaaaaaa';
 const HANDLE = 'orgosnetwork.test';
 const PASSWORD = 'abcd-efgh-ijkl-mnop';

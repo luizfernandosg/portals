@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { isValidLexiconDoc } from '@atproto/lexicon';
-import { build } from '../scripts/build-lexicons.mjs';
+import { build } from '../../scripts/build-lexicons.mjs';
 import { AUTHORITY, NAMES, networkLexicons, lexiconSet, propertyNames, valuesOf } from './helpers.mjs';
 
 const lexicons = networkLexicons();

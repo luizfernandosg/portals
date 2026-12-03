@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, readFileSync, readdirSync, writeFileSync, mkdirSync, cpSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { build, renderLexicons, assertAuthority, EXAMPLES_DIR, TOKEN } from '../scripts/build-lexicons.mjs';
+import { build, renderLexicons, assertAuthority, EXAMPLES_DIR, TOKEN } from '../../scripts/build-lexicons.mjs';
 import { AUTHORITY, NAMES, lexiconSet } from './helpers.mjs';
 
 const tmp = (t) => { const d = mkdtempSync(join(tmpdir(), 'kn-vocab-')); t.after(() => rmSync(d, { recursive: true, force: true })); return d; };

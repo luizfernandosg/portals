@@ -54,6 +54,14 @@ have each published the link (Q8).
 - A section shows only when something public exists for it.
 - It is its own small app, reading the index.
 
+**Q30. Open Social, and people's membership.** Open Social is read, not adopted. The index reads its community
+hierarchy and profile as it reads Certified: a pair approved on both sides is a mutual link, shown as written through
+Open Social, and pending requests and the name of who asked are never kept. Its server writes both sides of a
+hierarchy, and a hierarchy works only between communities on the same server, so it is not the network's base.
+People's membership (joining, admins, roles, member-only posts) becomes an option each instance runs for its own
+people, self-hosted; links between organisations stay `link`, each side written by its own organisation. The software
+is chosen after comparing Open Social with Atmosphere Groups' group host. *Decided 2 Dec 2026.*
+
 ## Phases
 
 1. **Certified.** org-os's knowledge tooling (`org-os-kms`) reads and publishes alongside Certified
@@ -62,6 +70,7 @@ have each published the link (Q8).
 3. **Federation on atproto.**
 4. **The index**, and one page to browse it.
 5. **Proposals back to org-os.**
+6. **People's membership, per instance** (Q30).
 
 Today: phase 3's code and phase 1's connector are released in org-os 0.7.4 and 0.7.5. Phases 2 and 4
 are the drafts in this repository (`lexicons/`, `index/`). Phase 2 has its domain, `orgosnetwork.org`,

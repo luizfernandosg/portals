@@ -33,9 +33,10 @@ output folder must be outside org-os and is not the repository itself. Open `out
 local server (fonts don't load over `file://`). `out/model.json` is the model the page was drawn
 from.
 
-## Read and hand-written
+## What it shows
 
-Read from the index (no `example` marker):
+Everything is read from the index. A section shows only when something public exists for it, as on
+the Hub portal (DESIGN Q24), and the top menu and the section numbers follow what is shown:
 
 - the organisations: name, DID, handle, account state (no account / not read / account with nothing
   followed / publishing), where the account lives, counts per collection, and what each says about
@@ -48,12 +49,13 @@ Read from the index (no `example` marker):
   date each record gives itself (`createdAt`, else `last_reviewed`; ties by URI), titled only where
   the record has a title. One drafted with AI says what its record says, with no day of review; one whose title states an
   amount of money, where the page can tell that it does, or is longer than 300 characters is left out;
-- needs and offers, when any `org.orgosnetwork.need` or `.offer` is published;
+- needs and offers, only when an `org.orgosnetwork.need` or `.offer` is published;
 - the hero's figures and the date of the reading.
 
-Still hand-written, and marked `example`: the needs and offers shown while none is published, the
-Joining section, and the foot's "also on" links. The hero's words are the network's own, as in the
-mock-up.
+With no record at all, the page shows the hero, the map and the organisations. Nothing is
+hand-written: the examples (needs and offers, Joining, the foot's "also on" links) stay in the
+[mock-up](../explorations/portal-mockup/render.tsx). Joining comes back when the index reads how each
+network takes requests, in its own words. The hero's words are the network's own, as in the mock-up.
 
 ## Files
 

@@ -35,18 +35,14 @@ export async function loadKit(admin) {
   return { React, renderToStaticMarkup, PortalTop, Hero, PortalSection, HouseNode };
 }
 
-/** What is still hand-written: the needs and offers shown while none is published (invented, and so are the organisations), and the joining section. */
-export const EXAMPLE_ASKS = [
-  { who: 'Riverbend Seed Library', kind: 'need', title: 'Cold storage for 40 kg of seed over the winter', reply: 'reply to the library' },
-  { who: 'Valley Commons', kind: 'offer', title: 'A shared cold room, two shelves free until March', reply: 'ask the commons' },
-  { who: 'Hillside Tool Co-op', kind: 'need', title: 'A spring workshop for its members', reply: 'reply to the co-op' },
-];
+// Q24: a section shows only when something public exists for it, as on the Hub portal. Nothing on this page is
+// hand-written; the mock-ups (explorations/) keep their examples, marked. Joining comes back when the index reads how each
+// network takes requests, in its own words.
 
 export function renderPage(kit, model) {
   const { React, renderToStaticMarkup, PortalTop, Hero, PortalSection, HouseNode } = kit;
   const h = React.createElement;
   const F = React.Fragment;
-  const Ex = () => h('span', { className: 'nx-ex' }, 'example');
   const { orgs, map, totals } = model;
   const layout = layoutMap(map);
   const byId = new Map(orgs.map((o) => [o.id, o]));
@@ -119,7 +115,7 @@ export function renderPage(kit, model) {
       o.did ? h('p', { className: 'portal-age nx-did' }, o.did) : null);
   };
 
-  // ---- 02 needs and offers: real when published; else the hand-written rows, each marked
+  // ---- needs and offers: only the published ones
   const realAsks = model.asks.map((a) =>
     h('li', { key: a.uri, className: 'portal-row' },
       h('span', { className: 'portal-row-id' }, a.kind),
@@ -127,18 +123,9 @@ export function renderPage(kit, model) {
         h('span', { className: 'portal-row-t' }, a.title),
         h('span', { className: 'portal-row-s' }, [a.who, a.status, a.day].filter(Boolean).join(' · '))),
       h('span', { className: a.kind === 'offer' ? 'portal-pill is-done' : 'portal-pill' }, upper(a.kind))));
-  const exampleAsks = EXAMPLE_ASKS.map((a) =>
-    h('li', { key: a.title, className: 'portal-row' },
-      h('span', { className: 'portal-row-id' }, a.kind),
-      h('span', { className: 'portal-row-m' },
-        h('span', { className: 'portal-row-t' }, a.title),
-        h('span', { className: 'portal-row-s' }, `${a.who} · ${a.reply} · `, h(Ex))),
-      h('span', { className: a.kind === 'offer' ? 'portal-pill is-done' : 'portal-pill' }, upper(a.kind))));
 
-  // ---- 03 what they know: topics and the latest records, read from the index
-  const knowLead = totals.records
-    ? `${formatCount(totals.records)} ${plural('record', totals.records)}, read from the accounts of ${totals.publishing} ${plural('member', totals.publishing)} in the vocabularies the network follows. Each stays in its publisher’s own repository.${testsWords(model.tests)}`
-    : 'Nothing published yet in the vocabularies the network follows.';
+  // ---- what they know: topics and the latest records, read from the index
+  const knowLead = `${formatCount(totals.records)} ${plural('record', totals.records)}, read from the accounts of ${totals.publishing} ${plural('member', totals.publishing)} in the vocabularies the network follows. Each stays in its publisher’s own repository.${testsWords(model.tests)}`;
   const latestRows = orgs.flatMap((o) =>
     o.latest.map((r) =>
       h('li', { key: r.uri, className: 'portal-row' },
@@ -147,16 +134,24 @@ export function renderPage(kit, model) {
           h('span', { className: 'portal-row-t' }, r.title ?? h('span', { className: 'nx-quiet' }, `untitled ${r.kind}`)),
           h('span', { className: 'portal-row-s' }, [r.topic, o.from, r.mark, r.day].filter(Boolean).join(' · '))))));
 
+  // The sections shown, in order: the menu lists only these, and their numbers follow.
+  const sections = [
+    orgs.length ? { id: 'orgs', name: 'Organisations' } : null,
+    realAsks.length ? { id: 'asks', name: 'Needs and offers' } : null,
+    totals.records ? { id: 'know', name: 'What they know' } : null,
+  ].filter(Boolean);
+  const has = (id) => sections.some((x) => x.id === id);
+  const no = (id) => String(sections.findIndex((x) => x.id === id) + 1).padStart(2, '0');
+
   const Page = () =>
     h('div', { className: 'portal-page' },
       h('a', { className: 'skip', href: '#portal-main' }, 'Skip to the portal'),
       h('p', { className: 'portal-notice' },
-        `Built locally from the network’s index${readAt ? `, read ${readAt}` : ''}. The organisations, the map and what they know are read from it; what is marked `,
-        h('span', { className: 'nx-ex' }, 'example'), ' is still hand-written.'),
+        `Built locally from the network’s index${readAt ? `, read ${readAt}` : ''}. Everything on this page is read from it; a section shows once something public exists for it.`),
       h('div', { className: 'portal' },
         h(PortalTop, {
           org: { name: 'The org-os network' },
-          nav: [{ id: 'orgs', name: 'Organisations' }, { id: 'asks', name: 'Needs and offers' }, { id: 'know', name: 'What they know' }, { id: 'join', name: 'Joining' }],
+          nav: sections,
           members: null,
         }),
         h('main', { id: 'portal-main' },
@@ -173,15 +168,11 @@ export function renderPage(kit, model) {
             ],
           }),
           h(Plate),
-          h(PortalSection, { id: 'orgs', no: '01', name: 'Organisations', lead: 'Who is in the network, in their own words, and where to find them.' },
+          has('orgs') && h(PortalSection, { id: 'orgs', no: no('orgs'), name: 'Organisations', lead: 'Who is in the network, in their own words, and where to find them.' },
             h('div', { className: 'portal-cards nx-cards' }, orgs.map(Org))),
-          h(PortalSection, { id: 'asks', no: '02', name: 'Needs and offers', lead: 'What the organisations are looking for, and what they can give. Answers go to them directly.' },
-            realAsks.length
-              ? h('ul', { className: 'portal-ledger' }, realAsks)
-              : h(F, null,
-                h('p', { className: 'portal-card-p nx-quiet nx-gap' }, 'No organisation publishes needs or offers yet: the two record types stay drafts until they are designed with Weave. The rows below show what one would look like; the organisations in them are invented.'),
-                h('ul', { className: 'portal-ledger' }, exampleAsks))),
-          h(PortalSection, { id: 'know', no: '03', name: 'What they know', lead: knowLead },
+          has('asks') && h(PortalSection, { id: 'asks', no: no('asks'), name: 'Needs and offers', lead: 'What the organisations are looking for, and what they can give. Answers go to them directly.' },
+            h('ul', { className: 'portal-ledger' }, realAsks)),
+          has('know') && h(PortalSection, { id: 'know', no: no('know'), name: 'What they know', lead: knowLead },
             model.topics.length
               ? h('ul', { className: 'portal-facts nx-topics' },
                 model.topics.map((t) => h('li', { key: t.domain, className: 'portal-fact' }, h('span', { className: 'portal-fact-f' }, formatCount(t.count)), ' ', h('span', { className: 'portal-fact-l' }, upper(t.words)))))
@@ -189,21 +180,8 @@ export function renderPage(kit, model) {
             latestRows.length ? h('ul', { className: 'portal-ledger' }, latestRows) : null,
             model.collections.length
               ? h('p', { className: 'portal-age nx-gap-top' }, 'By kind: ', listWords(model.collections.map((c) => `${formatCount(c.count)} ${plural(c.kind, c.count)} (${c.collection})`)), '. The latest of each member, by the date each record gives itself.')
-              : null),
-          h(PortalSection, { id: 'join', no: '04', name: 'Joining', lead: 'An organisation joins one of the networks, and each network decides for itself. Once both sides say so, it appears here.' },
-            h('div', { className: 'portal-cards' },
-              h('article', { className: 'portal-card' },
-                h('p', { className: 'portal-eyebrow' }, 'ReFi DAO'),
-                h('h3', { className: 'portal-card-t' }, 'Local nodes and allied groups'),
-                h('p', { className: 'portal-card-p' }, 'The council decides each request. ', h(Ex)),
-                h('p', { className: 'portal-age' }, 'Ask from your org-os Hub (Join a network) or on its repository. ', h(Ex))),
-              h('article', { className: 'portal-card' },
-                h('p', { className: 'portal-eyebrow' }, 'Regen Coordination'),
-                h('h3', { className: 'portal-card-t' }, 'Regenerative communities'),
-                h('p', { className: 'portal-card-p nx-quiet' }, 'Not taking requests through the network yet. ', h(Ex)),
-                h('p', { className: 'portal-age' }, 'Through its own channels, for now. ', h(Ex)))))),
+              : null)),
         h('footer', { className: 'portal-foot' },
-          h('p', { className: 'portal-foot-p' }, 'Also on ', h('a', { href: '#' }, 'Certified'), ' · ', h('a', { href: '#' }, 'the network’s feed'), ' (in any atproto app, coming) ', h(Ex)),
           h('p', { className: 'portal-foot-p' }, `Every record lives in its publisher’s own repository; the index behind this page can be rebuilt by anyone${readAt ? ` (this reading: ${readAt}, ${formatCount(totals.records)} ${plural('record', totals.records)})` : ''}.`),
           h('p', { className: 'portal-foot-p' }, 'The org-os network · org-os'))));
 
@@ -224,7 +202,6 @@ ${renderToStaticMarkup(h(Page))}
 }
 
 const CSS = `
-.nx-ex { font: var(--fw-medium) var(--fs-micro)/1 var(--mono); color: var(--attn); letter-spacing: var(--ls-eyebrow); text-transform: uppercase; }
 .nx-quiet { color: var(--faint); }
 .nx-canvas { min-block-size: 0; inline-size: 934px; max-inline-size: 100%; margin-inline: auto; }
 .nx-edges { position: absolute; inset: 0; inline-size: 934px; }
@@ -239,7 +216,6 @@ const CSS = `
 .nx-note { padding: 0 24px 16px; margin: 0; font: var(--fs-micro)/1.5 var(--mono); color: var(--faint); text-wrap: pretty; }
 .nx-narrow { display: none; }
 .nx-did { font-family: var(--mono); overflow-wrap: anywhere; }
-.nx-gap { margin-block-end: var(--sp-8); }
 .nx-gap-top { margin-block-start: var(--sp-8); overflow-wrap: anywhere; }
 .nx-topics { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-block-end: var(--sp-10); }
 .nx-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }

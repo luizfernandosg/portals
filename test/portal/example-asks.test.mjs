@@ -1,14 +1,20 @@
-// The rows shown while nobody publishes a need or an offer. This page is public: no real organisation is given one it never said.
+// The example needs and offers of the two mock-ups (the portal draws only published ones, DESIGN Q24). They are public:
+// no real organisation is given one it never said.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { EXAMPLE_ASKS } from '../../portal/src/render.mjs';
 
 const read = (f) => readFileSync(new URL(`../../${f}`, import.meta.url), 'utf8');
 /** The words the list's own names and handles are made of, so that no name is written here; the plain nouns among them aside. */
 const realWords = () => JSON.parse(read('index/members.json')).members.flatMap((m) => `${m.name} ${m.handle ?? ''}`.toLowerCase().split(/[^\p{L}]+/u))
   .filter((w) => w.length > 2 && !['certified', 'one', 'bsky', 'social', 'commons', 'knowledge', 'coordination'].includes(w));
 const INVENTED = ['Riverbend Seed Library', 'Valley Commons', 'Hillside Tool Co-op'];
+/** The mock-ups' rows, as they were on the portal page before it drew only what is published. */
+const EXAMPLE_ASKS = [
+  { who: 'Riverbend Seed Library', kind: 'need', title: 'Cold storage for 40 kg of seed over the winter', reply: 'reply to the library' },
+  { who: 'Valley Commons', kind: 'offer', title: 'A shared cold room, two shelves free until March', reply: 'ask the commons' },
+  { who: 'Hillside Tool Co-op', kind: 'need', title: 'A spring workshop for its members', reply: 'reply to the co-op' },
+];
 
 test('an example need or offer is an invented organisation’s, and none the index reads', () => {
   assert.equal(EXAMPLE_ASKS.length, 3);
@@ -28,8 +34,10 @@ test('an example sends nobody anywhere: it names no site, no place and no group 
   }
 });
 
-test('the page says that they do not exist, beside the rows', () => {
-  assert.match(read('portal/src/render.mjs'), /The rows below show what one would look like; the organisations in them are invented\./);
+test('the portal holds none of them: it draws only needs and offers that are published', () => {
+  const source = read('portal/src/render.mjs');
+  for (const a of EXAMPLE_ASKS) assert.ok(!source.includes(a.who) && !source.includes(a.title), a.who);
+  assert.doesNotMatch(source, /EXAMPLE_ASKS|nx-ex/);
 });
 
 // The portal's mock-up is public too. Its page was built by hand from render.tsx, so both files are held to the same rows.

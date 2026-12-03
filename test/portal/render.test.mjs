@@ -52,15 +52,39 @@ test('the page draws the index with no example marker on read data, and says the
   assert.match(section(html, 'know'), /Soil carbon claim/);
   assert.match(section(html, 'asks'), /Advice on cold storage/);
   assert.doesNotMatch(section(html, 'asks'), /nx-ex/, 'a published need replaces the examples');
-  assert.match(section(html, 'join'), /nx-ex/, 'joining is still hand-written and marked');
   assert.ok(!html.includes(OUTSIDER) && !html.includes('Not a member'));
 });
 
-test('with no need or offer published, the hand-written rows stay, each marked', { skip }, () => {
+// Q24: a section shows only when something public exists for it; the examples stay in the mock-up.
+const shown = (html) => ['orgs', 'asks', 'know', 'join'].filter((id) => html.includes(`id="${id}"`));
+const navTo = (html) => [...html.matchAll(/href="#(orgs|asks|know|join)"/g)].map((m) => m[1]);
+const numberOf = (html, id) => /<p class="portal-sec-no"[^>]*>(\d+)<\/p>/.exec(section(html, id))?.[1];
+
+test('nothing hand-written is drawn: no example marker, no joining section, the nav lists what is shown', { skip }, () => {
+  const { html } = build(recordsNoLinks, 'noexamples');
+  assert.doesNotMatch(html, /nx-ex/, 'no example marker anywhere');
+  assert.doesNotMatch(html, /hand-written/);
+  assert.deepEqual(shown(html), ['orgs', 'asks', 'know']);
+  assert.deepEqual([...new Set(navTo(html))], ['orgs', 'asks', 'know']);
+  assert.deepEqual(['orgs', 'asks', 'know'].map((id) => numberOf(html, id)), ['01', '02', '03']);
+  assert.doesNotMatch(html, /the network’s feed/, 'the foot has no promised links');
+});
+
+test('with no need or offer published, the needs and offers section and its nav entry are hidden, and the next takes its number', { skip }, () => {
   const { html } = build(recordsNoLinks.filter((r) => !r.collection.endsWith('.need')), 'noasks');
-  const asks = section(html, 'asks');
-  assert.match(asks, /No organisation publishes needs or offers yet/);
-  assert.equal(asks.match(/class="nx-ex"/g).length, 3);
+  assert.deepEqual(shown(html), ['orgs', 'know']);
+  assert.ok(!navTo(html).includes('asks'));
+  assert.equal(numberOf(html, 'know'), '02');
+  assert.doesNotMatch(html, /nx-ex/);
+  assert.doesNotMatch(html, /Riverbend Seed Library|Hillside Tool Co-op/, 'the mock-up’s invented rows are not on the page');
+});
+
+test('with no record published, only the organisations and the map show', { skip }, () => {
+  const { html } = build([], 'norecords');
+  assert.deepEqual(shown(html), ['orgs']);
+  assert.deepEqual([...new Set(navTo(html))], ['orgs']);
+  assert.match(html, /class="hnode/);
+  assert.doesNotMatch(html, /nx-ex/);
 });
 
 test('link records draw lines, mutual solid and one-sided faint, and never the outside organisation', { skip }, () => {

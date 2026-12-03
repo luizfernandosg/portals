@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { after, before, test } from 'node:test';
 import { openDb, replaceAll } from '../../index/src/db.mjs';
-import { OUTSIDER, REBUILT_AT, ROSTER_DIR, links, members, recordsNoLinks } from './fixtures.mjs';
+import { OUTSIDER, REBUILT_AT, ROSTER_DIR, links, members, openSocial, recordsNoLinks } from './fixtures.mjs';
 
 const ADMIN = process.env.ORG_OS_ADMIN;
 const skip = ADMIN ? false : 'set ORG_OS_ADMIN to org-os packages/admin to draw the page';
@@ -85,6 +85,21 @@ test('with no record published, only the organisations and the map show', { skip
   assert.deepEqual([...new Set(navTo(html))], ['orgs']);
   assert.match(html, /class="hnode/);
   assert.doesNotMatch(html, /nx-ex/);
+});
+
+test('a link written through Open Social is drawn dotted, keyed and said so on both cards', { skip }, () => {
+  const { html } = build([...recordsNoLinks, ...openSocial], 'opensocial');
+  assert.equal(html.match(/<path class="hedge nx-os"/g).length, 1);
+  assert.match(html, /class="nx-k-os"><\/span> written through Open Social/);
+  assert.match(section(html, 'plate-h'), /1 of them through Open Social, whose server wrote both sides/);
+  assert.match(card(html, 'quiet-grove'), /member of Valley Commons \(through Open Social\)/);
+  assert.match(card(html, 'valley-commons'), /Quiet Grove is a member \(through Open Social\)/);
+});
+
+test('with no Open Social link, the page does not speak of it', { skip }, () => {
+  const { html } = build([...recordsNoLinks, ...links], 'nolinkos');
+  assert.doesNotMatch(html, /Open Social/);
+  assert.doesNotMatch(html, /class="[^"]*nx-(k-)?os\b/, 'no line or key drawn as Open Social’s');
 });
 
 test('link records draw lines, mutual solid and one-sided faint, and never the outside organisation', { skip }, () => {

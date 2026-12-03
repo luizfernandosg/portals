@@ -7,6 +7,7 @@
 // records: the index's records ({ uri, did, collection, rkey, record }), record being the parsed JSON.
 // rebuiltAt: the index's rebuilt_at (an ISO date), or null.
 
+import { hierarchyPairs } from '../../index/src/open-social.mjs';
 import { fromWhom, markOf, statesAmount } from './words.mjs';
 
 export const NETWORK = 'org.orgosnetwork';
@@ -164,6 +165,8 @@ function selfDescription(records) {
 /**
  * The network map: one node per member of the roster; one edge per pair that a link record joins, mutual when both
  * sides published it. Links to DIDs outside the roster are counted, never drawn or named (index privacy floor).
+ * Open Social's parent-and-child pairs that both sides approved are member lines too, marked `via: 'opensocial'`,
+ * since one server wrote both sides (DESIGN Q30); where our own link already joins the pair, ours stands alone.
  */
 export function networkMap(roster, recordsByDid) {
   const didToId = new Map(roster.filter((m) => m.did).map((m) => [m.did, slug(m.name)]));
@@ -200,10 +203,19 @@ export function networkMap(roster, recordsByDid) {
       pairs.set(key, seen);
     }
   }
+  let fromOpenSocial = 0;
+  const all = roster.filter((m) => m.did).flatMap((m) => (recordsByDid.get(m.did) ?? []).map((r) => ({ did: m.did, collection: r.collection, value: r.record })));
+  for (const { parent, child } of hierarchyPairs(all)) {
+    const key = `member ${parent} ${child}`;
+    // Both sides are roster members: the pairs are read from their records only.
+    if (pairs.has(key)) continue;
+    pairs.set(key, { from: didToId.get(parent), to: didToId.get(child), relation: 'member', via: 'opensocial', sides: new Set([parent, child]) });
+    fromOpenSocial++;
+  }
   const edges = [...pairs.values()]
-    .map(({ sides, ...e }) => ({ ...e, mutual: sides.size === 2 }))
+    .map(({ sides, via, ...e }) => ({ ...e, mutual: sides.size === 2, ...(via ? { via } : {}) }))
     .sort((a, b) => `${a.relation} ${a.from} ${a.to}`.localeCompare(`${b.relation} ${b.from} ${b.to}`));
-  return { edges, links, empty: edges.length === 0 };
+  return { edges, links, fromOpenSocial, empty: edges.length === 0 };
 }
 
 export function portalModel({ roster, members = [], records = [], rebuiltAt = null }, { latest = 5, topics = 8 } = {}) {
@@ -308,7 +320,7 @@ export function portalModel({ roster, members = [], records = [], rebuiltAt = nu
     },
     orgs,
     tests: orgs.filter((o) => o.test).map((o) => o.name),
-    map: { nodes, edges: map.edges, links: map.links, empty: map.empty },
+    map: { nodes, edges: map.edges, links: map.links, fromOpenSocial: map.fromOpenSocial, empty: map.empty },
     collections,
     topics: topicList,
     asks,

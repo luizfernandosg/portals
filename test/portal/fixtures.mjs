@@ -67,6 +67,28 @@ export const links = [
   rec(VALLEY, 'org.orgosnetwork.link', 'l5', { subject: RIVER, relation: 'friendOf', createdAt: '2026-11-22T12:00:00.000Z' }),
 ];
 
+// Open Social's community hierarchy (DESIGN Q30): Valley is Grove's parent, both sides approved; written by one server.
+const HIERARCHY = 'community.opensocial.hierarchy';
+const side = (role, counterpartyDid, status = 'approved') => ({ role, counterpartyDid, status, createdAt: '2026-07-02T10:00:00.000Z' });
+export const openSocial = [
+  rec(VALLEY, HIERARCHY, 'h1', side('parent', GROVE)),
+  rec(GROVE, HIERARCHY, 'h2', side('child', VALLEY)),
+];
+/** One side only, and one still pending: neither is a link. */
+export const openSocialHalf = [
+  rec(VALLEY, HIERARCHY, 'h3', side('parent', RIVER)),
+  rec(RIVER, HIERARCHY, 'h4', side('child', VALLEY, 'pending')),
+];
+/** The same pair our own link already joins (River is a member of Valley). */
+export const openSocialSame = [
+  rec(VALLEY, HIERARCHY, 'h5', side('parent', RIVER)),
+  rec(RIVER, HIERARCHY, 'h6', side('child', VALLEY)),
+];
+/** Valley's parent is outside the roster. */
+export const openSocialOutside = [
+  rec(VALLEY, HIERARCHY, 'h7', side('child', OUTSIDER)),
+];
+
 export const REBUILT_AT = '2026-11-26T21:21:47.213Z';
 
 export const index = (records = recordsNoLinks) => ({ roster, members, records, rebuiltAt: REBUILT_AT });

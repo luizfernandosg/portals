@@ -9,11 +9,11 @@ export const roster = JSON.parse(readFileSync(new URL('./fixtures/members.json',
   caveat: m.caveat ?? null,
 }));
 
-const VALLEY = 'did:plc:examplevalleycommons';
-const RIVER = 'did:plc:exampleriverbendseeds';
+const VALLEY = 'did:plc:examplevalleycommonsaaaa';
+const RIVER = 'did:plc:exampleriverbendseedsaaa';
 const HILL = 'did:web:hilltop.example';
-const GROVE = 'did:plc:examplequietgrove';
-export const OUTSIDER = 'did:plc:exampleoutsiderorg';
+const GROVE = 'did:plc:examplequietgroveaaaaaaa';
+export const OUTSIDER = 'did:plc:exampleoutsiderorgaaaaaa';
 export const DIDS = { VALLEY, RIVER, HILL, GROVE };
 
 /** What the index's members table holds after a rebuild: Hilltop's read failed (--partial), so it has no PDS. */
@@ -66,6 +66,9 @@ export const links = [
   rec(VALLEY, 'org.orgosnetwork.link', 'l4', { subject: OUTSIDER, relation: 'peerOf', createdAt: '2026-11-22T12:00:00.000Z' }),
   rec(VALLEY, 'org.orgosnetwork.link', 'l5', { subject: RIVER, relation: 'friendOf', createdAt: '2026-11-22T12:00:00.000Z' }),
 ];
+
+/** Valley says Hilltop is its member; the index could not read Hilltop (no PDS), so the other side is unknown. */
+export const linkToUnread = rec(VALLEY, 'org.orgosnetwork.link', 'l6', { subject: HILL, relation: 'hasMember', createdAt: '2026-11-22T12:30:00.000Z' });
 
 // Open Social's community hierarchy (DESIGN Q30): Valley is Grove's parent, both sides approved; written by one server.
 const HIERARCHY = 'community.opensocial.hierarchy';

@@ -12,7 +12,7 @@ import {
   recordTitle,
   slug,
 } from '../../portal/src/model.mjs';
-import { DIDS, OUTSIDER, REBUILT_AT, index, links, recordsNoLinks } from './fixtures.mjs';
+import { DIDS, OUTSIDER, REBUILT_AT, index, linkToUnread, links, recordsNoLinks } from './fixtures.mjs';
 
 const byId = (model, id) => model.orgs.find((o) => o.id === id);
 
@@ -124,7 +124,7 @@ test('with no link records the map has every member as a node and no edge, and s
   const m = portalModel(index());
   assert.equal(m.map.empty, true);
   assert.deepEqual(m.map.edges, []);
-  assert.deepEqual(m.map.links, { total: 0, drawn: 0, outside: 0, unreadable: 0 });
+  assert.deepEqual(m.map.links, { total: 0, drawn: 0, outside: 0, unreadable: 0, state: [] });
   assert.deepEqual(
     m.map.nodes.map((n) => [n.id, n.state, n.facts, n.parent]),
     [
@@ -141,10 +141,10 @@ test('link records become edges: mutual when both sides published, claimed when 
   const m = portalModel(index([...recordsNoLinks, ...links]));
   assert.equal(m.map.empty, false);
   assert.deepEqual(m.map.edges, [
-    { from: 'valley-commons', to: 'riverbend-seeds', relation: 'member', mutual: true },
-    { from: 'quiet-grove', to: 'riverbend-seeds', relation: 'peer', mutual: false },
+    { from: 'valley-commons', to: 'riverbend-seeds', relation: 'member', mutual: true, state: 'mutual' },
+    { from: 'quiet-grove', to: 'riverbend-seeds', relation: 'peer', mutual: false, state: 'claimed' },
   ]);
-  assert.deepEqual(m.map.links, { total: 5, drawn: 3, outside: 1, unreadable: 1 });
+  assert.deepEqual({ ...m.map.links, state: undefined }, { total: 5, drawn: 3, outside: 1, unreadable: 1, state: undefined });
   assert.equal(m.map.nodes.find((n) => n.id === 'valley-commons').parent, true);
   assert.equal(m.map.nodes.find((n) => n.id === 'riverbend-seeds').parent, false);
   assert.ok(!JSON.stringify(m.map).includes(OUTSIDER), 'the outside DID is not in the map');
@@ -152,7 +152,37 @@ test('link records become edges: mutual when both sides published, claimed when 
 
 test('a one-sided memberOf is a claimed membership edge', () => {
   const m = portalModel(index([...recordsNoLinks, links[0]]));
-  assert.deepEqual(m.map.edges, [{ from: 'valley-commons', to: 'riverbend-seeds', relation: 'member', mutual: false }]);
+  assert.deepEqual(m.map.edges, [{ from: 'valley-commons', to: 'riverbend-seeds', relation: 'member', mutual: false, state: 'claimed' }]);
+});
+
+// The link's state comes from index/src/link-state.mjs, as the snapshot writes it.
+test('a link to an account the index could not read is unknown, never claimed', () => {
+  const m = portalModel(index([...recordsNoLinks, linkToUnread]));
+  assert.deepEqual(m.map.edges, [{ from: 'valley-commons', to: 'hilltop-toolshed', relation: 'member', mutual: false, state: 'unknown' }]);
+  assert.deepEqual(m.map.withdrawn, []);
+});
+
+test('two links on one line, in two networks, draw it as the stronger; a record about its own publisher is unreadable', () => {
+  const { RIVER, VALLEY } = DIDS;
+  const rec = (did, rkey, v) => ({ uri: `at://${did}/org.orgosnetwork.link/${rkey}`, did, collection: 'org.orgosnetwork.link', rkey, record: { createdAt: '2026-11-22T10:00:00.000Z', ...v } });
+  const m = portalModel(index([...recordsNoLinks,
+    rec(RIVER, 'n1', { subject: VALLEY, relation: 'memberOf', network: 'First' }),
+    rec(RIVER, 'n2', { subject: VALLEY, relation: 'memberOf', network: 'Second' }),
+    rec(VALLEY, 'n3', { subject: RIVER, relation: 'hasMember', network: 'First' }),
+    rec(VALLEY, 'n4', { subject: VALLEY, relation: 'peerOf' }),
+  ]));
+  assert.deepEqual(m.map.edges, [{ from: 'valley-commons', to: 'riverbend-seeds', relation: 'member', mutual: true, state: 'mutual' }]);
+  assert.deepEqual(m.map.links.state.map((l) => [l.network, l.state]), [['First', 'mutual'], ['Second', 'claimed']]);
+  assert.equal(m.map.links.unreadable, 1);
+  assert.equal(m.map.links.drawn, 3);
+});
+
+test('given the earlier links, a link both sides deleted is withdrawn: no line, named once', () => {
+  const before = portalModel(index([...recordsNoLinks, links[0], links[1]])).map.links;
+  assert.ok(Array.isArray(before.state) && before.state.length === 1, 'the model keeps the links it computed, to be read back');
+  const m = portalModel({ ...index(recordsNoLinks), previousLinks: before.state });
+  assert.deepEqual(m.map.edges, []);
+  assert.deepEqual(m.map.withdrawn, [{ from: 'valley-commons', to: 'riverbend-seeds', relation: 'member' }]);
 });
 
 test('an empty roster is refused', () => {

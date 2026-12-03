@@ -32,3 +32,13 @@ export function readIndexFile(dbPath = loadConfig().dbPath) {
     db.close();
   }
 }
+
+/** The links an earlier snapshot wrote (`<dir>/links/state.json`, index/src/snapshot.mjs), for the map to say what was
+ *  withdrawn since. A folder given without that file is refused: the page would otherwise say nothing was. */
+export function readPreviousLinks(dir) {
+  const file = path.join(dir, 'links', 'state.json');
+  if (!existsSync(file)) throw new Error(`--previous: there is no links/state.json in ${dir}`);
+  const links = JSON.parse(readFileSync(file, 'utf8'))?.links;
+  if (!Array.isArray(links)) throw new Error(`--previous: the links in ${file} are not a list`);
+  return links;
+}

@@ -24,7 +24,7 @@ open with the index's host (Q6).
 ```sh
 npm run index:rebuild                         # read-only GETs to plc.directory and the members' PDSes
 ORG_OS_ADMIN=<org-os>/packages/admin npm run portal:build
-# or: npm run portal:build -- --admin <org-os>/packages/admin [--db <index.sqlite>] [--out <dir>] [--roster <dir>]
+# or: npm run portal:build -- --admin <org-os>/packages/admin [--db <index.sqlite>] [--out <dir>] [--roster <dir>] [--previous <an earlier snapshot folder>]
 ```
 
 `packages/admin` needs its `node_modules` installed: the render runs with its `tsx` (and its
@@ -42,9 +42,13 @@ the Hub portal (DESIGN Q24), and the top menu and the section numbers follow wha
   followed / publishing), where the account lives, counts per collection, and what each says about
   itself: its `org.orgosnetwork.profile`, else its Certified `app.certified.actor.organization`
   (first paragraph only), with the host names of its own URLs;
-- the map: one node per member; one line per pair joined by `org.orgosnetwork.link` records, solid
-  when both sides published it, faint when one side has. Links to organisations outside the network
-  are counted, never drawn or named. With no link record the map draws no line and says so. A
+- the map: one node per member; one line per pair joined by `org.orgosnetwork.link` records, its state
+  computed from both sides' records by the index's `src/link-state.mjs`, as the snapshot writes it:
+  solid when both sides published it, faint when one side has, dashed and faint ("other side not read
+  yet") when the other side's account was not read. Given `--previous`, an earlier snapshot's folder,
+  a link deleted since then is drawn as no line and named in the map's note, once. Links to
+  organisations outside the network are counted, never drawn or named. With no link record the map
+  draws no line and says so. A
   parent-and-child pair on Open Social that both sides approved is a member line too, dotted, and
   said to be written through Open Social, whose server wrote both sides (DESIGN Q30); where a
   `link` already joins the pair, that line stands alone;

@@ -113,3 +113,24 @@ export function linkStates(a, b, { previous = [] } = {}) {
     })
     .sort((x, y) => `${x.relation}|${x.network ?? ''}`.localeCompare(`${y.relation}|${y.network ?? ''}`));
 }
+
+/**
+ * Every link between the accounts of a network, as the snapshot writes it and the portal draws it: `readings` maps each
+ * account's DID to its reading ({ records, readAt }) or to null when it was never read. Each pair is told from its first
+ * DID in sort order, so a later reading can take this answer back as `previous`. Pairs with no link are left out.
+ * @returns {({ a: string, b: string } & ReturnType<typeof linkStates>[number])[]}
+ */
+export function networkLinks(readings, { previous = [] } = {}) {
+  const dids = [...readings.keys()].filter(isDid).sort();
+  const out = [];
+  for (let i = 0; i < dids.length; i++) {
+    for (let j = i + 1; j < dids.length; j++) {
+      const [a, b] = [dids[i], dids[j]];
+      const before = (previous ?? []).filter((p) => p?.a === a && p?.b === b);
+      for (const l of linkStates({ did: a, reading: readings.get(a) ?? null }, { did: b, reading: readings.get(b) ?? null }, { previous: before })) {
+        out.push({ a, b, ...l });
+      }
+    }
+  }
+  return out;
+}

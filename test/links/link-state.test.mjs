@@ -4,7 +4,7 @@
 // no network.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { LINK, linkStates, parseLink } from '../../index/src/link-state.mjs';
+import { LINK, linkStates, networkLinks, parseLink } from '../../index/src/link-state.mjs';
 
 const A = 'did:plc:alderaaaaaaaaaaaaaaaaaaa';
 const B = 'did:plc:birchbbbbbbbbbbbbbbbbbbb';
@@ -135,4 +135,28 @@ test('parsing keeps the four fields, and refuses what the lexicon does not allow
 
 test('the two sides must be two organisations', () => {
   assert.throws(() => linkStates(side(A, []), side(A, [])), /two organisations/);
+});
+
+// ---- every pair of a network, as the snapshot and the portal read it
+
+test('networkLinks gives every pair with a link once, its DIDs in order, told from the first', () => {
+  const readings = new Map([
+    [B, { records: [rec(B, A, 'hasMember'), rec(B, C, 'peerOf')], readAt: READ }],
+    [A, { records: [rec(A, B, 'memberOf')], readAt: READ }],
+    [C, { records: [], readAt: READ }],
+  ]);
+  const all = networkLinks(readings);
+  assert.deepEqual(all.map((l) => [l.a, l.b, l.relation, l.state]), [[A, B, 'memberOf', 'mutual'], [B, C, 'peerOf', 'claimed']]);
+});
+
+test('networkLinks: an account with no reading makes what is said of it unknown; one not given is not paired', () => {
+  const readings = new Map([[A, { records: [rec(A, B, 'memberOf'), rec(A, C, 'peerOf')], readAt: READ }], [B, null]]);
+  assert.deepEqual(networkLinks(readings).map((l) => [l.b, l.state]), [[B, 'unknown']]);
+});
+
+test('networkLinks takes its own earlier answer, so a deleted record reads as withdrawn', () => {
+  const was = networkLinks(new Map([[A, { records: [rec(A, B, 'peerOf')], readAt: READ }], [B, { records: [rec(B, A, 'peerOf')], readAt: READ }]]));
+  const now = networkLinks(new Map([[A, { records: [], readAt: READ }], [B, { records: [], readAt: READ }]]), { previous: was });
+  assert.deepEqual(now.map((l) => [l.a, l.b, l.state, l.withdrawnBy]), [[A, B, 'withdrawn', [A, B]]]);
+  assert.deepEqual(networkLinks(new Map([[A, { records: [], readAt: READ }], [B, { records: [], readAt: READ }]]), { previous: now }), []);
 });

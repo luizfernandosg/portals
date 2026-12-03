@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
 import { openDb, replaceAll } from '../../index/src/db.mjs';
 import { portalModel } from '../../portal/src/model.mjs';
-import { readIndex, readIndexFile, readRoster } from '../../portal/src/read.mjs';
+import { readIndex, readIndexFile, readPreviousLinks, readRoster } from '../../portal/src/read.mjs';
 import { REBUILT_AT, ROSTER_DIR, members, recordsNoLinks } from './fixtures.mjs';
 
 const fill = (db) =>
@@ -47,4 +47,17 @@ test('readIndexFile opens the file read-only and refuses a missing one', () => {
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test('readPreviousLinks reads an earlier snapshot’s links/state.json, and refuses a folder without one', () => {
+  const dir = mkdtempSync(path.join(tmpdir(), 'portal-prev-'));
+  try {
+    assert.throws(() => readPreviousLinks(dir), /there is no links\/state\.json/);
+    mkdirSync(path.join(dir, 'links'));
+    const links = [{ a: 'did:plc:alderaaaaaaaaaaaaaaaaaaa', b: 'did:plc:birchbbbbbbbbbbbbbbbbbbb', relation: 'peerOf', network: null, state: 'mutual', by: [] }];
+    writeFileSync(path.join(dir, 'links', 'state.json'), JSON.stringify({ readAt: REBUILT_AT, links }));
+    assert.deepEqual(readPreviousLinks(dir), links);
+    writeFileSync(path.join(dir, 'links', 'state.json'), JSON.stringify({ links: 'no' }));
+    assert.throws(() => readPreviousLinks(dir), /not a list/);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
 });

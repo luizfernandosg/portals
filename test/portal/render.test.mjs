@@ -7,20 +7,22 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { after, before, test } from 'node:test';
 import { openDb, replaceAll } from '../../index/src/db.mjs';
-import { OUTSIDER, REBUILT_AT, ROSTER_DIR, links, members, openSocial, recordsNoLinks } from './fixtures.mjs';
+import { OUTSIDER, REBUILT_AT, ROSTER_DIR, linkToUnread, links, members, openSocial, recordsNoLinks } from './fixtures.mjs';
+import { portalModel } from '../../portal/src/model.mjs';
+import { index } from './fixtures.mjs';
 
 const ADMIN = process.env.ORG_OS_ADMIN;
 const skip = ADMIN ? false : 'set ORG_OS_ADMIN to org-os packages/admin to draw the page';
 const BUILD = new URL('../../portal/src/build.mjs', import.meta.url).pathname;
 let dir;
 
-function build(records, name, roster = ROSTER_DIR) {
+function build(records, name, roster = ROSTER_DIR, more = []) {
   const db = path.join(dir, `${name}.sqlite`);
   const h = openDb(db);
   replaceAll(h, { members, records: records.map(({ record, ...r }) => ({ ...r, cid: null, value: record })), indexedAt: REBUILT_AT, meta: { rebuilt_at: REBUILT_AT } });
   h.close();
   const out = path.join(dir, name);
-  const run = spawnSync(process.execPath, [BUILD, '--admin', ADMIN, '--db', db, '--out', out, '--roster', roster], { encoding: 'utf8' });
+  const run = spawnSync(process.execPath, [BUILD, '--admin', ADMIN, '--db', db, '--out', out, '--roster', roster, ...more], { encoding: 'utf8' });
   assert.equal(run.status, 0, run.stderr);
   return { out, html: readFileSync(path.join(out, 'index.html'), 'utf8'), said: run.stdout };
 }
@@ -85,6 +87,25 @@ test('with no record published, only the organisations and the map show', { skip
   assert.deepEqual([...new Set(navTo(html))], ['orgs']);
   assert.match(html, /class="hnode/);
   assert.doesNotMatch(html, /nx-ex/);
+});
+
+test('a link to an account not read is drawn as unknown, keyed and said so on the card', { skip }, () => {
+  const { html } = build([...recordsNoLinks, linkToUnread], 'unknown');
+  assert.equal(html.match(/<path class="hedge nx-unknown"/g).length, 1);
+  assert.match(html, /class="nx-k-unknown"><\/span> other side not read yet/);
+  assert.match(card(html, 'valley-commons'), /Hilltop Toolshed is a member \(other side not read yet\)/);
+});
+
+test('given the earlier snapshot, a link both sides deleted is named in the note, and drawn as no line', { skip }, () => {
+  const prev = path.join(dir, 'prev');
+  mkdirSync(path.join(prev, 'links'), { recursive: true });
+  writeFileSync(path.join(prev, 'links', 'state.json'), JSON.stringify({ links: portalModel(index([...recordsNoLinks, links[0], links[1]])).map.links.state }));
+  const { html } = build(recordsNoLinks, 'withdrawn', ROSTER_DIR, ['--previous', prev]);
+  assert.equal((html.match(/<path class="hedge/g) ?? []).length, 0);
+  assert.match(html, /Withdrawn since the reading before: Riverbend Seeds as a member of Valley Commons\./);
+  assert.doesNotMatch(html, /No organisation has published a link/);
+  const still = build([...recordsNoLinks, links[2]], 'withdrawn-and-lines', ROSTER_DIR, ['--previous', prev]);
+  assert.match(still.html, /1 line, each from link records the organisations published\. Withdrawn since the reading before: Riverbend Seeds as a member of Valley Commons\./);
 });
 
 test('a link written through Open Social is drawn dotted, keyed and said so on both cards', { skip }, () => {

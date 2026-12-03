@@ -14,6 +14,7 @@ test('the admin path comes from --admin, else ORG_OS_ADMIN, else it is refused',
   assert.equal(a.out, path.join(PORTAL_DIR, 'out'));
   assert.equal(a.db, null);
   assert.equal(a.roster, null);
+  assert.equal(a.previous, null);
 });
 
 test('unknown, repeated and value-less arguments are refused', () => {
@@ -28,7 +29,8 @@ test('unknown, repeated and value-less arguments are refused', () => {
 });
 
 test('toArgv hands the same arguments on', () => {
-  const a = parseArgs(['--db', '/i.sqlite', '--out', '/o', '--roster', '/r'], { ORG_OS_ADMIN: '/b' });
+  const a = parseArgs(['--db', '/i.sqlite', '--out', '/o', '--roster', '/r', '--previous', '/s'], { ORG_OS_ADMIN: '/b' });
+  assert.equal(a.previous, '/s');
   assert.deepEqual(parseArgs(toArgv(a), {}), a);
 });
 

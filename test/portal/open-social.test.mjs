@@ -7,9 +7,9 @@ import { index, links, openSocial, openSocialHalf, openSocialOutside, openSocial
 
 test('a pair both sides approved is a mutual member line, marked as written through Open Social', () => {
   const m = portalModel(index([...recordsNoLinks, ...openSocial]));
-  assert.deepEqual(m.map.edges, [{ from: 'valley-commons', to: 'quiet-grove', relation: 'member', mutual: true, via: 'opensocial' }]);
+  assert.deepEqual(m.map.edges, [{ from: 'valley-commons', to: 'quiet-grove', relation: 'member', mutual: true, state: 'mutual', via: 'opensocial' }]);
   assert.equal(m.map.fromOpenSocial, 1);
-  assert.deepEqual(m.map.links, { total: 0, drawn: 0, outside: 0, unreadable: 0 }, 'our own links are counted apart');
+  assert.deepEqual(m.map.links, { total: 0, drawn: 0, outside: 0, unreadable: 0, state: [] }, 'our own links are counted apart');
   assert.equal(m.map.empty, false);
 });
 
@@ -21,12 +21,12 @@ test('one side only, or a side still pending, draws nothing', () => {
 
 test('where our own link already joins the pair, it stands alone, with no second line', () => {
   const m = portalModel(index([...recordsNoLinks, links[0], links[1], ...openSocialSame]));
-  assert.deepEqual(m.map.edges, [{ from: 'valley-commons', to: 'riverbend-seeds', relation: 'member', mutual: true }]);
+  assert.deepEqual(m.map.edges, [{ from: 'valley-commons', to: 'riverbend-seeds', relation: 'member', mutual: true, state: 'mutual' }]);
   assert.equal(m.map.fromOpenSocial, 0);
 });
 
 test('a parent outside the roster is never drawn or named', () => {
   const m = portalModel(index([...recordsNoLinks, ...openSocialOutside]));
   assert.deepEqual(m.map.edges, []);
-  assert.ok(!JSON.stringify(m).includes('did:plc:exampleoutsiderorg'));
+  assert.ok(!JSON.stringify(m).includes('did:plc:exampleoutsiderorgaaaaaa'));
 });

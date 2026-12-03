@@ -19,6 +19,7 @@ import { getMeta, openDb } from './db.mjs';
 import { edgeProblem, titleShown } from './edge.mjs';
 import { anyContact, scrub } from './scrub.mjs';
 import { HIERARCHY, OS_PROFILE, asRead, hierarchyPairs } from './open-social.mjs';
+import { LINK, networkLinks } from './link-state.mjs';
 
 /** Collections about persons. A reading that holds any of them is refused: the snapshot shows organisations only. */
 export const PERSON_COLLECTIONS = ['app.bsky.', 'chat.bsky.', 'app.certified.actor.profile', 'community.opensocial.membership', 'community.opensocial.admins'];
@@ -31,6 +32,7 @@ const LIBRARY_NOTE = 'A copy of notes a group published as plain files at its ow
 /** An organisation's Certified record is copied by these fields only: it can also hold a public email and a legal name. */
 const ORGANISATION = 'app.certified.actor.organization';
 const ORGANISATION_FIELDS = ['$type', 'createdAt', 'displayName', 'name', 'shortDescription', 'description', 'longDescription', 'organizationType', 'urls', 'location', 'langs'];
+const LINK_STATE_NOTE = 'Links between the organisations named in snapshot.json, each with its state, computed from both sides’ own org.orgosnetwork.link records: mutual when both published it, claimed when one has, unknown when the other could not be read, withdrawn when a side deleted its record since the previous reading (said once). A link to anyone not named there is not here.';
 const OPEN_SOCIAL_NOTE = 'Parent-and-child links between communities on Open Social that both sides approved, read from the two communities’ own repositories. Both sides were written by one server, Open Social’s, logged in as each community in turn; the org-os network reads them and writes none. A request still pending is not here, nor who asked.';
 const REBUILD = 'npm run index:rebuild && npm run index:snapshot';
 const SUMMARY_MAX = 300;
@@ -219,6 +221,14 @@ export function snapshotFiles(db, { now = new Date(), previous = null, leaveOut 
   if (collections.includes(HIERARCHY)) {
     files.set('links/open-social.json', { note: OPEN_SOCIAL_NOTE, readAt, pairs: hierarchyPairs(kept) });
   }
+  if (collections.some((p) => p === LINK || (p.endsWith('*') && LINK.startsWith(p.slice(0, -1))))) {
+    // Each listed account's records as kept above (the core reads only its own link records among them); an account
+    // the index could not read (no PDS) has no reading.
+    const readings = new Map(members.filter((m) => m.did && !nobody.has(m.did)).map((m) => [m.did, m.pds
+      ? { records: kept.filter((r) => r.did === m.did).map((r) => ({ uri: r.uri, value: r.value })), readAt }
+      : null]));
+    files.set('links/state.json', { note: LINK_STATE_NOTE, readAt, links: networkLinks(readings, { previous: previous?.links ?? [] }) });
+  }
   files.set('snapshot.json', {
     note: NOTE,
     readAt,
@@ -320,7 +330,9 @@ export function readPrevious(dir) {
   for (const f of libFiles) {
     try { for (const n of JSON.parse(readFileSync(path.join(dir, 'libraries', f), 'utf8')).notes) libraries.set(n.short.link, n.firstSeen); } catch { /* none */ }
   }
-  return { readAt: s.readAt, lastWithdrawal: typeof s.lastWithdrawal === 'string' ? s.lastWithdrawal : null, firstReading: s.firstReading === true, firstSeen, certified, libraries };
+  let links = [];
+  try { const l = JSON.parse(readFileSync(path.join(dir, 'links', 'state.json'), 'utf8')).links; if (Array.isArray(l)) links = l; } catch { /* none */ }
+  return { readAt: s.readAt, lastWithdrawal: typeof s.lastWithdrawal === 'string' ? s.lastWithdrawal : null, firstReading: s.firstReading === true, firstSeen, certified, libraries, links };
 }
 
 /** Whether git would keep a file at this path: inside a working tree and not ignored. Outside any repository: no. */

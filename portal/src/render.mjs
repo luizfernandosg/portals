@@ -10,7 +10,7 @@ import { pathToFileURL } from 'node:url';
 import { PORTAL_DIR, parseArgs } from './args.mjs';
 import { layoutMap } from './layout.mjs';
 import { formatCount, plural, portalModel } from './model.mjs';
-import { readIndexFile, readRoster } from './read.mjs';
+import { readIndexFile, readPreviousLinks, readRoster } from './read.mjs';
 import { firstWords, headOf, leftOutWords, testsWords } from './words.mjs';
 
 /** The house stylesheet and fonts, as copied for the mock-up from the Hub's build. */
@@ -55,14 +55,20 @@ export function renderPage(kit, model) {
     href: `#org-${n.id}`,
     states: n.state === 'no-account' || n.state === 'not-read' ? ['dim'] : [],
   });
-  const claimed = map.edges.some((e) => !e.mutual);
+  const claimed = map.edges.some((e) => e.state === 'claimed');
+  const unknown = map.edges.some((e) => e.state === 'unknown');
   const throughOS = map.fromOpenSocial ?? 0;
   const outside = map.links.outside
     ? ` ${formatCount(map.links.outside)} ${plural('link', map.links.outside)} to organisations outside the network ${map.links.outside === 1 ? 'is' : 'are'} not drawn.`
     : '';
-  const note = map.empty
+  const nameOf = (id) => byId.get(id)?.name ?? id;
+  const gone = (map.withdrawn ?? []).map((e) => (e.relation === 'peer' ? `${nameOf(e.from)} and ${nameOf(e.to)} as peers` : `${nameOf(e.to)} as a member of ${nameOf(e.from)}`));
+  const withdrawnWords = gone.length ? ` Withdrawn since the reading before: ${listWords(gone)}.` : '';
+  const note = map.empty && gone.length
+    ? `No line is drawn.${withdrawnWords}${outside}`
+    : map.empty
     ? `No organisation has published a link (org.orgosnetwork.link) yet, so no lines are drawn. Who is a member of whom shows here once one side publishes it.${outside}`
-    : `${formatCount(map.edges.length)} ${plural('line', map.edges.length)}, each from link records the organisations published${throughOS ? `, ${formatCount(throughOS)} of them through Open Social, whose server wrote both sides` : ''}.${outside}`;
+    : `${formatCount(map.edges.length)} ${plural('line', map.edges.length)}, each from link records the organisations published${throughOS ? `, ${formatCount(throughOS)} of them through Open Social, whose server wrote both sides` : ''}.${withdrawnWords}${outside}`;
   const Plate = () =>
     h('section', { className: 'portal-plate', 'aria-labelledby': 'plate-h' },
       h('div', { className: 'portal-plate-h' },
@@ -71,12 +77,13 @@ export function renderPage(kit, model) {
       h('div', { className: 'hmap hmap-portal nx-wide' },
         h('div', { className: 'hmap-canvas nx-canvas', role: 'group', 'aria-label': 'The network, drawn', style: { blockSize: layout.height } },
           h('svg', { className: 'nx-edges', viewBox: `0 0 ${layout.width} ${layout.height}`, style: { blockSize: layout.height }, 'aria-hidden': 'true' },
-            layout.lines.map((l) => h('path', { key: `${l.relation} ${l.from} ${l.to}`, className: ['hedge', l.relation === 'peer' ? 'nx-peer' : null, l.via === 'opensocial' ? 'nx-os' : null, l.mutual ? null : 'nx-claimed'].filter(Boolean).join(' '), d: l.d }))),
+            layout.lines.map((l) => h('path', { key: `${l.relation} ${l.from} ${l.to}`, className: ['hedge', l.relation === 'peer' ? 'nx-peer' : null, l.via === 'opensocial' ? 'nx-os' : null, l.state === 'unknown' ? 'nx-unknown' : null, l.state === 'claimed' ? 'nx-claimed' : null].filter(Boolean).join(' '), d: l.d }))),
           layout.nodes.map((n) => h('div', { key: n.id, className: 'nx-at', style: { left: n.x, top: n.y, width: layout.nodeWidth } }, h(HouseNode, { data: nodeData(n), variant: 'portal' })))),
         h('p', { className: 'nx-key' },
           map.empty ? null : h(F, null, h('span', null), ' member of ', h('span', { className: 'nx-k-dash' }), ' peers '),
           claimed ? h(F, null, h('span', { className: 'nx-k-claimed' }), ' one side only ') : null,
           throughOS ? h(F, null, h('span', { className: 'nx-k-os' }), ' written through Open Social ') : null,
+          unknown ? h(F, null, h('span', { className: 'nx-k-unknown' }), ' other side not read yet ') : null,
           h('span', { className: 'nx-k-dim' }), ' no account yet')),
       h('ul', { className: 'portal-map-still nx-narrow', 'aria-label': 'The network, as a list' },
         map.nodes.map((n) => h('li', { key: n.id }, h(HouseNode, { data: nodeData(n), variant: 'portal' })))),
@@ -91,7 +98,7 @@ export function renderPage(kit, model) {
       .map((e) => {
         const other = byId.get(e.from === o.id ? e.to : e.from)?.name;
         const words = e.relation === 'peer' ? `peers with ${other}` : e.to === o.id ? `member of ${other}` : `${other} is a member`;
-        const said = e.via === 'opensocial' ? `${words} (through Open Social)` : e.mutual ? words : `${words} (one side)`;
+        const said = e.via === 'opensocial' ? `${words} (through Open Social)` : e.state === 'unknown' ? `${words} (other side not read yet)` : e.mutual ? words : `${words} (one side)`;
         return h('span', { key: `${e.relation} ${e.from} ${e.to}`, className: e.mutual ? 'portal-pill is-done' : 'portal-pill' }, said);
       });
   const Org = (o) => {
@@ -211,12 +218,14 @@ const CSS = `
 .nx-peer { stroke-dasharray: 4 4; }
 .nx-claimed { opacity: 0.45; }
 .nx-os { stroke-dasharray: 1 3; }
+.nx-unknown { stroke-dasharray: 8 4; opacity: 0.45; }
 .nx-at { position: absolute; }
 .nx-key { padding: 0 24px 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0; font: var(--fs-micro) var(--mono); color: var(--faint); }
 .nx-key > span { display: inline-block; inline-size: 22px; block-size: 0; border-block-start: 1.5px solid var(--edge); }
 .nx-key > span.nx-k-dash { border-block-start-style: dashed; }
 .nx-key > span.nx-k-claimed { opacity: 0.45; }
 .nx-key > span.nx-k-os { border-block-start-style: dotted; }
+.nx-key > span.nx-k-unknown { border-block-start-style: dashed; opacity: 0.45; }
 .nx-key > span.nx-k-dim { inline-size: 14px; block-size: 10px; border: 1px solid var(--rule); border-radius: 3px; }
 .nx-note { padding: 0 24px 16px; margin: 0; font: var(--fs-micro)/1.5 var(--mono); color: var(--faint); text-wrap: pretty; }
 .nx-narrow { display: none; }
@@ -240,7 +249,7 @@ export function copyAssets(out) {
 async function main(argv) {
   const args = parseArgs(argv, process.env);
   const index = readIndexFile(args.db ?? undefined);
-  const model = portalModel({ roster: readRoster(args.roster ?? undefined), ...index });
+  const model = portalModel({ roster: readRoster(args.roster ?? undefined), ...index, previousLinks: args.previous ? readPreviousLinks(args.previous) : [] });
   const kit = await loadKit(args.admin);
   const html = renderPage(kit, model);
   mkdirSync(args.out, { recursive: true });

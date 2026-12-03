@@ -7,6 +7,7 @@
 // records: the index's records ({ uri, did, collection, rkey, record }), record being the parsed JSON.
 // rebuiltAt: the index's rebuilt_at (an ISO date), or null.
 
+import { networkLinks, parseLink } from '../../index/src/link-state.mjs';
 import { hierarchyPairs } from '../../index/src/open-social.mjs';
 import { fromWhom, markOf, statesAmount } from './words.mjs';
 
@@ -163,45 +164,54 @@ function selfDescription(records) {
 }
 
 /**
- * The network map: one node per member of the roster; one edge per pair that a link record joins, mutual when both
- * sides published it. Links to DIDs outside the roster are counted, never drawn or named (index privacy floor).
- * Open Social's parent-and-child pairs that both sides approved are member lines too, marked `via: 'opensocial'`,
- * since one server wrote both sides (DESIGN Q30); where our own link already joins the pair, ours stands alone.
+ * The network map: one node per member of the roster, and one edge per link between two of them, with the link's state
+ * computed from both sides' `link` records by index/src/link-state.mjs (as the snapshot writes it): mutual, claimed,
+ * or unknown when the other side's account was not read. A link both sides deleted since `previousLinks` (an earlier
+ * answer, `links.state`) is no line: it is listed in `withdrawn`, once. Links to DIDs outside the roster are counted,
+ * never drawn or named (index privacy floor). Open Social's parent-and-child pairs that both sides approved are member
+ * lines too, marked `via: 'opensocial'`, since one server wrote both sides (DESIGN Q30); where our own link already
+ * joins the pair, ours stands alone.
  */
-export function networkMap(roster, recordsByDid) {
+export function networkMap(roster, recordsByDid, { readOf = () => true, readAt = null, previousLinks = [] } = {}) {
   const didToId = new Map(roster.filter((m) => m.did).map((m) => [m.did, slug(m.name)]));
-  const pairs = new Map();
   const links = { total: 0, drawn: 0, outside: 0, unreadable: 0 };
+  const readings = new Map();
   for (const m of roster) {
     if (!m.did) continue;
+    const own = [];
     for (const r of recordsByDid.get(m.did) ?? []) {
       if (r.collection !== LINK) continue;
       links.total++;
-      const subject = nonEmpty(r.record?.subject);
-      const relation = r.record?.relation;
-      if (!subject || subject === m.did || !['memberOf', 'hasMember', 'peerOf'].includes(relation)) {
-        links.unreadable++;
-        continue;
-      }
-      if (!didToId.has(subject)) {
-        links.outside++;
-        continue;
-      }
-      links.drawn++;
-      let key, edge;
-      if (relation === 'peerOf') {
-        const [a, b] = [m.did, subject].sort();
-        key = `peer ${a} ${b}`;
-        edge = { from: didToId.get(a), to: didToId.get(b), relation: 'peer' };
-      } else {
-        const [parent, child] = relation === 'hasMember' ? [m.did, subject] : [subject, m.did];
-        key = `member ${parent} ${child}`;
-        edge = { from: didToId.get(parent), to: didToId.get(child), relation: 'member' };
-      }
-      const seen = pairs.get(key) ?? { ...edge, sides: new Set() };
-      seen.sides.add(m.did);
-      pairs.set(key, seen);
+      const v = parseLink(r.record);
+      if (!v || v.subject === m.did) links.unreadable++;
+      else if (!didToId.has(v.subject)) links.outside++;
+      else links.drawn++;
+      own.push({ uri: r.uri, value: r.record });
     }
+    readings.set(m.did, readOf(m.did) ? { records: own, readAt } : null);
+  }
+  const state = networkLinks(readings, { previous: previousLinks });
+
+  const RANK = { mutual: 3, claimed: 2, unknown: 1 };
+  const pairs = new Map();
+  const withdrawn = [];
+  for (const l of state) {
+    let key, edge;
+    if (l.relation === 'peerOf') {
+      key = `peer ${l.a} ${l.b}`;
+      edge = { from: didToId.get(l.a), to: didToId.get(l.b), relation: 'peer' };
+    } else {
+      const [parent, child] = l.relation === 'hasMember' ? [l.a, l.b] : [l.b, l.a];
+      key = `member ${parent} ${child}`;
+      edge = { from: didToId.get(parent), to: didToId.get(child), relation: 'member' };
+    }
+    if (l.state === 'withdrawn') {
+      withdrawn.push(edge);
+      continue;
+    }
+    // Two links on the same line (two networks): the line shows the stronger.
+    const had = pairs.get(key);
+    if (!had || RANK[l.state] > RANK[had.state]) pairs.set(key, { ...edge, mutual: l.state === 'mutual', state: l.state });
   }
   let fromOpenSocial = 0;
   const all = roster.filter((m) => m.did).flatMap((m) => (recordsByDid.get(m.did) ?? []).map((r) => ({ did: m.did, collection: r.collection, value: r.record })));
@@ -209,16 +219,15 @@ export function networkMap(roster, recordsByDid) {
     const key = `member ${parent} ${child}`;
     // Both sides are roster members: the pairs are read from their records only.
     if (pairs.has(key)) continue;
-    pairs.set(key, { from: didToId.get(parent), to: didToId.get(child), relation: 'member', via: 'opensocial', sides: new Set([parent, child]) });
+    pairs.set(key, { from: didToId.get(parent), to: didToId.get(child), relation: 'member', mutual: true, state: 'mutual', via: 'opensocial' });
     fromOpenSocial++;
   }
-  const edges = [...pairs.values()]
-    .map(({ sides, via, ...e }) => ({ ...e, mutual: sides.size === 2, ...(via ? { via } : {}) }))
-    .sort((a, b) => `${a.relation} ${a.from} ${a.to}`.localeCompare(`${b.relation} ${b.from} ${b.to}`));
-  return { edges, links, fromOpenSocial, empty: edges.length === 0 };
+  const order = (a, b) => `${a.relation} ${a.from} ${a.to}`.localeCompare(`${b.relation} ${b.from} ${b.to}`);
+  const edges = [...pairs.values()].sort(order);
+  return { edges, withdrawn: withdrawn.sort(order), links: { ...links, state }, fromOpenSocial, empty: edges.length === 0 };
 }
 
-export function portalModel({ roster, members = [], records = [], rebuiltAt = null }, { latest = 5, topics = 8 } = {}) {
+export function portalModel({ roster, members = [], records = [], rebuiltAt = null, previousLinks = [] }, { latest = 5, topics = 8 } = {}) {
   if (!Array.isArray(roster) || roster.length === 0) throw new Error('portalModel: the roster (index/members.json) is empty');
   const read = new Map(members.filter((m) => m.did).map((m) => [m.did, m]));
   const rosterDids = new Set(roster.filter((m) => m.did).map((m) => m.did));
@@ -270,7 +279,7 @@ export function portalModel({ roster, members = [], records = [], rebuiltAt = nu
     };
   });
 
-  const map = networkMap(roster, byDid);
+  const map = networkMap(roster, byDid, { readOf: (did) => Boolean(read.get(did)?.pds), readAt: rebuiltAt, previousLinks });
   const nodes = orgs.map((o) => ({
     id: o.id,
     name: o.name,
@@ -320,7 +329,7 @@ export function portalModel({ roster, members = [], records = [], rebuiltAt = nu
     },
     orgs,
     tests: orgs.filter((o) => o.test).map((o) => o.name),
-    map: { nodes, edges: map.edges, links: map.links, fromOpenSocial: map.fromOpenSocial, empty: map.empty },
+    map: { nodes, edges: map.edges, withdrawn: map.withdrawn, links: map.links, fromOpenSocial: map.fromOpenSocial, empty: map.empty },
     collections,
     topics: topicList,
     asks,

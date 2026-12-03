@@ -1,4 +1,4 @@
-// Certified's reading inside the snapshot, and the leave-off list applied when writing (docs/READS.md §2, §4).
+// Certified's reading inside the snapshot, and the leave-off list applied when writing (index/docs/READS.md §2, §4).
 import assert from 'node:assert/strict';
 import { mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';

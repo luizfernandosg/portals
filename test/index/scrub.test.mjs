@@ -1,4 +1,4 @@
-// No email or phone leaves with a snapshot (docs/READS.md §2.4, and the commons round): scrubbed by value where records
+// No email or phone leaves with a snapshot (index/docs/READS.md §2.4, and the commons round): scrubbed by value where records
 // come in, and refused again where files go out.
 import assert from 'node:assert/strict';
 import { existsSync, mkdtempSync, readFileSync, realpathSync, rmSync } from 'node:fs';

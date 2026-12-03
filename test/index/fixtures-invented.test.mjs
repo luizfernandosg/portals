@@ -47,14 +47,14 @@ test('the check itself sees each kind, and says where and what kind, never what'
   assert.throws(() => published({ groups: [{ name: 'X', placeWords: null }] }, countries), /nothing to check/);
 });
 
-// Needs no reading, because the reading holds no plus-code since positions are cut (docs/READS.md §4d).
+// Needs no reading, because the reading holds no plus-code since positions are cut (index/docs/READS.md §4d).
 test('a plus-code in this repository is one letter repeated, so it is nowhere: any other is refused, and not repeated', () => {
   const real = ['CF', 'GH', '+', '23'].join('');
   assert.deepEqual([plusCodesNotInvented('2222+222 and 22222222+22, 1+1, C++'), plusCodesNotInvented(`x ${real} y`), plusCodesNotInvented(`${real.toLowerCase()} ${real}`), plusCodesNotInvented(`${real}4`), plusCodesNotInvented(['cC', 'Cc', '+', 'cC'].join('')), plusCodesNotInvented(['CF', 'CF', '+', 'CF'].join(''))], [0, 1, 2, 1, 0, 1]);
   for (const f of sources(ROOT)) assert.equal(plusCodesNotInvented(readFileSync(f, 'utf8')), 0, path.relative(ROOT, f));
 });
 
-// Places' words are in no reading since 29 Nov 2026 (docs/READS.md §2), so a reading can only be checked for names. The places are
+// Places' words are in no reading since 29 Nov 2026 (index/docs/READS.md §2), so a reading can only be checked for names. The places are
 // checked by a command that reads them into memory, looks, and keeps nothing: npm run index:invented.
 test('a reading with no words of places can still be checked for names', () => {
   const p = namesOnly({ groups: [{ name: 'Madeup Account' }, { name: 'X' }] }, countries);

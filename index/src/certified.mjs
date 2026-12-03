@@ -1,4 +1,4 @@
-// Certified's public records, as a portal may show them (docs/READS.md §2 and §4). Reads api.hypercerts.dev and
+// Certified's public records, as a portal may show them (index/docs/READS.md §2 and §4). Reads api.hypercerts.dev and
 // Certified's organisation labeler by GET, with no sign-in. Organisations only; what their own labels call a test is
 // dropped; every field is copied by name, so an address, a legal name or a field added later never comes through.
 // If any part cannot be read, the whole reading fails: half a reading would show test data, or drop groups, silently.
@@ -293,7 +293,7 @@ export async function readCertified({ fetchImpl = globalThis.fetch, now = () => 
 // ---- The keeper's list, the reading kept on disk, and the command ---------------------------------------------------
 
 const DID = /^did:(plc|web):[a-zA-Z0-9._:%-]+$/;
-/** The keeper's leave-off file: { dids, sites, checked } (docs/LEAVE-OFF.md). Anything else is refused, and no message repeats what it holds. */
+/** The keeper's leave-off file: { dids, sites, checked } (index/docs/LEAVE-OFF.md). Anything else is refused, and no message repeats what it holds. */
 export function readLeaveOff(file) {
   let body;
   try { body = JSON.parse(readFileSync(file, 'utf8')); } catch { throw new Error('the leave-off file could not be read as JSON'); }

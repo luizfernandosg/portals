@@ -1,4 +1,4 @@
-// Who asked to be left off (docs/LEAVE-OFF.md §1): by account or by whole address, never by host. Where one address is inside
+// Who asked to be left off (index/docs/LEAVE-OFF.md §1): by account or by whole address, never by host. Where one address is inside
 // the other it can't be told whether the request means this one, so the answer is to ask, and the run stops.
 const FILES = /\/(index\.html?|\.well-known\/knowledge\.json|api\/[^?]*\.json)$/;
 

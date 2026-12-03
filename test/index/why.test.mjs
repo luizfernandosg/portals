@@ -1,4 +1,4 @@
-// A library's reading that ends empty says why (docs/KEEP.md §2). No network.
+// A library's reading that ends empty says why (index/docs/KEEP.md §2). No network.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';

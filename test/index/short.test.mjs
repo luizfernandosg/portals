@@ -1,5 +1,5 @@
 // Every record has a short form beside its words, and every file says which of its fields are the group's own words
-// (docs/READS.md §4b). Nothing is scrubbed of names: a public page shows a group's update by its short form only.
+// (index/docs/READS.md §4b). Nothing is scrubbed of names: a public page shows a group's update by its short form only.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { openDb, replaceAll } from '../../index/src/db.mjs';

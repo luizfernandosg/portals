@@ -1,4 +1,4 @@
-// One address rule (docs/LEAVE-OFF.md §2): the reader takes exactly the addresses org-os's knowledge system writes. The table is the
+// One address rule (index/docs/LEAVE-OFF.md §2): the reader takes exactly the addresses org-os's knowledge system writes. The table is the
 // same file in both repositories; changing it here without changing it there fails on its checksum, there and here.
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';

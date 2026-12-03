@@ -1,4 +1,4 @@
-// The keeper's page is the keeper's only (docs/KEEP.md §3). A real server on 127.0.0.1, a fake keeper behind it.
+// The keeper's page is the keeper's only (index/docs/KEEP.md §3). A real server on 127.0.0.1, a fake keeper behind it.
 import assert from 'node:assert/strict';
 import http from 'node:http';
 import net from 'node:net';
@@ -30,7 +30,7 @@ beforeEach(async () => {
 });
 afterEach(() => new Promise((r) => server.close(r)));
 
-// The words decided on 29 Nov 2026 (docs/READS.md §3). The value in a file stays `unclear`: a wall shows no mark for a value it does not know.
+// The words decided on 29 Nov 2026 (index/docs/READS.md §3). The value in a file stays `unclear`: a wall shows no mark for a value it does not know.
 test('a note that says both is called what its record says, and nothing on the page calls it unclear or a contradiction', () => {
   assert.ok(page.text.includes("'its record says reviewed and drafted with AI'"));
   assert.doesNotMatch(page.text, /saying both reviewed|review unclear|contradict/);

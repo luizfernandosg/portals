@@ -1,4 +1,4 @@
-// The keeper's page (docs/KEEP.md §3), on 127.0.0.1 for whoever sits at this machine: its own Host and Origin only, a token
+// The keeper's page (index/docs/KEEP.md §3), on 127.0.0.1 for whoever sits at this machine: its own Host and Origin only, a token
 // made at each start, JSON only, nothing from outside. What a library says of itself is put in as text, never as HTML.
 import { randomBytes, timingSafeEqual } from 'node:crypto';
 import http from 'node:http';

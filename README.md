@@ -52,7 +52,7 @@ is `org.orgosnetwork`. The domain is not registered yet and nothing here is publ
 | `lexicons/` | The network's shared types: what crosses federations (window profile, links, needs, offers) |
 | `index/` | The read-only index prototype |
 | `explorations/` | Two static HTML mock-ups: a member's window (`window-mockup/`) and the visitor's portal (`portal-mockup/`) |
-| `docs/` | `DESIGN.md`: the decisions (Q1, Q2, ...), the phases, what is not being done and what is open. `PUBLISHING.md`: how the types get published. `SHELVES.md`: what a collection needs from the index. `SNAPSHOT.md`: the index's first public form, a snapshot (design notes) |
+| `docs/` | `DESIGN.md`: the decisions (Q1, Q2, ...), the phases, what is not being done and what is open. `PUBLISHING.md`: how the types get published. The index's own specs are in `index/docs/` |
 | `scripts/` | The lexicon build and the publish script |
 | `test/` | Tests for the lexicons, the examples, the build, the publish script and the index |
 

@@ -1,4 +1,4 @@
-// Slice 3 (docs/READS.md): points a group keeps in a blob, and updates on activities Certified marks as tests.
+// Slice 3 (index/docs/READS.md): points a group keeps in a blob, and updates on activities Certified marks as tests.
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { test } from 'node:test';

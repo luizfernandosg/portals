@@ -1,4 +1,4 @@
-// No position finer than about 10 km leaves Certified's reading (docs/READS.md §4d, decided 29 Nov 2026). Every position here is invented.
+// No position finer than about 10 km leaves Certified's reading (index/docs/READS.md §4d, decided 29 Nov 2026). Every position here is invented.
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, writeFileSync, mkdirSync } from 'node:fs';

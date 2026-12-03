@@ -1,4 +1,4 @@
-// Certified's public records as a portal may show them (docs/READS.md §2, §4). Fixtures only: no network.
+// Certified's public records as a portal may show them (index/docs/READS.md §2, §4). Fixtures only: no network.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { ACTIVITY_LABELER, LABELER, readCertified } from '../../index/src/certified.mjs';

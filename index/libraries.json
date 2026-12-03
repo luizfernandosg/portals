@@ -1,4 +1,4 @@
 {
-  "note": "The libraries the index reads from their plain files (docs/READS.md §3), kept by its keeper: { name, title, home, did, own }. `own: true` says the group publishes this library itself: without it no title of its notes is in a short form. Being listed is not membership of anything. Empty until the keeper lists the first.",
+  "note": "The libraries the index reads from their plain files (index/docs/READS.md §3), kept by its keeper: { name, title, home, did, own }. `own: true` says the group publishes this library itself: without it no title of its notes is in a short form. Being listed is not membership of anything. Empty until the keeper lists the first.",
   "libraries": []
 }

@@ -1,4 +1,4 @@
-// The keeper's page and the one action behind it (docs/KEEP.md §3). A folder in a temp directory; no network, no git.
+// The keeper's page and the one action behind it (index/docs/KEEP.md §3). A folder in a temp directory; no network, no git.
 import assert from 'node:assert/strict';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';

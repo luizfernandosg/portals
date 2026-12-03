@@ -1,4 +1,4 @@
-// A library read from the plain files org-os-kms writes (docs/READS.md §3). The fixture was written by its own writer.
+// A library read from the plain files org-os-kms writes (index/docs/READS.md §3). The fixture was written by its own writer.
 import assert from 'node:assert/strict';
 import { mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';

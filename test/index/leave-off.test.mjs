@@ -1,4 +1,4 @@
-// Leaving off by account or by whole address, never by host; and asking when it can't be told (docs/LEAVE-OFF.md §1). No network.
+// Leaving off by account or by whole address, never by host; and asking when it can't be told (index/docs/LEAVE-OFF.md §1). No network.
 import assert from 'node:assert/strict';
 import { mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';

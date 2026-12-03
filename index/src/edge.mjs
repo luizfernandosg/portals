@@ -41,7 +41,7 @@ function notesProblem(lib) {
   return null;
 }
 
-/** Whether a place is anywhere in what a group published: the words of one are often an address (docs/READS.md §2). */
+/** Whether a place is anywhere in what a group published: the words of one are often an address (index/docs/READS.md §2). */
 function placeInWords(v, inside = false) {
   if (Array.isArray(v)) return v.some((x) => placeInWords(x, inside));
   if (!isObject(v)) return false;

@@ -1,5 +1,5 @@
 // A position written out in words: a plus-code, a pair of coordinates, degrees and minutes, or a map link holding one
-// (docs/READS.md §4d). Nothing finer than about 10 km leaves Certified's reading, and a point is not the only way to say where.
+// (index/docs/READS.md §4d). Nothing finer than about 10 km leaves Certified's reading, and a point is not the only way to say where.
 const PLUS = /(?<![\p{L}\p{N}])[23456789CFGHJMPQRVWX]{2,8}\+[23456789CFGHJMPQRVWX]{2,3}(?![\p{L}\p{N}])/iu;
 /** Two numbers to two decimals or more, in range, with only signs, marks or the words for them in between. */
 const PAIR = /(?<![\d.])([+-]?\d{1,2}\.\d{2,})\s*°?\s*[NS]?(?:\s*[,;\/|]\s*|\s+)(?:(?:and\s+)?(?:lon|lng|long|longitude)\s*[:=]?\s*)?([+-]?\d{1,3}\.\d{2,})(?![\d.]*\d)/gi;

@@ -1,4 +1,4 @@
-// Where the leave-off list reaches (docs/LEAVE-OFF.md §1a): a request by address reaches the account that names it too, in every file.
+// Where the leave-off list reaches (index/docs/LEAVE-OFF.md §1a): a request by address reaches the account that names it too, in every file.
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, writeFileSync } from 'node:fs';

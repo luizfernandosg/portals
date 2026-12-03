@@ -1,4 +1,4 @@
-// A library read from the plain files org-os-kms writes (docs/READS.md §3): .well-known/knowledge.json and api/. A group
+// A library read from the plain files org-os-kms writes (index/docs/READS.md §3): .well-known/knowledge.json and api/. A group
 // need not use AT Protocol. Only addresses the keeper lists, only what is under them, only by GET with no sign-in. A
 // library behind a sign-in is not public and is not read. Every field is copied by name; what the group wrote itself is
 // kept apart, under `asPublished`, from the short form.

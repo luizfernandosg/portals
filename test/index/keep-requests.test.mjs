@@ -1,4 +1,4 @@
-// Requests to be left off, from the keeper's page (docs/KEEP.md §4): entered, and settled where it can't be told, with no file edited.
+// Requests to be left off, from the keeper's page (index/docs/KEEP.md §4): entered, and settled where it can't be told, with no file edited.
 import assert from 'node:assert/strict';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';

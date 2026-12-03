@@ -1,4 +1,4 @@
-// The keeper's one action (docs/KEEP.md §3): a library by its address, listed, read and in the snapshot, or none of the three.
+// The keeper's one action (index/docs/KEEP.md §3): a library by its address, listed, read and in the snapshot, or none of the three.
 // Everything is in the keeper's folder, on this machine, never where git would keep it. It asks only what a reading asks.
 //   npm run index:keep                          the page, on 127.0.0.1
 //   npm run index:keep -- add <address> [--title <name>] [--own] [--account]

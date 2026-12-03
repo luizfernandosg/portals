@@ -1,5 +1,5 @@
 {
-  "note": "The leave-off rule as cases (docs/LEAVE-OFF.md §1): what a thing is, what the list holds, and the answer: off, ask or no. The same file is in org-os-network and org-os; every reader that applies a list is held to it, and each repository to one checksum. Every address and account in it is invented.",
+  "note": "The leave-off rule as cases (index/docs/LEAVE-OFF.md §1): what a thing is, what the list holds, and the answer: off, ask or no. The same file is in org-os-network and org-os; every reader that applies a list is held to it, and each repository to one checksum. Every address and account in it is invented.",
   "cases": [
     ["the same address", ["https://group.example/kb"], [], { "sites": ["https://group.example/kb"] }, "off"],
     ["a last slash", ["https://group.example/kb"], [], { "sites": ["https://group.example/kb/"] }, "off"],

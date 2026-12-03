@@ -8,7 +8,7 @@ snapshot is put online, and when, is the keeper's word.
 
 ## 1. The privacy floor, read again for a published snapshot
 
-The floor ([index/README.md](../index/README.md)) and the Rules ([README](../README.md#rules)) were written for an
+The floor ([index/README.md](../README.md)) and the Rules ([README](../../README.md#rules)) were written for an
 index that answers on one machine. A published snapshot is a copy of other organisations' public records that
 anyone can download. Read again, the floor says this about what it may show.
 

@@ -1,4 +1,4 @@
-// The index's first public form: a snapshot (docs/SNAPSHOT.md, decided as F2). Plain JSON files, derived from the
+// The index's first public form: a snapshot (index/docs/SNAPSHOT.md, decided as F2). Plain JSON files, derived from the
 // index's database after a rebuild, that portals and the member's window read. This module turns a reading into the
 // files; writing them to disk is writeSnapshot, further down.
 //

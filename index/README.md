@@ -33,7 +33,7 @@ members, counts per record type and a search box.
 
 ## Snapshot
 
-`npm run index:snapshot` writes the index's first public form ([docs/SNAPSHOT.md](../docs/SNAPSHOT.md), decided as
+`npm run index:snapshot` writes the index's first public form ([docs/SNAPSHOT.md](docs/SNAPSHOT.md), decided as
 F2): plain JSON files that portals and the member's window read, into `index/data/snapshot/` (gitignored) unless
 `--out` says otherwise. It reads the database read-only, after `npm run index:rebuild`.
 
@@ -56,7 +56,7 @@ holds anything but a snapshot. Nothing here puts a snapshot online.
 `npm run index:keep` (or a double click on `index/keep.command`) opens a page at `http://127.0.0.1:4691/` where a library is
 added by its address: it is listed, read and in the snapshot, or none of the three. Nothing is edited by hand. It keeps its
 list, its reading and its snapshot in `index/data/keep/` (gitignored). `npm run index:keep -- add <address>` does the same by
-command. A library that shows no note says why. [docs/KEEP.md](../docs/KEEP.md).
+command. A library that shows no note says why. [docs/KEEP.md](docs/KEEP.md).
 
 ## Certified's public records
 
@@ -64,7 +64,7 @@ command. A library that shows no note says why. [docs/KEEP.md](../docs/KEEP.md).
 into `index/data/certified.json` (gitignored). `npm run index:snapshot -- --certified index/data/certified.json` puts
 them in the snapshot as `certified/groups.json` and `certified/updates.json`. A reading over a day old is refused.
 `--leave-off <file>` (`{ "dids": [], "sites": [] }`, kept out of git) is given to both commands. Rules and reasons:
-[docs/READS.md](../docs/READS.md).
+[docs/READS.md](docs/READS.md).
 
 ## A library's plain files
 

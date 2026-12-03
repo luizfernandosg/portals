@@ -1,4 +1,4 @@
-// A place is a country on a fixed list, with a point to about 10 km, or it is nothing (docs/READS.md §2). What a group
+// A place is a country on a fixed list, with a point to about 10 km, or it is nothing (index/docs/READS.md §2). What a group
 // publishes as its place is often a full address, sometimes a home. The addresses are in fixtures/addresses.json: plainly invented, and checked against a reading not to be anyone's.
 import assert from 'node:assert/strict';
 import { existsSync, mkdtempSync, readFileSync, realpathSync, rmSync } from 'node:fs';

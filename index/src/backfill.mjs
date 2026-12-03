@@ -3,6 +3,7 @@
 import { pathToFileURL } from 'node:url';
 import { filterCollections, loadConfig, matchesCollection } from './config.mjs';
 import { openDb, parseAtUri, replaceAll } from './db.mjs';
+import { asRead } from './open-social.mjs';
 import { resolveDid } from './did.mjs';
 import { describeRepo, listAllRecords } from './xrpc.mjs';
 
@@ -37,7 +38,10 @@ export async function collectMember(member, { fetchImpl = globalThis.fetch, patt
       // Privacy floor: only the member's own records, only followed collections.
       if (at.did !== member.did || at.collection !== collection || !matchesCollection(at.collection, patterns)) continue;
       if (!r.value || typeof r.value !== 'object') continue;
-      records.push({ uri: r.uri, did: at.did, collection: at.collection, rkey: at.rkey, cid: r.cid ?? null, value: r.value });
+      // Some collections are kept only in part, or not at all (open-social.mjs).
+      const value = asRead(at.collection, r.value);
+      if (value === null) continue;
+      records.push({ uri: r.uri, did: at.did, collection: at.collection, rkey: at.rkey, cid: r.cid ?? null, value });
       kept++;
     }
     log(`  ${member.name}: ${collection} ${kept}`);

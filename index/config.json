@@ -1,5 +1,5 @@
 {
-  "note": "What the index follows. An entry ending in '.*' is an NSID prefix. The network's types are under the org.orgosnetwork authority (orgosnetwork.org); need and offer are drafts that nobody publishes yet.",
+  "note": "What the index follows. An entry ending in '.*' is an NSID prefix. The network's types are under the org.orgosnetwork authority (orgosnetwork.org); need and offer are drafts that nobody publishes yet. Open Social's hierarchy and profile are read, not adopted (DESIGN Q30): only an approved side, never who asked.",
   "collections": {
     "network": [
       "org.orgosnetwork.profile",
@@ -8,7 +8,8 @@
       "org.orgosnetwork.offer"
     ],
     "federation": ["xyz.regencoordination.kb.*"],
-    "certified": ["app.certified.actor.organization", "org.hypercerts.context.attachment"]
+    "certified": ["app.certified.actor.organization", "org.hypercerts.context.attachment"],
+    "opensocial": ["community.opensocial.hierarchy", "community.opensocial.profile"]
   },
   "plcDirectory": "https://plc.directory",
   "jetstream": "wss://jetstream2.us-east.bsky.network/subscribe",

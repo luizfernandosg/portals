@@ -18,7 +18,7 @@ const NETWORK_MAX_GRAPHEMES = 128;
 const NETWORK_MAX_LENGTH = 1280;
 
 const isObj = (v) => typeof v === 'object' && v !== null && !Array.isArray(v);
-const isDid = (v) => typeof v === 'string' && /^did:(plc:[a-z2-7]{24}|web:[A-Za-z0-9.-]+(%3A\d+)?(:[A-Za-z0-9._~%-]+)*)$/.test(v);
+export const isDid = (v) => typeof v === 'string' && /^did:(plc:[a-z2-7]{24}|web:[A-Za-z0-9.-]+(%3A\d+)?(:[A-Za-z0-9._~%-]+)*)$/.test(v);
 
 /** RFC 3339 with a time and a zone, naming a real moment, as atproto's datetime. Date.parse refuses month 13 and
  *  minute 60 by itself, and accepts 31 February and 24:00: those two are checked here. */

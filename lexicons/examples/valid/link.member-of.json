@@ -1,6 +1,6 @@
 {
   "$type": "org.orgosnetwork.link",
-  "subject": "did:plc:examplevalleycommons",
+  "subject": "did:plc:examplevalleycommonsaaaa",
   "relation": "memberOf",
   "network": "Valley Commons",
   "createdAt": "2026-11-22T10:05:00.000Z"

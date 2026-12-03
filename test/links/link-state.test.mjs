@@ -130,6 +130,7 @@ test('parsing keeps the four fields, and refuses what the lexicon does not allow
     { subject: B, relation: 'peerOf', createdAt: T1, network: '' },
     { subject: B, relation: 'peerOf', createdAt: T1, network: 'x'.repeat(129) },
     { subject: 'did:key:z6Mk', relation: 'peerOf', createdAt: T1 },
+    { subject: 'did:plc:examplevalleycommons', relation: 'peerOf', createdAt: T1 }, // a did:plc of 20 characters, not 24
   ]) assert.equal(parseLink(bad), null, JSON.stringify(bad));
 });
 

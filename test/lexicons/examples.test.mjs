@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { ValidationError } from '@atproto/lexicon';
 import { AUTHORITY, NAMES, lexiconSet, examples } from './helpers.mjs';
+import { isDid } from '../../index/src/link-state.mjs';
 
 const set = lexiconSet();
 const valid = examples('valid');
@@ -46,4 +47,16 @@ test('the reciprocal link examples make one mutual membership', () => {
   assert.equal(member.relation, 'memberOf');
   assert.equal(hub.relation, 'hasMember');
   assert.equal(member.network, hub.network);
+});
+
+// Every DID an example gives must be one the readers take (index/src/link-state.mjs, as org-os's isDid): a did:plc of
+// 24 base32 characters or a did:web naming a host. The atproto `did` format alone allows shorter ones, which no reader
+// reads, so an example made with one would show a record that is valid and never read. The invalid examples' values
+// that are no DID at all do not begin with `did:`, so they are not looked at here.
+test('every DID in every example, valid or invalid, alone or in an AT-URI, is one a reader takes', () => {
+  const inString = (v) => (v.startsWith('did:') ? [v] : v.startsWith('at://did:') ? [v.slice(5).split('/')[0]] : []);
+  const dids = (v) => (typeof v === 'string' ? inString(v) : v && typeof v === 'object' ? Object.values(v).flatMap(dids) : []);
+  const found = [...valid, ...invalid].flatMap(({ file, record }) => dids(record).map((d) => [file, d]));
+  assert.ok(found.length >= 5, 'the examples hold DIDs to check');
+  assert.deepEqual(found.filter(([, d]) => !isDid(d)), []);
 });

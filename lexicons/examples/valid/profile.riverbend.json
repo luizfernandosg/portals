@@ -6,7 +6,7 @@
   "instance": "https://github.com/riverbend-seeds-example/riverbend-os",
   "networks": [
     {
-      "hub": "did:plc:examplevalleycommons",
+      "hub": "did:plc:examplevalleycommonsaaaa",
       "name": "Valley Commons"
     }
   ],
@@ -21,7 +21,7 @@
     "private"
   ],
   "certifiedProfile": {
-    "uri": "at://did:plc:exampleriverbendseeds/app.certified.actor.organization/self",
+    "uri": "at://did:plc:exampleriverbendseedsaaa/app.certified.actor.organization/self",
     "cid": "bafyreie5737gdxlw5i64vzichcalba3z2v5n6icifvx5xytvske7mr3hpm"
   },
   "createdAt": "2026-11-22T10:00:00.000Z"

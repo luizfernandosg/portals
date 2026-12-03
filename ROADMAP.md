@@ -7,7 +7,7 @@ comes next, and what waits for someone's decision. No dates are promised here th
 
 Shown by a run, not by a plan:
 
-- `npm test`: 966 tests, 954 pass, 12 skipped, offline (on `feat/link-state-wired`, the top of the stack below).
+- `npm test`: 967 tests, 955 pass, 12 skipped, offline (on `fix/lexicon-example-dids`, the top of the stack below).
   The skipped ones draw the portal and run when `ORG_OS_ADMIN` points at org-os's `packages/admin`.
 - `npm run check:lexicons`: the four built lexicons match their templates; `publish:lexicons` is a dry run by
   default and is tested against a fake server only.
@@ -35,7 +35,7 @@ On local branches, each on the one before, not on `main` yet:
 | # | What | Done when |
 |---|---|---|
 | 1 | Land the eight commits, then the tidy-up, the hide-empty change and the Open Social reading, in that order | they are on `main`, and the open PR they replace is closed |
-| 2 | Settle the link and profile types before anything is published: name a network by its hub's DID; stop repeating fields Certified already holds; drop or loosen `certifiedProfile`; make limits and relations agree with every reader (one found: the lexicon's own examples use DIDs no reader accepts, as `did:plc` needs 24 characters) | the types and the readers say the same, with examples and tests |
+| 2 | Settle the link and profile types before anything is published: name a network by its hub's DID; stop repeating fields Certified already holds; drop or loosen `certifiedProfile`; make limits and relations agree with every reader (the lexicon's own examples used DIDs no reader accepts; fixed on `fix/lexicon-example-dids`, with a test that every example DID is one a reader takes) | the types and the readers say the same, with examples and tests |
 | 3 | Publish `profile` and `link` under `org.orgosnetwork` (phase 2) | a third party resolves one NSID |
 | 4 | The first link on atproto between two organisations, each writing its own side (phase 3 pilot) | it reads as mutual, from both repositories |
 | 5 | Where the index lives, and its first public snapshot (phase 4) | a portal reads a published snapshot |

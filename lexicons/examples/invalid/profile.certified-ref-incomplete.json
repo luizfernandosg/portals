@@ -2,7 +2,7 @@
   "$type": "org.orgosnetwork.profile",
   "name": "Riverbend Seed Library",
   "certifiedProfile": {
-    "uri": "at://did:plc:exampleriverbendseeds/app.certified.actor.organization/self"
+    "uri": "at://did:plc:exampleriverbendseedsaaa/app.certified.actor.organization/self"
   },
   "createdAt": "2026-11-22T10:00:00.000Z"
 }

@@ -1,5 +1,5 @@
 {
- "note": "The fixed list of countries a place may be (index/docs/READS.md §2). `names` maps a country as written (accents and case aside, in English and eleven other languages) to the one spelling shown. Georgia and Jersey are left out: a US state has the one name, and New Jersey holds the other. Written once from ICU 78.3; change it by hand.",
+ "note": "The fixed list of countries a place may be (docs/READS.md §2). `names` maps a country as written (accents and case aside, in English and eleven other languages) to the one spelling shown. Georgia and Jersey are left out: a US state has the one name, and New Jersey holds the other. Written once from ICU 78.3; change it by hand.",
  "codes": {
   "AD": "Andorra",
   "AE": "United Arab Emirates",

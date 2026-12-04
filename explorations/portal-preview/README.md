@@ -8,7 +8,7 @@ org-os Hub's components:
 |---|---|---|
 | Brookside Seed Library, Alder Valley Commons | each side published its half of the membership | solid: mutual |
 | Dune Coast Kitchen, Brookside Seed Library | only Dune says they are peers; Brookside was read | faint: one side |
-| Alder Valley Commons, Cedar Hill Toolshed | Alder says Cedar is its member; Cedar's account was not read | dashed and faint: "other side not read yet" |
+| Alder Valley Commons, Cedar Hill Toolshed | Alder says Cedar is its member; Cedar's account was not read | dash-and-dot and faint: "other side not read yet" |
 | Dune Coast Kitchen, Elm Row Makers | peers in the reading before; both deleted it since | no line, named once in the map's note |
 | Alder Valley Commons, Elm Row Makers | parent and child on Open Social, both approved | dotted: "through Open Social" |
 

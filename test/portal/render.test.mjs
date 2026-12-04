@@ -117,6 +117,37 @@ test('a link written through Open Social is drawn dotted, keyed and said so on b
   assert.match(card(html, 'valley-commons'), /Quiet Grove is a member \(through Open Social\)/);
 });
 
+/** The declarations of one rule in the page's own style element. */
+const rule = (html, selector) => {
+  const css = html.slice(html.indexOf('<style>'), html.indexOf('</style>'));
+  const at = css.indexOf(`${selector} {`);
+  return at < 0 ? null : css.slice(at + selector.length + 2, css.indexOf('}', at));
+};
+
+test('a peer line and a line whose other side was not read are not drawn alike, on the map or in its key', { skip }, () => {
+  const { html } = build([...recordsNoLinks, ...links, linkToUnread], 'alike');
+  const dash = (sel) => rule(html, sel)?.match(/stroke-dasharray:\s*([^;]+)/)?.[1].trim();
+  assert.ok(dash('.nx-peer') && dash('.nx-unknown'));
+  assert.notEqual(dash('.nx-unknown'), dash('.nx-peer'));
+  assert.equal(dash('.nx-unknown').split(/\s+/).length, 4, 'a dash and a dot, unlike the even dashes of peers');
+  const keyUnknown = rule(html, '.nx-key > span.nx-k-unknown');
+  assert.doesNotMatch(keyUnknown, /dashed/, 'its key is not the peers’ dashed mark');
+  assert.match(keyUnknown, /repeating-linear-gradient/);
+});
+
+test('a pill on an organisation’s card wraps inside the card rather than running past its edge', { skip }, () => {
+  const { html } = build([...recordsNoLinks, linkToUnread], 'pills');
+  const pill = rule(html, '.nx-cards .portal-pill');
+  assert.ok(pill, 'the page styles the cards’ pills');
+  assert.match(pill, /white-space:\s*normal/);
+  assert.match(pill, /max-inline-size:\s*100%/);
+});
+
+test('the page names its icon, so a browser asks the server for none', { skip }, () => {
+  const { html } = build(recordsNoLinks, 'icon');
+  assert.match(html.slice(0, html.indexOf('</head>')), /<link rel="icon" href="data:,">/);
+});
+
 test('with no Open Social link, the page does not speak of it', { skip }, () => {
   const { html } = build([...recordsNoLinks, ...links], 'nolinkos');
   assert.doesNotMatch(html, /Open Social/);

@@ -8,6 +8,8 @@ export const NODE_H = 56;
 export const PAD_Y = 28;
 export const ROW_GAP = 112;
 export const PER_ROW = 4;
+/** How far an arc's controls sit above its row: it peaks three quarters of that above the nodes it passes, clear of them. */
+const ARC_RISE = 64;
 
 function rowsOf(nodes) {
   const top = nodes.filter((n) => n.parent);
@@ -44,7 +46,7 @@ export function edgePath(a, b) {
       const y = l.y + NODE_H / 2;
       return `M${l.x + NODE_W},${y} L${r.x},${y}`;
     }
-    const x1 = l.x + NODE_W / 2, x2 = r.x + NODE_W / 2, y = l.y, top = Math.max(4, y - 22);
+    const x1 = l.x + NODE_W / 2, x2 = r.x + NODE_W / 2, y = l.y, top = Math.max(4, y - ARC_RISE);
     return `M${x1},${y} C${x1},${top} ${x2},${top} ${x2},${y}`;
   }
   const [u, d] = a.y < b.y ? [a, b] : [b, a];

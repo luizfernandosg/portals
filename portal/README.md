@@ -44,7 +44,7 @@ the Hub portal (DESIGN Q24), and the top menu and the section numbers follow wha
   (first paragraph only), with the host names of its own URLs;
 - the map: one node per member; one line per pair joined by `org.orgosnetwork.link` records, its state
   computed from both sides' records by the index's `src/link-state.mjs`, as the snapshot writes it:
-  solid when both sides published it, faint when one side has, dashed and faint ("other side not read
+  solid when both sides published it, faint when one side has, dash-and-dot and faint, unlike the even dashes of peers ("other side not read
   yet") when the other side's account was not read. Given `--previous`, an earlier snapshot's folder,
   a link deleted since then is drawn as no line and named in the map's note, once. Links to
   organisations outside the network are counted, never drawn or named. With no link record the map

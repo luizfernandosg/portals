@@ -33,3 +33,14 @@ test('a line between neighbours on a row is straight; between others it arcs ove
   assert.equal(edgePath(at(0, 0), at(300, 1)), `M${NODE_W},${PAD_Y + NODE_H / 2} L300,${PAD_Y + NODE_H / 2}`);
   assert.match(edgePath(at(600, 2), at(0, 0)), new RegExp(`^M${NODE_W / 2},${PAD_Y} C`));
 });
+
+test('an arc over a row rises well clear of the nodes it passes, and stays under the row above', () => {
+  const y = PAD_Y + NODE_H + 112;
+  const at = (x, col) => ({ x, y, row: 1, col });
+  const [, c1y, c2y] = edgePath(at(0, 0), at(600, 2)).match(/C[\d.]+,([\d.-]+) [\d.]+,([\d.-]+)/).map(Number);
+  // A cubic whose two controls share a height peaks at a quarter of the way from its ends to them.
+  const peak = 0.25 * y + 0.75 * Math.min(c1y, c2y);
+  assert.equal(c1y, c2y);
+  assert.ok(y - peak >= 40, `the arc peaks ${y - peak}px above the row's top; 40 at least, or it reads as touching the nodes between`);
+  assert.ok(peak > PAD_Y + NODE_H, 'and it stays under the row above');
+});

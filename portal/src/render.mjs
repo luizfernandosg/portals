@@ -200,6 +200,7 @@ export function renderPage(kit, model) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
 <title>The org-os network</title>
 <link rel="stylesheet" href="./assets/hub.css">
 <style>${CSS}</style>
@@ -218,14 +219,14 @@ const CSS = `
 .nx-peer { stroke-dasharray: 4 4; }
 .nx-claimed { opacity: 0.45; }
 .nx-os { stroke-dasharray: 1 3; }
-.nx-unknown { stroke-dasharray: 8 4; opacity: 0.45; }
+.nx-unknown { stroke-dasharray: 7 3 1.5 3; opacity: 0.45; }
 .nx-at { position: absolute; }
 .nx-key { padding: 0 24px 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0; font: var(--fs-micro) var(--mono); color: var(--faint); }
 .nx-key > span { display: inline-block; inline-size: 22px; block-size: 0; border-block-start: 1.5px solid var(--edge); }
 .nx-key > span.nx-k-dash { border-block-start-style: dashed; }
 .nx-key > span.nx-k-claimed { opacity: 0.45; }
 .nx-key > span.nx-k-os { border-block-start-style: dotted; }
-.nx-key > span.nx-k-unknown { border-block-start-style: dashed; opacity: 0.45; }
+.nx-key > span.nx-k-unknown { border-block-start: 0; block-size: 1.5px; background: repeating-linear-gradient(90deg, var(--edge) 0 7px, transparent 7px 10px, var(--edge) 10px 11.5px, transparent 11.5px 14.5px); opacity: 0.45; }
 .nx-key > span.nx-k-dim { inline-size: 14px; block-size: 10px; border: 1px solid var(--rule); border-radius: 3px; }
 .nx-note { padding: 0 24px 16px; margin: 0; font: var(--fs-micro)/1.5 var(--mono); color: var(--faint); text-wrap: pretty; }
 .nx-narrow { display: none; }
@@ -233,8 +234,10 @@ const CSS = `
 .nx-gap-top { margin-block-start: var(--sp-8); overflow-wrap: anywhere; }
 .nx-topics { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-block-end: var(--sp-10); }
 .nx-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.nx-cards .portal-pill { white-space: normal; max-inline-size: 100%; block-size: auto; min-block-size: var(--h-chip); padding-block: 2px; }
 @media (max-width: 1000px) { .nx-wide { display: none; } .nx-narrow { display: grid; } .nx-note { padding-block-start: 0; } }
-@media (max-width: 900px) { .nx-topics, .nx-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 900px) { .nx-topics, .nx-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.nx-cards .portal-pill { white-space: normal; max-inline-size: 100%; block-size: auto; min-block-size: var(--h-chip); padding-block: 2px; } }
 @media (max-width: 560px) { .nx-cards { grid-template-columns: 1fr; } }
 `;
 

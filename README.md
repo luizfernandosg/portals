@@ -3,8 +3,9 @@
 The shared vocabulary, a read-only index and a portal for the org-os network: organisations publishing
 to each other, each from its own atproto repository, and reading what the others publish.
 
-**Status:** early and local. Nothing is published yet, and nobody has joined. The lexicon authority is
-`org.orgosnetwork`, for the domain orgosnetwork.org, which is chosen but not registered.
+**Status:** early and local. Nothing is published yet, and nobody has joined. The types are drafted under
+`org.orgosnetwork`, a working name that is never published. They move to org-os, and the domain they will sit
+under is not registered yet.
 What comes next, and what waits for a decision: [ROADMAP.md](ROADMAP.md).
 
 ## What is here
@@ -100,7 +101,7 @@ org-os (`org-os-kms`, the network track); changes go back to org-os as proposals
 | Publishing profile and link ([docs/PUBLISHING.md](docs/PUBLISHING.md)) | `scripts/publish-lexicons.mjs` here | Script and steps written; never run against a live account |
 | The read-only index | `index/` here | Prototype, runs locally |
 | Mock-ups of a member's window and the visitor's portal | `explorations/` here | Static pages, partly invented data |
-| The network's domain (the lexicon authority) | orgosnetwork.org | Chosen, not registered |
+| The shared types' domain (the lexicon authority) | org-os's own, when the types move there | Not registered |
 | The network's own atproto account (hosts the schemas) | | Does not exist |
 | A hosted index | | Does not exist |
 | Live records of the network's own types | | None published |

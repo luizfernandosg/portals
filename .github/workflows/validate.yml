@@ -1,0 +1,56 @@
+name: Validate
+
+on:
+  push:
+    branches: [main, "release/**"]
+  pull_request:
+    branches: [main]
+
+# The checks read the repository and nothing else: no secret, no write.
+permissions:
+  contents: read
+
+env:
+  # The org-os commit the portal page is drawn with (its Hub's components). It moves by hand, at each org-os landing.
+  ORG_OS_PIN: 798128f861de5dcd6a92b37925692fec80d4c0cc
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Tests
+        run: npm test
+
+      - name: Lexicons match their templates
+        run: npm run check:lexicons
+
+      # `npm test` skips the tests that draw the page: they need org-os's packages/admin with its own install.
+      # org-os comes in only here, so the steps above run on this repository alone.
+      - name: Check out org-os at the pinned commit
+        uses: actions/checkout@v4
+        with:
+          repository: regen-coordination/org-os-template
+          ref: ${{ env.ORG_OS_PIN }}
+          path: org-os
+
+      - name: Install org-os's admin dependencies
+        working-directory: org-os/packages/admin
+        run: npm ci
+
+      - name: The page, drawn with org-os's components
+        env:
+          ORG_OS_ADMIN: ${{ github.workspace }}/org-os/packages/admin
+        run: node --test test/portal/render.test.mjs

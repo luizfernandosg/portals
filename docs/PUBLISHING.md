@@ -1,5 +1,7 @@
 # Publishing the network's types
 
+> **Do not follow these steps as written.** The types move to org-os and will be published under a domain of its own, not the one named below ([ROADMAP.md](../ROADMAP.md)).
+
 atproto finds a lexicon from its NSID. For `org.orgosnetwork.profile` the authority is
 `org.orgosnetwork`, so a resolver looks up the DNS TXT record `_lexicon.orgosnetwork.org`. That
 record names a DID. The resolver then reads that DID's repository, collection

@@ -6,13 +6,34 @@ where they live, shows only what lies outside every boundary the group drew arou
 static site anyone can host. A portal built from one account needs nothing else installed; an organisation running
 [org-os](https://github.com/regen-coordination/org-os-template) can draw more from its own files.
 
-**Status:** early. Nothing is hosted or published from here yet. [ROADMAP.md](ROADMAP.md) says what comes next.
+**Status:** 0.1.0, the first release of the engine as a package of its own, `@org-os/portals`. Nothing is hosted from
+here. [CHANGELOG.md](CHANGELOG.md) says what is in it; [ROADMAP.md](ROADMAP.md) says what comes next.
+
+## Quickstart
+
+In an empty folder, with Node 22.13 or later. Until the packages are on npm, they install from this repository's
+release page:
+
+```bash
+R=https://github.com/luizfernandosg/portals/releases/download/portals-v0.1.0
+npm init -y
+npm install $R/org-os-atproto-core-0.1.0.tgz $R/org-os-show-rule-0.1.0.tgz $R/org-os-portals-0.1.0.tgz
+npx portals new our-page --starter group --account <your account's DID>
+npx portals build our-page --names names.txt --out site
+```
+
+`new` writes the portal file, `portals/our-page.yaml`, in this folder (`--repo <folder>` for another). `build` writes
+the public page into `site/`, which must be empty: plain static files, ready for any static host. `names.txt` is your
+group's own list of names, one per line: the page is checked against it, and it is never copied into the build.
+Without it, a page that shows notes is refused. Other
+starters: `project`, `network`, `library`, `collection`. A network's page is built from an index snapshot
+(`--index <snapshot folder>`); making the snapshot is the index in this repository, not yet packaged.
 
 ## Where the code is
 
 | Part | Where it is today | State |
 |---|---|---|
-| **The engine**: the portal file, boards, sources, starters, themes and the static build | org-os, [`packages/portals`](https://github.com/regen-coordination/org-os-template/tree/main/packages/portals) | Built in org-os. The work that makes it a package with its own install and tests is on org-os release branches and lands on its `main` next. Then it moves into this repository, with its history, under a folder of its own |
+| **The engine**: the portal file, boards, sources, starters, themes and the static build | org-os, [`packages/portals`](https://github.com/regen-coordination/org-os-template/tree/main/packages/portals) | Published as `@org-os/portals` 0.1.0, built from org-os, where its source lives with its own install and tests. It moves into this repository later, with its history, under a folder of its own; the package does not change when it does |
 | **The index**: a rebuildable, read-only reading of what a list of accounts published | `index/` here | Prototype; runs on one machine; not hosted |
 | **A network's page**, drawn from the index | `portal/` here | Builds locally, on invented organisations; not hosted |
 | **First drafts of shared types** (`profile`, `link`, and the drafts `need` and `offer`) | `lexicons/` here, under a working name that is never published | Written and tested; they move to org-os, and nothing here will define a type |

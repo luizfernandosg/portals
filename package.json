@@ -1,9 +1,9 @@
 {
-  "name": "org-os-network",
+  "name": "portals",
   "version": "0.0.1",
   "private": true,
   "type": "module",
-  "description": "The org-os network's shared vocabulary and read-only index.",
+  "description": "The portals repository: its home, the read-only index and a network's page. The engine is published as @org-os/portals.",
   "license": "MIT",
   "engines": {
     "node": ">=22.13"

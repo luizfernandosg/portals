@@ -10,10 +10,10 @@ reading side. This repository became the portals repository; its history and lin
 
 ## What works today
 
-- **The engine**, released as `@org-os/portals` 0.2.0 (see [CHANGELOG.md](CHANGELOG.md)): a portal file, boards,
+- **The engine**, released as `@org-os/portals` 0.3.0 (see [CHANGELOG.md](CHANGELOG.md)): a portal file, boards,
   sources, five starters, themes, a static build and its own command, `portals`; the same page can be made in a
-  browser. A page from one account builds with the package alone, as a preview; a public page needs the organisation's
-  profile record on the account. Its source is in org-os (`packages/portals`) until it moves in.
+  browser, and a page can name its own address on any static host. A page from one account builds with the package
+  alone, as a preview; a public page needs the organisation's profile record on the account. Its source is in org-os (`packages/portals`) until it moves in.
 - **The index** here rebuilds, serves, follows and writes a snapshot portals can read. It reads each tie between two
   organisations from both sides: mutual, claimed, unknown or withdrawn.
 - **A network's page** here builds as one static page from the index, on invented organisations.
@@ -26,7 +26,7 @@ Nothing is hosted or published, and nobody has joined anything.
 | Step | What | Done when | Issues |
 |---|---|---|---|
 | 1. The engine moves in | Before it moves, the engine gets its own tests for the page it draws, its own stylesheet and command, and its own type check. Then it comes here with its history, under a folder of its own; the published package (0.1.0 onward) does not change when it does | its releases are built from this repository; one rule decides what may be shown, in one place | [#4](https://github.com/luizfernandosg/portals/issues/4), [#5](https://github.com/luizfernandosg/portals/issues/5), [#6](https://github.com/luizfernandosg/portals/issues/6) |
-| 2. A page from one account | A public account's page, with nothing installed but the package. Its Semble reading lists and its Matadisco Datasets board are in since 0.1.0; what is left is writing the portal's own record as a publication (`portals publish` without `--dry-run`) | a public account's page builds from the package alone, and reads the same with or without those records | [#7](https://github.com/luizfernandosg/portals/issues/7) |
+| 2. A page from one account | A public account's page, with nothing installed but the package. Its Semble reading lists and its Matadisco Datasets board are in since 0.1.0; a page names its own address and carries the well-known file since 0.3.0; what is left is writing the portal's own record to the account (`portals publish` without `--dry-run`) | a public account's page builds from the package alone, and reads the same with or without those records | [#7](https://github.com/luizfernandosg/portals/issues/7) |
 | 3. Share as a Web Tile | A portal's static build shared as a snapshot tile that shows inside posts, published by the group from its own account and replaced at each rebuild, never live | a tile built from a test portal opens as the same page | [#8](https://github.com/luizfernandosg/portals/issues/8) |
 | 4. The website | The portals website, with a way to open a portal of your own, and Explore: starting points, the portals whose groups published a record, each one a place to begin from (its arrangement, none of its content) | someone with only an account reaches a page of their own in one sitting | [#9](https://github.com/luizfernandosg/portals/issues/9) |
 | 5. A network's page on the engine | The page in `portal/` rebuilt on the engine, reading the same records as before; then a members' board that reads a members-only space for a signed-in member, in their browser, never in a public build | one build where there were two; a public build never reads the members' space | [#10](https://github.com/luizfernandosg/portals/issues/10) |

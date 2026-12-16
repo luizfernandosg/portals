@@ -4,6 +4,45 @@ The engine, published as `@org-os/portals`, with the two packages it needs: `@or
 show) and `@org-os/atproto-core` (reading an account). Their source is in
 [org-os](https://github.com/regen-coordination/org-os-template); this repository is their home and release page.
 
+## 0.3.0
+
+A page can name its own address and live on any static host; and a page that shows what people wrote is built only
+with a names list.
+
+### Changed
+
+- **A page that shows what people wrote needs a names list: a refusal that is new in 0.3.0.** A public build, preview
+  or not, of a page with a board that draws words somebody wrote is refused without `--names`, before anything is read,
+  in one sentence that says an empty file is enough. It covers an account's, the index's, a library's, the certified
+  record's and the shelves' notes and records, a calendar's events, co-fund's calls and pools, a repository's releases,
+  and `opening: reads`. The check sits in the shared core, so `portals build`, the page made in memory and the browser
+  entry refuse alike. Until 0.3.0 such a page was built with no name check when `--names` was left out, though the
+  package's README said it was refused. A members' build is not changed.
+- **The names count** says how many names were looked for and, as a name of one word is not looked for, how many were
+  left out, never which.
+- **A refused build is said truly**: one refused before it writes leaves nothing; one refused on a board's own page,
+  after the page is written, can leave a partly written `<out>/site/`, to be emptied before building again.
+
+### Added
+
+- **Publishing at your own address**: a portal file may give `publish: { url: https://… }` with no target; the page is
+  the group's to host there, on any static host. `portals publish --dry-run` says so and shows the record; `portals
+  publish` refuses it, since there is nowhere for it to send the page. A GitHub Pages target still needs its repository.
+- **One form of a page's address**: the host in lowercase, no default port, no trailing slash, as standard.site asks.
+  An address with a query, a fragment, a login, a backslash, a `.` or `..` segment, a doubled slash, a host ending in a
+  dot, a port that is not one, or a file name at its end is refused, each in its own sentence.
+- **The well-known file**: when the file keeps its `publication`, a public static build of a page at its domain's root
+  writes `.well-known/site.standard.publication` with the record's address, and one `_headers` block to serve it as
+  text. For an address with a path, the build writes none and says the exact address where it must be served.
+- **The README inside the package** now installs 0.3.0, says the page lands in `<out>/site/`, and says how to publish
+  at your own address.
+- `@org-os/show-rule` and `@org-os/atproto-core` stay at 0.1.0: the same files as 0.1.0's release, not rebuilt.
+
+**Known:** the README inside the 0.3.0 file says a `publish` address with an uppercase host, `:443` or a trailing slash
+is refused. It is not: the engine accepts those and keeps the address in its one form. Only what a browser would itself
+rewrite, such as an accented path or an international (IDN) host, is refused, with the form to write instead. 0.3.1
+corrects the README.
+
 ## 0.2.0
 
 The engine works in a browser too. The command's pages are unchanged, byte for byte, except that a static build now

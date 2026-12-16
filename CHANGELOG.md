@@ -73,8 +73,9 @@ not build in an empty folder, and the group starter's public build needed a reco
 - **One stylesheet, the engine's own**, with its fonts and their licences.
 - **Six looks**: `linen`, `atlas`, `meadow`, `commons`, `evening` and `refi`, each starter opening in its own. The
   command draws a page in any of the six and refuses the org-os Hub's own skins, which stay in the Hub.
-- **The name check**: `--names <file>`, the group's own list, read and never shipped. Without it a page that shows
-  notes is refused.
+- **The name check**: `--names <file>`, the group's own list, read and never shipped; every title and page is checked
+  against it. (This line first said a page that shows notes is refused without it; no version does that: without
+  `--names` the build checks no names.)
 - **What may be shown** is decided by `@org-os/show-rule` and asked, never copied: drafts, private fields, the members'
   layer and the leave-off list stay off a public page. "OK with caveat" with no caveat written shows "caveat not yet
   written".

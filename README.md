@@ -32,8 +32,9 @@ group, that line builds a **preview**. `site/` must be empty; the page lands in 
 and that inner folder is the one to host. (The README inside the package says `site/` itself; it is wrong on this.)
 
 `names.txt` holds one name or @handle a line that no title on the page may show. It stays on this machine and is
-never copied into the build; an empty file checks against none. `new` does not write it, and the build refuses to run
-until it exists.
+never copied into the build; an empty file checks against none. `new` does not write it, and the line it prints stops
+until the file exists. `--names` itself is optional: a build without it checks no title against any name and gives no
+count, so keep it in the line `new` prints.
 
 **A public build** (the same line without `--preview`) needs the organisation's profile record on the account, which
 org-os publishes. Without it, the build says so and points back to `--preview`.
@@ -104,7 +105,7 @@ The index's own commands (`index:rebuild`, `index:serve`, `index:follow`) read r
   there is something public for it.
 - **Starter**: the arrangement a new portal begins from (a group, a network, a project, a library, a collection).
 - **Theme**: how a portal looks, light and dark.
-- **Reading list**: links a group gathered in Semble, shown on its portal (roadmap step 2, not built into a page yet).
+- **Reading list**: links a group gathered in Semble, shown on its portal's links board (since 0.1.0).
 - **Index**: a rebuildable reading of what a list of accounts published. It holds nothing an account did not publish.
 - **Membrane**: the boundary a group draws around who can see what. Only what lies outside every membrane is shown.
 

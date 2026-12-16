@@ -4,6 +4,23 @@ The engine, published as `@org-os/portals`, with the two packages it needs: `@or
 show) and `@org-os/atproto-core` (reading an account). Their source is in
 [org-os](https://github.com/regen-coordination/org-os-template); this repository is their home and release page.
 
+## 0.3.2
+
+One fix: a page hosted below a domain's root is drawn.
+
+### Fixed
+
+- **A page hosted below a domain's root** (an address with a path, such as `https://our-group.example/commons`, or a
+  GitHub project page) was drawn with no styles in every version from 0.1.0 to 0.3.1: it asked for its sheets from the
+  domain's root (`/assets/…`), and its sheets asked for their fonts the same way. A page now names its sheets, its icon
+  and its script from its own folder (`assets/…`), and the sheet a build writes names its fonts beside it; the look's
+  sheet keeps only the rules of the fonts the page ships. Every byte of a built page changes, so build it again.
+- **A share picture** is the one absolute address a page names: `og:image` (with `og:url`) from the address the file
+  says it is published at, and left out where it names none.
+- **Checked as a reader would see it**: every starter built with an address that has a path names nothing from the
+  root, and drawn in Chrome at `/commons/` and at a root every file it asks for is there and it wears its look's font.
+- `@org-os/show-rule` and `@org-os/atproto-core` stay at 0.1.0: the same files as 0.1.0's release, not rebuilt.
+
 ## 0.3.1
 
 What the first real use found: a library's notes drawn by subject, a note left out by one rule, a preview marked as
@@ -43,8 +60,7 @@ one, and the README's lines made true.
 - `@org-os/show-rule` and `@org-os/atproto-core` stay at 0.1.0: the same files as 0.1.0's release, not rebuilt.
 
 **Known:** a page hosted below a domain's root (an address with a path, a GitHub project page) is drawn without its
-styles: its stylesheets are asked of the domain's root. Every version from 0.1.0 to 0.3.1 has it. Host at a domain's
-root until 0.3.2.
+styles: its stylesheets are asked of the domain's root. Every version from 0.1.0 to 0.3.1 has it. Fixed in 0.3.2.
 
 ## 0.3.0
 

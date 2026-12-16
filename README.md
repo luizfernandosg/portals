@@ -3,31 +3,48 @@
 A portal is a public page for an account, a group or a network, drawn from what it has already published on its own
 account on the open social web (AT Protocol). Nothing is copied into a database of ours: the page reads the records
 where they live, shows only what lies outside every boundary the group drew around its members, and can be built as a
-static site anyone can host. A portal built from one account needs nothing else installed; an organisation running
-[org-os](https://github.com/regen-coordination/org-os-template) can draw more from its own files.
+static site anyone can host. The machine that builds a portal needs no org-os: the page draws what the account
+already holds, such as an organisation's profile and the notes its [org-os](https://github.com/regen-coordination/org-os-template)
+library published, its reading lists from Semble and its datasets from Matadisco. An organisation running org-os can
+draw more from its own files.
 
-**Status:** 0.1.0, the first release of the engine as a package of its own, `@org-os/portals`. Nothing is hosted from
-here. [CHANGELOG.md](CHANGELOG.md) says what is in it; [ROADMAP.md](ROADMAP.md) says what comes next.
+**Status:** 0.1.1, the engine as a package of its own, `@org-os/portals`. 0.1.0 was a pre-release: a page begun
+from some starters did not build in an empty folder. Nothing is hosted from here. [CHANGELOG.md](CHANGELOG.md) says
+what is in each release; [ROADMAP.md](ROADMAP.md) says what comes next.
 
 ## Quickstart
 
 In an empty folder, with Node 22.13 or later. Until the packages are on npm, they install from this repository's
-release page:
+release pages: the engine from 0.1.1, the show rule and the core from 0.1.0, which they are still at:
 
 ```bash
-R=https://github.com/luizfernandosg/portals/releases/download/portals-v0.1.0
+R=https://github.com/luizfernandosg/portals/releases/download
 npm init -y
-npm install $R/org-os-atproto-core-0.1.0.tgz $R/org-os-show-rule-0.1.0.tgz $R/org-os-portals-0.1.0.tgz
-npx portals new our-page --starter group --account <your account's DID>
-npx portals build our-page --names names.txt --out site
+npm install $R/portals-v0.1.0/org-os-atproto-core-0.1.0.tgz $R/portals-v0.1.0/org-os-show-rule-0.1.0.tgz \
+  $R/portals-v0.1.1/org-os-portals-0.1.1.tgz
+npx portals new our-page --starter group --account <your organisation's DID>
+touch names.txt
+npx portals build our-page --out site --names names.txt --preview
 ```
 
-`new` writes the portal file, `portals/our-page.yaml`, in this folder (`--repo <folder>` for another). `build` writes
-the public page into `site/`, which must be empty: plain static files, ready for any static host. `names.txt` is your
-group's own list of names, one per line: the page is checked against it, and it is never copied into the build.
-Without it, a page that shows notes is refused. Other
-starters: `project`, `network`, `library`, `collection`. A network's page is built from an index snapshot
-(`--index <snapshot folder>`); making the snapshot is the index in this repository, not yet packaged.
+`new` writes the portal file, `portals/our-page.yaml`, in this folder, and prints the line that builds it. For a
+group, that line builds a **preview**. `site/` must be empty; the page lands there as plain static files.
+
+`names.txt` holds one name or @handle a line that no title on the page may show. It stays on this machine and is
+never copied into the build; an empty file checks against none. `new` does not write it, and the build refuses to run
+until it exists.
+
+**A public build** (the same line without `--preview`) needs the organisation's profile record on the account, which
+org-os publishes. Without it, the build says so and points back to `--preview`.
+
+**The other starters.** Each one's `new` prints its own line:
+
+| Starter | Its line adds | Before it builds or is published |
+|---|---|---|
+| `library` | nothing | builds in an empty folder; a board with nothing to show is left out, and the build says so |
+| `collection` | `--index <the index folder>` | an index snapshot; making it is the index in this repository, not yet packaged |
+| `network` | `--index <the index folder> --leave-off <the leave-off list>` | the same snapshot; before it is published, the file's `leave_off` needs the address of a page where a group can ask not to be shown |
+| `project` | `--repo <folder>` | an org-os instance: `new` refuses a project without `--repo`; name the project's public repository in the file's repository board |
 
 ## Where the code is
 

@@ -4,9 +4,34 @@ The engine, published as `@org-os/portals`, with the two packages it needs: `@or
 show) and `@org-os/atproto-core` (reading an account). Their source is in
 [org-os](https://github.com/regen-coordination/org-os-template); this repository is their home and release page.
 
-## 0.1.0
+## 0.1.1
 
-The first release of portals as a package of its own.
+What the quickstart promised now holds: every starter the command offers builds in an empty folder, or says what it
+still needs.
+
+- **`portals new` prints the exact line that builds the page**, and that line, run in the same folder, writes a page
+  or says in one sentence what the account or folder still lacks.
+- **`names.txt`**: one name or @handle a line that no title may show, kept on the machine; an empty file checks
+  against none. `new` does not write it; the build asks for it first.
+- **Group**: the printed line builds a preview first (`--preview`). A public build needs the organisation's profile
+  record on the account, which org-os publishes; without it the build says so and names `--preview`.
+- **Library**: builds in an empty folder; a board with nothing to show is left out, and the build says so.
+- **Collection and network**: the printed line carries `--index <the index folder>` (and `--leave-off <the leave-off
+  list>` for a network). Before a network's page is published, its file's `leave_off` needs the address of a page
+  where a group can ask not to be shown; `new` says so.
+- **Project** (and a group without `--account`): `new` refuses it without `--repo <folder>`: a project page reads an
+  org-os instance.
+- **A board whose source has nothing is left out** with a line in the build, including a project's standing board when
+  the folder has no development file.
+- **A starter's file names the `portals` command** in its header.
+- **Tested as a reader would use it**: for every starter the command offers, `new`, then the printed line, in an empty
+  folder, with the installed packages.
+- `@org-os/show-rule` and `@org-os/atproto-core` stay at 0.1.0: the same files as 0.1.0's release, not rebuilt.
+
+## 0.1.0 (pre-release)
+
+The first release of portals as a package of its own. **A pre-release:** a page begun from the project starter did
+not build in an empty folder, and the group starter's public build needed a record no account had yet. Use 0.1.1.
 
 - **One command, `portals`**: `new` (a portal file from a starter, written under the current folder, never committed),
   `build` (the public page as plain static files, into an empty folder), `tile` (a finished page packed as a Web Tile,

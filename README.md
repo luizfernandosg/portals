@@ -42,7 +42,7 @@ org-os publishes. Without it, the build says so and points back to `--preview`.
 | Starter | Its line adds | Before it builds or is published |
 |---|---|---|
 | `library` | nothing | builds in an empty folder; a board with nothing to show is left out, and the build says so |
-| `collection` | `--index <the index folder>` | an index snapshot; making it is the index in this repository, not yet packaged |
+| `collection` | `--index <the index folder>` | an index snapshot; making it is the index in this repository, not yet packaged; before it is published, the file's `leave_off` needs the address of a page where a group can ask not to be shown |
 | `network` | `--index <the index folder> --leave-off <the leave-off list>` | the same snapshot; before it is published, the file's `leave_off` needs the address of a page where a group can ask not to be shown |
 | `project` | `--repo <folder>` | an org-os instance: `new` refuses a project without `--repo`; name the project's public repository in the file's repository board |
 

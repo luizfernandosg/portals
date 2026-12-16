@@ -17,8 +17,8 @@ still needs.
   record on the account, which org-os publishes; without it the build says so and names `--preview`.
 - **Library**: builds in an empty folder; a board with nothing to show is left out, and the build says so.
 - **Collection and network**: the printed line carries `--index <the index folder>` (and `--leave-off <the leave-off
-  list>` for a network). Before a network's page is published, its file's `leave_off` needs the address of a page
-  where a group can ask not to be shown; `new` says so.
+  list>` for a network). Before a collection's or a network's page is published, its file's `leave_off` needs the
+  address of a page where a group can ask not to be shown; the build says so, and `new` says it for a network.
 - **Project** (and a group without `--account`): `new` refuses it without `--repo <folder>`: a project page reads an
   org-os instance.
 - **A board whose source has nothing is left out** with a line in the build, including a project's standing board when

@@ -4,6 +4,48 @@ The engine, published as `@org-os/portals`, with the two packages it needs: `@or
 show) and `@org-os/atproto-core` (reading an account). Their source is in
 [org-os](https://github.com/regen-coordination/org-os-template); this repository is their home and release page.
 
+## 0.3.1
+
+What the first real use found: a library's notes drawn by subject, a note left out by one rule, a preview marked as
+one, and the README's lines made true.
+
+### Added
+
+- **A library's notes by subject**: `library: { own: true, subjects: N, limit: M }` on a collections board draws the N
+  subjects with most notes, M of each; a note sits in each of its subjects. In one of the six looks each subject is a
+  tile, its name first and whole, that opens the subject's own page with all of its notes. A portal file can give each
+  subject a label (`labels: { slug: Label }`); without one the slug is tidied. A file that names no subjects builds
+  the page 0.3.0 built.
+- **A preview is marked on screen**: the first thing on its page says it is not published. The line `portals new`
+  prints builds a preview for every starter, and the public build is the same line without `--preview`.
+- **A board drawn only in a preview** (`preview: true`): a public build leaves it out before reading it, and says so.
+  The collection starter carries one, the instance's own library by subject.
+- **A preview without an index** leaves out, and says, the boards that read the network's index, so the collection
+  starter's printed line no longer needs `--index`; a public build still refuses without it.
+- **A needs board reads by a word**, `reads: needs`.
+
+### Changed
+
+- **One rule leaves a note out** over all a page shows of it: its title, the words beside it and its links, read as
+  the page check reads them; the build counts what it leaves out, never naming it. Before, a note whose link held a
+  listed name refused the whole page, and a group cannot change its notes' addresses.
+- **A page refused for a name** says which file and what kind of place (words, links, other attributes), and how
+  many; never the name.
+
+### Fixed
+
+- A library board's own page drew every note as an update ("posted an update"); it draws them as the library's table
+  does. The fault was in every version before 0.3.1.
+- The README inside the package: an address with a host in capitals, `:443` or a trailing slash is accepted and kept in
+  its one form (0.3.0's said refused); a build without names is refused before any account is read or any board reads a
+  record, the `--index` and `--leave-off` files given being opened first (0.3.0's said "before anything is read"); the
+  names count says how many were left out only when any were.
+- `@org-os/show-rule` and `@org-os/atproto-core` stay at 0.1.0: the same files as 0.1.0's release, not rebuilt.
+
+**Known:** a page hosted below a domain's root (an address with a path, a GitHub project page) is drawn without its
+styles: its stylesheets are asked of the domain's root. Every version from 0.1.0 to 0.3.1 has it. Host at a domain's
+root until 0.3.2.
+
 ## 0.3.0
 
 A page can name its own address and live on any static host; and a page that shows what people wrote is built only

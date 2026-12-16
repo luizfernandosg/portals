@@ -28,6 +28,9 @@ carries its fonts' licences.
   byte for byte.
 - `@org-os/show-rule` and `@org-os/atproto-core` stay at 0.1.0: the same files as 0.1.0's release, not rebuilt.
 
+**Known:** `portals build --out <folder>` writes the page into `<folder>/site/`, the folder to host, as 0.1.0 and 0.1.1
+did. The README inside the 0.2.0 and 0.1.1 files says the page lands in `<folder>` itself; it is wrong on this.
+
 ## 0.1.1
 
 What the quickstart promised now holds: every starter the command offers builds in an empty folder, or says what it

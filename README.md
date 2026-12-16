@@ -28,7 +28,8 @@ npx portals build our-page --out site --names names.txt --preview
 ```
 
 `new` writes the portal file, `portals/our-page.yaml`, in this folder, and prints the line that builds it. For a
-group, that line builds a **preview**. `site/` must be empty; the page lands there as plain static files.
+group, that line builds a **preview**. `site/` must be empty; the page lands in `site/site/` as plain static files,
+and that inner folder is the one to host. (The README inside the package says `site/` itself; it is wrong on this.)
 
 `names.txt` holds one name or @handle a line that no title on the page may show. It stays on this machine and is
 never copied into the build; an empty file checks against none. `new` does not write it, and the build refuses to run

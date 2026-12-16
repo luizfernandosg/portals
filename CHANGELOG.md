@@ -11,26 +11,30 @@ with a names list.
 
 ### Changed
 
-- **A page that shows what people wrote needs a names list: a refusal that is new in 0.3.0.** A public build, preview
-  or not, of a page with a board that draws words somebody wrote is refused without `--names`, before anything is read,
-  in one sentence that says an empty file is enough. It covers an account's, the index's, a library's, the certified
-  record's and the shelves' notes and records, a calendar's events, co-fund's calls and pools, a repository's releases,
-  and `opening: reads`. The check sits in the shared core, so `portals build`, the page made in memory and the browser
-  entry refuse alike. Until 0.3.0 such a page was built with no name check when `--names` was left out, though the
-  package's README said it was refused. A members' build is not changed.
-- **The names count** says how many names were looked for and, as a name of one word is not looked for, how many were
-  left out, never which.
+- **A page that shows what people wrote needs a names list: a refusal that is new in 0.3.0.** A public build, preview or
+  not, of a page with a board that draws words somebody wrote is refused without `--names`, before any account is read
+  or any board reads a record, with: "a board here draws notes or records people wrote (…), and this build was given no
+  names list to check them against: nothing is read. Build with one; an empty list is a list (the portals command:
+  --names <file>)". It covers an account's, the index's, a library's, the certified record's and the shelves' notes and
+  records, a calendar's events, co-fund's calls and pools, a repository's releases, and `opening: reads`. The check sits
+  in the shared core, so `portals build`, the page made in memory and the browser entry refuse alike. Until 0.3.0 such a
+  page was built with no name check when `--names` was left out, though the package's README said it was refused. A
+  members' build is not changed.
+- **The names count** says how many names were looked for and, when there are any, how many were left out, as a name
+  of one word is not looked for; never which.
 - **A refused build is said truly**: one refused before it writes leaves nothing; one refused on a board's own page,
   after the page is written, can leave a partly written `<out>/site/`, to be emptied before building again.
 
 ### Added
 
 - **Publishing at your own address**: a portal file may give `publish: { url: https://… }` with no target; the page is
-  the group's to host there, on any static host. `portals publish --dry-run` says so and shows the record; `portals
-  publish` refuses it, since there is nowhere for it to send the page. A GitHub Pages target still needs its repository.
-- **One form of a page's address**: the host in lowercase, no default port, no trailing slash, as standard.site asks.
-  An address with a query, a fragment, a login, a backslash, a `.` or `..` segment, a doubled slash, a host ending in a
-  dot, a port that is not one, or a file name at its end is refused, each in its own sentence.
+  the group's to host there, on any static host. `portals publish <name> --dry-run` says so and shows the record;
+  `portals publish <name>` refuses it, since there is nowhere for it to send the page. A GitHub Pages target still needs
+  its repository.
+- **One form of a page's address**: the host in lowercase, no default port, no trailing slash, as standard.site asks. An
+  address with a query, a fragment, a login, a backslash, a `.` or `..` segment, a doubled slash, a host ending in a
+  dot, or a file name at its end is refused, each in its own sentence; one a browser cannot open, such as one with a
+  port that is not one, is refused as "not an address a browser can open: check its host and port".
 - **The well-known file**: when the file keeps its `publication`, a public static build of a page at its domain's root
   writes `.well-known/site.standard.publication` with the record's address, and one `_headers` block to serve it as
   text. For an address with a path, the build writes none and says the exact address where it must be served.
@@ -42,6 +46,10 @@ with a names list.
 is refused. It is not: the engine accepts those and keeps the address in its one form. Only what a browser would itself
 rewrite, such as an accented path or an international (IDN) host, is refused, with the form to write instead. 0.3.1
 corrects the README.
+
+**Known:** the README inside the 0.3.0 file says a page without a names list is refused "before anything is read". The
+command opens the group's own `--index` and `--leave-off` files first, when they are given; no account is read and no
+board reads a record before the refusal.
 
 ## 0.2.0
 
@@ -113,8 +121,8 @@ not build in an empty folder, and the group starter's public build needed a reco
 - **Six looks**: `linen`, `atlas`, `meadow`, `commons`, `evening` and `refi`, each starter opening in its own. The
   command draws a page in any of the six and refuses the org-os Hub's own skins, which stay in the Hub.
 - **The name check**: `--names <file>`, the group's own list, read and never shipped; every title and page is checked
-  against it. (This line first said a page that shows notes is refused without it; no version does that: without
-  `--names` the build checks no names.)
+  against it. (This line first said a page that shows notes is refused without it; no version before 0.3.0 does that:
+  without `--names` they check no names. 0.3.0 refuses such a page.)
 - **What may be shown** is decided by `@org-os/show-rule` and asked, never copied: drafts, private fields, the members'
   layer and the leave-off list stay off a public page. "OK with caveat" with no caveat written shows "caveat not yet
   written".

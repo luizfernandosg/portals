@@ -31,11 +31,11 @@ npx portals build our-page --out site --names names.txt --preview
 group, that line builds a **preview**. `site/` must be empty or not there yet; the page lands in `site/site/` as plain
 static files, and that inner folder, with `index.html` at its top, is the one to host.
 
-`names.txt` holds one name or @handle a line that no title on the page may show. It stays on this machine and is
-never copied into the build; an empty file checks against none. `new` does not write it, and the line it prints stops
-until the file exists. A public build of a page with a board that draws words somebody wrote (notes, records, events,
-releases) is refused without `--names`, before anything is read; an empty file is enough. This refusal is new in 0.3.0:
-0.2.0 and earlier built such a page with no name check when `--names` was left out.
+`names.txt` holds one name or @handle a line that no title on the page may show. It stays on this machine and is never
+copied into the build; an empty file checks against none. `new` does not write it, and the line it prints stops until
+the file exists. A public build of a page with a board that draws words somebody wrote (notes, records, events,
+releases) is refused without `--names`, before any account is read or any board reads a record; an empty file is enough.
+This refusal is new in 0.3.0: 0.2.0 and earlier built such a page with no name check when `--names` was left out.
 
 **A public build** (the same line without `--preview`) needs the organisation's profile record on the account, which
 org-os publishes. Without it, the build says so and points back to `--preview`.
@@ -59,7 +59,9 @@ page is the group's to host there on any static host: put `<out>/site/` at that 
 --dry-run` shows the record readers would find the page by; nothing is sent anywhere, and `portals publish` without
 `--dry-run` refuses it. When the file keeps its `publication`, a public build of a page at a domain's root writes
 `.well-known/site.standard.publication` so readers can check whose the page is; for an address with a path the build
-says the exact address where the domain's holder must serve it. The README inside the package says the rest.
+says the exact address where the domain's holder must serve it. The README inside the package says the rest, with one
+untrue line: it says an address with an uppercase host, `:443` or a trailing slash is refused, and those are accepted
+and kept in the one form (see the CHANGELOG's Known lines).
 
 ## In a browser
 

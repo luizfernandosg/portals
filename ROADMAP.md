@@ -10,9 +10,10 @@ reading side. This repository became the portals repository; its history and lin
 
 ## What works today
 
-- **The engine**, released as `@org-os/portals` 0.1.0 (see [CHANGELOG.md](CHANGELOG.md)): a portal file, boards,
-  sources, five starters, themes, a static build and its own command, `portals`. A page from one account builds with
-  the package alone, as a preview; a public page needs the organisation's profile record on the account. Its source is in org-os (`packages/portals`) until it moves in.
+- **The engine**, released as `@org-os/portals` 0.2.0 (see [CHANGELOG.md](CHANGELOG.md)): a portal file, boards,
+  sources, five starters, themes, a static build and its own command, `portals`; the same page can be made in a
+  browser. A page from one account builds with the package alone, as a preview; a public page needs the organisation's
+  profile record on the account. Its source is in org-os (`packages/portals`) until it moves in.
 - **The index** here rebuilds, serves, follows and writes a snapshot portals can read. It reads each tie between two
   organisations from both sides: mutual, claimed, unknown or withdrawn.
 - **A network's page** here builds as one static page from the index, on invented organisations.

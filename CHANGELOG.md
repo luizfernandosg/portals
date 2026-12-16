@@ -4,6 +4,30 @@ The engine, published as `@org-os/portals`, with the two packages it needs: `@or
 show) and `@org-os/atproto-core` (reading an account). Their source is in
 [org-os](https://github.com/regen-coordination/org-os-template); this repository is their home and release page.
 
+## 0.2.0
+
+The engine works in a browser too. The command's pages are unchanged, byte for byte, except that a static build now
+carries its fonts' licences.
+
+- **`@org-os/portals/browser`**: a portal file read, its page drawn and its files made in a browser, with nothing of
+  Node; a test walks every import to hold that. `buildInMemory` makes the same files `portals build` writes, as bytes,
+  and a test compares each file's sha256 both ways. A board that reads an org-os folder's own files is left out of a
+  page made in a browser, and said.
+- **Its reader of an account** goes over the page's own fetch with the command's limits and sentences: https only, a
+  host name and never an address, no redirect, no credentials, ten seconds, a size cap. A browser cannot ask what a name
+  resolves to, so a public name whose address is a private one is asked all the same; the command refuses it.
+- **Exports**: the starters, the stylesheets, the globe, the fonts and their licences, each by its own path; a starter
+  is filled in a browser as `portals new` fills it.
+- **Font licences**: a static build writes each kept font's licence text (SIL Open Font License) beside it in `assets/`.
+- **A collection**: `portals new` now says, as for a network, that before the page is published its file's `leave_off`
+  needs the address of a page where a group can ask not to be shown.
+- **The preview's sentence** (a group's account with no organisation profile) is an entry of the words list, so a
+  translation fills it in.
+- **Tested as a reader would use it**: the three packages installed from their files in an empty folder; every starter
+  the command offers, `new` then the printed line; the browser entry loads no Node module and makes the command's page
+  byte for byte.
+- `@org-os/show-rule` and `@org-os/atproto-core` stay at 0.1.0: the same files as 0.1.0's release, not rebuilt.
+
 ## 0.1.1
 
 What the quickstart promised now holds: every starter the command offers builds in an empty folder, or says what it

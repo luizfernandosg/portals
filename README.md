@@ -8,20 +8,20 @@ already holds, such as an organisation's profile and the notes its [org-os](http
 library published, its reading lists from Semble and its datasets from Matadisco. An organisation running org-os can
 draw more from its own files.
 
-**Status:** 0.1.1, the engine as a package of its own, `@org-os/portals`. 0.1.0 was a pre-release: a page begun
-from some starters did not build in an empty folder. Nothing is hosted from here. [CHANGELOG.md](CHANGELOG.md) says
+**Status:** 0.2.0, the engine as a package of its own, `@org-os/portals`, now also usable in a browser. 0.1.0 was a
+pre-release: a page begun from some starters did not build in an empty folder. Nothing is hosted from here. [CHANGELOG.md](CHANGELOG.md) says
 what is in each release; [ROADMAP.md](ROADMAP.md) says what comes next.
 
 ## Quickstart
 
 In an empty folder, with Node 22.13 or later. Until the packages are on npm, they install from this repository's
-release pages: the engine from 0.1.1, the show rule and the core from 0.1.0, which they are still at:
+release pages: the engine from 0.2.0, the show rule and the core from 0.1.0, which they are still at:
 
 ```bash
 R=https://github.com/luizfernandosg/portals/releases/download
 npm init -y
 npm install $R/portals-v0.1.0/org-os-atproto-core-0.1.0.tgz $R/portals-v0.1.0/org-os-show-rule-0.1.0.tgz \
-  $R/portals-v0.1.1/org-os-portals-0.1.1.tgz
+  $R/portals-v0.2.0/org-os-portals-0.2.0.tgz
 npx portals new our-page --starter group --account <your organisation's DID>
 touch names.txt
 npx portals build our-page --out site --names names.txt --preview
@@ -46,11 +46,23 @@ org-os publishes. Without it, the build says so and points back to `--preview`.
 | `network` | `--index <the index folder> --leave-off <the leave-off list>` | the same snapshot; before it is published, the file's `leave_off` needs the address of a page where a group can ask not to be shown |
 | `project` | `--repo <folder>` | an org-os instance: `new` refuses a project without `--repo`; name the project's public repository in the file's repository board |
 
+A static build carries each font it keeps with its licence text beside it in `assets/` (every font the engine ships is
+under the SIL Open Font License).
+
+## In a browser
+
+`@org-os/portals/browser` reads a portal file, draws its page and makes the same files `portals build` writes, byte for
+byte, in a browser and with nothing of Node; the starters, stylesheets and fonts come through the package's exports. It
+reads an account through the page's own fetch with the command's limits: https, a host name and never an address, no
+redirect, no credentials, ten seconds, a size cap. A board that reads an org-os folder's own files is left out of a page
+made in a browser, and said. What a browser cannot guard: it cannot ask what a name resolves to, so a public name whose
+address is a private one is asked all the same, where the command refuses it.
+
 ## Where the code is
 
 | Part | Where it is today | State |
 |---|---|---|
-| **The engine**: the portal file, boards, sources, starters, themes and the static build | org-os, [`packages/portals`](https://github.com/regen-coordination/org-os-template/tree/main/packages/portals) | Published as `@org-os/portals` 0.1.0, built from org-os, where its source lives with its own install and tests. It moves into this repository later, with its history, under a folder of its own; the package does not change when it does |
+| **The engine**: the portal file, boards, sources, starters, themes and the static build | org-os, [`packages/portals`](https://github.com/regen-coordination/org-os-template/tree/main/packages/portals) | Published as `@org-os/portals` (0.2.0 now), built from org-os, where its source lives with its own install and tests. It moves into this repository later, with its history, under a folder of its own; the package does not change when it does |
 | **The index**: a rebuildable, read-only reading of what a list of accounts published | `index/` here | Prototype; runs on one machine; not hosted |
 | **A network's page**, drawn from the index | `portal/` here | Builds locally, on invented organisations; not hosted |
 | **First drafts of shared types** (`profile`, `link`, and the drafts `need` and `offer`) | `lexicons/` here, under a working name that is never published | Written and tested; they move to org-os, and nothing here will define a type |

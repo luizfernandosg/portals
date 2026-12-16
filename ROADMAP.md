@@ -1,54 +1,41 @@
 # Roadmap
 
-A read-only index of what organisations publish, a page drawn from it, and the first drafts of the types they share.
-What works, what comes next, and what waits for someone's decision. No dates are promised here.
+The order of work for portals. Each step says how we will know it is done. No dates are promised.
 
-## What this repository becomes
+## What this repository was
 
-It was started as "the org-os network". That is no longer a product or a name of its own (decided 6 December 2026):
-
-- **[org-os](https://github.com/regen-coordination/org-os-template)** is an organisation's own side: its files, its
-  library, publishing to its own account, its links with others, and the shared types.
-- **Portals** are the reading side: a page for any account, group or network, made from what it already published.
-  This repository becomes the portals repository. Its history and its links are kept.
-
-The old name is still in the README, the code and the type names. It leaves with the steps below, not before.
+It began as "the org-os network". That is no longer a product or a name (decided 6 December 2026). org-os is an
+organisation's own side: its files, its library, publishing to its own account, and the shared types. Portals are the
+reading side. This repository became the portals repository; its history and links are kept.
 
 ## What works today
 
-The first two run on GitHub at each push to `main` or a `release/**` branch, and on each pull request to `main`
-(`.github/workflows/validate.yml`):
+- **The engine**, in org-os: a portal file, boards, sources, starters, themes and a static build. The work that makes
+  it a package with its own install and tests (`packages/portals`) is on org-os release branches and lands on its
+  `main` next. A page from one account is being built there now.
+- **The index** here rebuilds, serves, follows and writes a snapshot portals can read. It reads each tie between two
+  organisations from both sides: mutual, claimed, unknown or withdrawn.
+- **A network's page** here builds as one static page from the index, on invented organisations.
+- **The checks** on GitHub run the tests and the lexicon check at each push to `main` and on each pull request.
 
-- `npm test`: the index, the link states, the lexicons and the page's model, offline. The tests that draw the page run in
-  a step of their own, with org-os's components at a pinned commit (`ORG_OS_PIN`). Two tests compare the files here with a
-  reading of real accounts; they skip where there is none, so on GitHub they skip.
-- `npm run check:lexicons`: the four built lexicons match their templates. `publish:lexicons` is a dry run by default and
-  is tested against a fake server only.
-- The index rebuilds, serves, follows and writes a snapshot that portals can read. It reads each link from both
-  organisations' repositories: mutual, claimed, unknown (a side not read) or withdrawn. It also reads Open Social's
-  hierarchy and profile.
-- The portal builds one static page from the index. A section shows only when something public exists for it, and the map
-  draws each link's state. `explorations/portal-preview/` builds it on invented organisations.
-
-Nothing is published under the shared types, no index or page is hosted, and nobody has joined anything.
+Nothing is hosted or published, and nobody has joined anything.
 
 ## Next, in order
 
-| # | What | Done when |
+| Step | What | Done when |
 |---|---|---|
-| 1 | The repository is renamed to portals | the old address leads to the new one |
-| 2 | The portal engine moves here from org-os, as a package. It asks org-os for the rule of what may be shown, and never copies it | the Hub and a static build both draw from the package |
-| 3 | The shared types move to org-os, under one domain of its own; `org.orgosnetwork` is a working name that is never published | nothing here defines a type |
-| 4 | Before `profile` and `link` are published, they are settled: a network named by its hub's DID, no field repeated that Certified already holds, `certifiedProfile` dropped or loosened, limits and relations that agree with every reader | the types and the readers say the same, with examples and tests |
-| 5 | A page from one account, with no org-os installed | a public account's page builds with the package alone |
-| 6 | The first link between two organisations, each writing its own side | it reads as mutual, from both repositories |
+| 1. The engine moves in | Before it moves, the engine gets its own tests for the page it draws, its own stylesheet and command, and its own type check. Then it comes here with its history, under a folder of its own, and is published as a package | the org-os Hub and a static build both draw from the package installed from here; one rule decides what may be shown, in one place |
+| 2. A page from one account | A public account's page, with nothing installed but the package. It writes the portal's own record as a publication, shows the links the account gathered in Semble as reading lists, and shows a Datasets board when the account published Matadisco records | a public account's page builds from the package alone, and reads the same with or without those records |
+| 3. Share as a Web Tile | A portal's static build shared as a snapshot tile that shows inside posts, published by the group from its own account and replaced at each rebuild, never live | a tile built from a test portal opens as the same page |
+| 4. The website | The portals website, with a way to open a portal of your own, and Explore: starting points, the portals whose groups published a record, each one a place to begin from (its arrangement, none of its content) | someone with only an account reaches a page of their own in one sitting |
+| 5. A network's page on the engine | The page in `portal/` rebuilt on the engine, reading the same records as before; then a members' board that reads a members-only space for a signed-in member, in their browser, never in a public build | one build where there were two; a public build never reads the members' space |
+
+## Not planned here
+
+Hosting groups' accounts, a relay, a labeller or moderation of our own.
 
 ## Waits for a decision
 
-- The rename, the domain the shared types sit under, and each publication: the maintainer's, one at a time.
+- Each publication: of a package, of a type, of a hosted page or index. The maintainer's, one at a time.
 - Where the index is hosted, and its first public snapshot.
-- `need` and `offer`: they stay drafts until they are designed together with the people who will use them.
-- How an organisation keeps its people's membership, Open Social or another group host.
-- Renaming the index's list from "members" to "accounts" (proposed, not decided).
-- Whether needs and offers get the portal's rule for sums, or only a length bound.
-- The portal's joining section, which stays out until each network says how it takes requests in its own words.
+- `need` and `offer`: drafts until they are designed with the people who will use them.

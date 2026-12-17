@@ -4,7 +4,87 @@ The engine, published as `@org-os/portals`, with the two packages it needs: `@or
 show) and `@org-os/atproto-core` (reading an account). Their source is in
 [org-os](https://github.com/regen-coordination/org-os-template); this repository is their home and release page.
 
+## 0.4.1
+
+The first release since 0.3.0: it holds 0.3.1, 0.3.2 and 0.4.0, below, none of which was released on its own. Four
+changes for a caller of the engine; a portal file changes nothing.
+
+### Changed for callers
+
+- **A page made in memory or in a browser takes a way to open the index, not an index**:
+  `buildInMemory({ …, openIndex: o => openIndex(dir, o), leaveOff })`, where it took `index: openIndex(dir, { leaveOff })`
+  beside `leaveOff`. The engine opens it once, with the list it was given, so the list is handed once.
+- **The build of a look writes into a folder, not a path**: `const folder = memoryFolder()`, then
+  `buildSite({ …, folder })`, `engineWriter({ folder, … })`, `wearLook(folder, theme)`, `picturesOf(…).write(folder)`,
+  where each took `out`. The files are in `folder.files`; the caller writes them where it wants.
+- **`portals tile` always needs `--names <file>`**; without it, refused before anything is read. An empty file is a
+  list with nobody on it.
+- **`packTile` takes its gate always** (`@org-os/portals/tile/snapshot`): `packTile(dir, out, about, gate)`.
+
+### Fixed
+
+- **A name hidden by what cannot be seen**: a listed name is found though a character nobody sees sits inside it (a
+  zero-width space or joiner, a soft hyphen, a direction mark, a control character), or though a symbol stands for its
+  letters (a circled, full-width or ligature letter). Such a name was missed while the page drew it whole, in every
+  earlier version, for every written source. The fold is for comparing only; the page's words are drawn as written.
+  In `@org-os/show-rule` 0.2.0, which this release publishes.
+- **Amounts on boards read from the index**: a needs, asks or networks board, or a members board, drew another
+  group's own words as written, an amount of money in them included: a need's or an offer's title, the network a link
+  names, a member's name. Such a record is now left out, the board filled from what is left, and the build's line
+  counts them by the board's place, never naming it. A group's own amounts on its own page are drawn as before. In
+  every earlier version.
+- **The leave-off list, finished**: an index says which list it applied (a sha256 of the list, nothing of what it
+  holds), and a build handed a list refuses an index opened with another, a preview too (0.4.0's Known line). A listed
+  item's picture is neither drawn nor read.
+- **A page that draws groups that did not ask to be on it, with no `leave_off`**, is refused for a public build on its
+  file alone, before anything is read; its preview is built. The collection and network starters, and the group
+  starter for an org-os instance (`--repo`), carry the `leave_off` line, commented: a public build of any of them as
+  `new` writes it is refused until it is set, and `new` says so. A group's page from its account alone does not need it.
+- **A board of notes on its own page** draws each note led by its title and its library, as the wall does; it drew
+  each as "posted an update".
+- **A row a portal file wrote** leads with its title; **a picture board's picture** is carried into the build; **a
+  calendar** takes a limit and counts from the build's day.
+- **The stylesheet**: heavy titles keep their word spaces; a long group name never makes the page wider than a phone;
+  a table cell breaks only a word too long for its line. Every page's stylesheet changes.
+
+### Changed
+
+- **Calendars and repositories** are read through the account reader's guard: a public https host, no redirect, one
+  deadline, a size cap; in Node and in a browser.
+- **A line of the build names a board by its place** in the file (`board 2: …`), never its heading, which can hold
+  words a names list keeps off the page; a caveat refused for a listed name says which line of the list it met and the
+  note's place.
+- **A build says where its file still holds the starter's words** (how many places and which, never the words).
+- **A tile reads its build once**, gates that read and writes exactly it, and says how many files it did not read.
+
+### Added
+
+- **A sample snapshot** in the package (`samples/snapshot`, every group, record and address in it invented): a
+  network's page can be seen as a preview before its members publish; a public build refuses it. A snapshot marked
+  `sample: true` by hand is held to the 14-day rule as any other.
+- **A shelf note's `published:` day** orders a record of shelves, newest first.
+
+### Known
+
+- **Look-alike letters from another alphabet** (a Cyrillic а for a Latin a, say) are not folded: a listed name
+  written with them is not found.
+- **In a browser**, the page's reader cannot ask what a host name resolves to, so a public name whose address is a
+  private one is asked all the same; the command refuses it.
+- **Pages built by 0.3.0 or earlier** with a leave-off list and no `--index` may show items from groups on the list:
+  build them again with 0.4.1.
+- **What the one gate's design still wants** is listed under "Not yet" in the engine's
+  [GATE.md](https://github.com/regen-coordination/org-os-template/blob/main/packages/portals/docs/GATE.md): the org-os
+  Hub's builds read some things before they ask the names list, and catching two items that together make a name
+  holds for the command and the browser only, not the Hub's builds.
+- **A refusal about a calendar says its whole address**, query and all, and a build's lines can land in a shared log:
+  do not write a calendar's secret address in a portal file, which is as public as the page. A later version prints an
+  address's host and path only.
+- **A member's description**, read from its own public profile, is drawn as written on a members board, an amount in
+  it included; only a member's name is checked for one. A later version reads a long text in pieces.
+
 ## 0.4.0
+
+Not released on its own: what is here is in 0.4.1.
 
 One matcher and one gate: what a page may show is found the same way everywhere, every file of a build is read before
 any is written, and the leave-off list is applied with or without an index. It holds everything 0.3.1 and 0.3.2 fixed,
@@ -55,7 +135,7 @@ which were not released on their own.
 
 ## 0.3.2
 
-Not released on its own: what is here is in 0.4.0.
+Not released on its own: what is here is in 0.4.1.
 
 One fix: a page hosted below a domain's root is drawn.
 
@@ -74,7 +154,7 @@ One fix: a page hosted below a domain's root is drawn.
 
 ## 0.3.1
 
-Not released on its own: what is here is in 0.4.0.
+Not released on its own: what is here is in 0.4.1.
 
 What the first real use found: a library's notes drawn by subject, a note left out by one rule, a preview marked as
 one, and the README's lines made true.

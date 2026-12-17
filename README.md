@@ -8,7 +8,7 @@ already holds, such as an organisation's profile and the notes its [org-os](http
 library published, its reading lists from Semble and its datasets from Matadisco. An organisation running org-os can
 draw more from its own files.
 
-**Status:** 0.4.0, the engine as a package of its own, `@org-os/portals`, usable in a browser; a page can name its own
+**Status:** 0.4.1, the engine as a package of its own, `@org-os/portals`, usable in a browser; a page can name its own
 address on any static host, a library's notes can be drawn by subject, and every file of a build is read for the names
 list before any is written. 0.1.0 was a pre-release: a page begun from some starters did not build in an empty folder. Nothing is hosted from here. [CHANGELOG.md](CHANGELOG.md) says
 what is in each release; [ROADMAP.md](ROADMAP.md) says what comes next.
@@ -16,13 +16,13 @@ what is in each release; [ROADMAP.md](ROADMAP.md) says what comes next.
 ## Quickstart
 
 In an empty folder, with Node 22.13 or later. Until the packages are on npm, they install from this repository's
-release pages: the engine from 0.4.0, the show rule from 0.2.0 (its own release) and the core from 0.1.0:
+release pages: the engine from 0.4.1, the show rule from 0.2.0 (its own release) and the core from 0.1.0:
 
 ```bash
 R=https://github.com/luizfernandosg/portals/releases/download
 npm init -y
 npm install $R/portals-v0.1.0/org-os-atproto-core-0.1.0.tgz $R/show-rule-v0.2.0/org-os-show-rule-0.2.0.tgz \
-  $R/portals-v0.4.0/org-os-portals-0.4.0.tgz
+  $R/portals-v0.4.1/org-os-portals-0.4.1.tgz
 npx portals new our-page --starter group --account <your organisation's DID>
 touch names.txt
 npx portals build our-page --out site --names names.txt --preview
@@ -38,7 +38,7 @@ that must never show. It stays on this machine and is never copied into the buil
 the file exists. A public build of a page with a board that draws words somebody wrote (notes, records, events,
 releases) is refused without `--names`, before any account is read or any board reads a record; an empty file is enough.
 This refusal is new in 0.3.0: 0.2.0 and earlier built such a page with no name check when `--names` was left out. Since
-0.4.0 one matcher looks for a name, an @handle and a never-show word alike, with or without accents, its words in either
+0.4.1 one matcher looks for a name, an @handle and a never-show word alike, with or without accents, its words in either
 order, apart, joined or run together: in everything a note carries, where a note that holds one is left out and counted,
 and in every file of the build, read before any is written (but the package's own files, known by their sha256, and a
 file that is not text, which the build's line counts). A page it refuses says which line of the list it met, by its
@@ -52,8 +52,9 @@ which org-os publishes. Without it, the build says so and points back to `--prev
 | Starter | Its line adds | Before it builds or is published |
 |---|---|---|
 | `library` | nothing | builds in an empty folder; a board with nothing to show is left out, and the build says so |
-| `collection` | nothing | a preview without `--index` leaves out, and says, the boards that read the network's index; a public build needs `--index <the index folder>`; before it is published, the file's `leave_off` needs the address of a page where a group can ask not to be shown |
-| `network` | `--index <the index folder> --leave-off <the leave-off list>` | the network's index or a snapshot of it: at this repository's root, `npm run index:rebuild`, then `npm run index:snapshot`; before it is published, the file's `leave_off` needs the address of a page where a group can ask not to be shown |
+| `collection` | nothing | a preview without `--index` leaves out, and says, the boards that read the network's index; a public build needs `--index <the index folder>`; the file's `leave_off`, commented, needs the address of a page where a group can ask not to be shown: a public build of the file as `new` writes it is refused until it is set |
+| `network` | `--index <the index folder> --leave-off <the leave-off list>` | the network's index or a snapshot of it: at this repository's root, `npm run index:rebuild`, then `npm run index:snapshot`, or, for a first look as a preview, the package's own invented `samples/snapshot`; the file's `leave_off`, commented, needs the address of a page where a group can ask not to be shown: a public build is refused until it is set |
+| `group` with `--repo <folder>` | `--repo <folder>` | a group's page of an org-os instance: as for a collection, its file's `leave_off` is commented, and a public build is refused until it is set. A group's page from its account alone (`--account`, the quickstart's) draws no other group and does not need it |
 | `project` | `--repo <folder>` | an org-os instance: `new` refuses a project without `--repo`; name the project's public repository in the file's repository board |
 
 A static build carries each font it keeps with its licence text beside it in `assets/` (every font the engine ships is
@@ -68,9 +69,9 @@ page is the group's to host there on any static host: put `<out>/site/` at that 
 `.well-known/site.standard.publication` so readers can check whose the page is; for an address with a path the build
 says the exact address where the domain's holder must serve it. The README inside the package says the rest.
 
-Since 0.4.0 a page is drawn at a domain's root and below one alike (an address with a path, a GitHub project page): it
+Since 0.4.1 a page is drawn at a domain's root and below one alike (an address with a path, a GitHub project page): it
 names its sheets, their fonts and its script from its own folder. A page built by 0.3.0 or earlier and hosted below a
-root is drawn without its styles; build it again with 0.4.0.
+root is drawn without its styles; build it again with 0.4.1.
 
 ## In a browser
 
@@ -86,7 +87,7 @@ address is a private one is asked all the same, where the command refuses it.
 
 | Part | Where it is today | State |
 |---|---|---|
-| **The engine**: the portal file, boards, sources, starters, themes and the static build | org-os, [`packages/portals`](https://github.com/regen-coordination/org-os-template/tree/main/packages/portals) | Published as `@org-os/portals` (0.4.0 now), built from org-os, where its source lives with its own install and tests. It moves into this repository later, with its history, under a folder of its own; the package does not change when it does |
+| **The engine**: the portal file, boards, sources, starters, themes and the static build | org-os, [`packages/portals`](https://github.com/regen-coordination/org-os-template/tree/main/packages/portals) | Published as `@org-os/portals` (0.4.1 now), built from org-os, where its source lives with its own install and tests. It moves into this repository later, with its history, under a folder of its own; the package does not change when it does |
 | **The index**: a rebuildable, read-only reading of what a list of accounts published | `index/` here | Prototype; runs on one machine; not hosted |
 | **A network's page**, drawn from the index | `portal/` here | Builds locally, on invented organisations; not hosted |
 | **First drafts of shared types** (`profile`, `link`, and the drafts `need` and `offer`) | `lexicons/` here, under a working name that is never published | Written and tested; they move to org-os, and nothing here will define a type |

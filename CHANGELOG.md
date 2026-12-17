@@ -4,7 +4,58 @@ The engine, published as `@org-os/portals`, with the two packages it needs: `@or
 show) and `@org-os/atproto-core` (reading an account). Their source is in
 [org-os](https://github.com/regen-coordination/org-os-template); this repository is their home and release page.
 
+## 0.4.0
+
+One matcher and one gate: what a page may show is found the same way everywhere, every file of a build is read before
+any is written, and the leave-off list is applied with or without an index. It holds everything 0.3.1 and 0.3.2 fixed,
+which were not released on their own.
+
+### Added
+
+- **One matcher**, in `@org-os/show-rule` 0.2.0: the title rule, the rule for which items a page may draw and the page
+  check all ask it. It finds a name, an @handle and a word the list says must never show, with or without accents, a
+  name's words in either order, apart, joined by hyphens or underscores, run together as an address writes them, or
+  percent-encoded.
+- **`never: <word>`** in the names list: a word that must never show, anywhere on the page or in any file of the build
+  it reads.
+- **Every string of an item is asked**: its title, its words, the names it is drawn under, its card, its record's
+  addresses and its subjects. An item that holds a listed name is left out and counted; a record gets one answer on
+  every board that draws it.
+- **Side by side**: two notes or records drawn one after the other that together make a listed name: the later is left
+  out, and the build line counts it.
+- **A refusal names the line of the list it met**, by its number, never its words.
+- **`portals tile --names <file>`** reads every file it packs that is text, and its own record, first.
+
+### Changed
+
+- **One gate before anything is written**: every file of a build is read for the names list before any is written,
+  but the package's own files (known by their sha256) and a file that is not text, which the build's line counts. A
+  refused build writes nothing and leaves `<out>` as it was; before, a board's own page found after it was written
+  stayed in the out folder.
+- **The show rule is 0.2.0**, released on its own (`show-rule-v0.2.0`); the engine from 0.4.0 needs it. 0.3.0 and
+  earlier keep 0.1.0.
+
+### Fixed
+
+- **The leave-off list applies with or without an index.** Before 0.4.0, `--leave-off` was used only through
+  `--index`: a page that drew what a group read (a board's list of read items, the notes on a collection's shelves,
+  the read items beside a runs board), built without an index, drew items from addresses and accounts on the list,
+  and the build said nothing. The list is now asked of every one of them. A public build of such a page with no
+  leave-off list is refused; an empty list says nobody has asked. A preview is built without one.
+- Everything 0.3.1 and 0.3.2 fixed, below: a page hosted below a domain's root is drawn; a library board's own page
+  draws its notes as notes.
+- `@org-os/atproto-core` stays at 0.1.0: the same file as 0.1.0's release, not rebuilt.
+
+### Known
+
+- **A page made in memory or in a browser** with an index opened beforehand: the index's groups are left off by the
+  list the index was opened with. A build handed the list with an index opened without one is refused; one opened
+  with a different list is not yet compared (planned for 0.4.1). `portals build` opens the index with the list it is
+  given, so it is not affected.
+
 ## 0.3.2
+
+Not released on its own: what is here is in 0.4.0.
 
 One fix: a page hosted below a domain's root is drawn.
 
@@ -22,6 +73,8 @@ One fix: a page hosted below a domain's root is drawn.
 - `@org-os/show-rule` and `@org-os/atproto-core` stay at 0.1.0: the same files as 0.1.0's release, not rebuilt.
 
 ## 0.3.1
+
+Not released on its own: what is here is in 0.4.0.
 
 What the first real use found: a library's notes drawn by subject, a note left out by one rule, a preview marked as
 one, and the README's lines made true.

@@ -8,20 +8,21 @@ already holds, such as an organisation's profile and the notes its [org-os](http
 library published, its reading lists from Semble and its datasets from Matadisco. An organisation running org-os can
 draw more from its own files.
 
-**Status:** 0.3.2, the engine as a package of its own, `@org-os/portals`, usable in a browser; a page can name its own
-address on any static host, and a library's notes can be drawn by subject. 0.1.0 was a pre-release: a page begun from some starters did not build in an empty folder. Nothing is hosted from here. [CHANGELOG.md](CHANGELOG.md) says
+**Status:** 0.4.0, the engine as a package of its own, `@org-os/portals`, usable in a browser; a page can name its own
+address on any static host, a library's notes can be drawn by subject, and every file of a build is read for the names
+list before any is written. 0.1.0 was a pre-release: a page begun from some starters did not build in an empty folder. Nothing is hosted from here. [CHANGELOG.md](CHANGELOG.md) says
 what is in each release; [ROADMAP.md](ROADMAP.md) says what comes next.
 
 ## Quickstart
 
 In an empty folder, with Node 22.13 or later. Until the packages are on npm, they install from this repository's
-release pages: the engine from 0.3.2, the show rule and the core from 0.1.0, which they are still at:
+release pages: the engine from 0.4.0, the show rule from 0.2.0 (its own release) and the core from 0.1.0:
 
 ```bash
 R=https://github.com/luizfernandosg/portals/releases/download
 npm init -y
-npm install $R/portals-v0.1.0/org-os-atproto-core-0.1.0.tgz $R/portals-v0.1.0/org-os-show-rule-0.1.0.tgz \
-  $R/portals-v0.3.2/org-os-portals-0.3.2.tgz
+npm install $R/portals-v0.1.0/org-os-atproto-core-0.1.0.tgz $R/show-rule-v0.2.0/org-os-show-rule-0.2.0.tgz \
+  $R/portals-v0.4.0/org-os-portals-0.4.0.tgz
 npx portals new our-page --starter group --account <your organisation's DID>
 touch names.txt
 npx portals build our-page --out site --names names.txt --preview
@@ -32,14 +33,16 @@ starter, that line builds a **preview**, marked on screen as not published and n
 same line without `--preview`. `site/` must be empty or not there yet; the page lands in `site/site/` as plain
 static files, and that inner folder, with `index.html` at its top, is the one to host.
 
-`names.txt` holds one name or @handle a line that no title on the page may show. It stays on this machine and is never
-copied into the build; an empty file checks against none. `new` does not write it, and the line it prints stops until
+`names.txt` holds one name or @handle a line that nothing the build writes may show, and `never: <word>` for a word
+that must never show. It stays on this machine and is never copied into the build; an empty file checks against none. `new` does not write it, and the line it prints stops until
 the file exists. A public build of a page with a board that draws words somebody wrote (notes, records, events,
 releases) is refused without `--names`, before any account is read or any board reads a record; an empty file is enough.
-This refusal is new in 0.3.0: 0.2.0 and earlier built such a page with no name check when `--names` was left out. A
-name is looked for in what a note shows and in the whole page; an @handle is looked for in what a note shows (its
-title, the words beside it, its addresses), not yet in the rest of the page. A note whose title, words or links hold a
-listed name is left out and counted, never named.
+This refusal is new in 0.3.0: 0.2.0 and earlier built such a page with no name check when `--names` was left out. Since
+0.4.0 one matcher looks for a name, an @handle and a never-show word alike, with or without accents, its words in either
+order, apart, joined or run together: in everything a note carries, where a note that holds one is left out and counted,
+and in every file of the build, read before any is written (but the package's own files, known by their sha256, and a
+file that is not text, which the build's line counts). A page it refuses says which line of the list it met, by its
+number, never its words, and a refused build writes nothing.
 
 **A group's public build** (the same line without `--preview`) needs the organisation's profile record on the account,
 which org-os publishes. Without it, the build says so and points back to `--preview`.
@@ -65,9 +68,9 @@ page is the group's to host there on any static host: put `<out>/site/` at that 
 `.well-known/site.standard.publication` so readers can check whose the page is; for an address with a path the build
 says the exact address where the domain's holder must serve it. The README inside the package says the rest.
 
-Since 0.3.2 a page is drawn at a domain's root and below one alike (an address with a path, a GitHub project page): it
-names its sheets, their fonts and its script from its own folder. A page built by 0.3.1 or earlier and hosted below a
-root is drawn without its styles; build it again with 0.3.2.
+Since 0.4.0 a page is drawn at a domain's root and below one alike (an address with a path, a GitHub project page): it
+names its sheets, their fonts and its script from its own folder. A page built by 0.3.0 or earlier and hosted below a
+root is drawn without its styles; build it again with 0.4.0.
 
 ## In a browser
 
@@ -83,7 +86,7 @@ address is a private one is asked all the same, where the command refuses it.
 
 | Part | Where it is today | State |
 |---|---|---|
-| **The engine**: the portal file, boards, sources, starters, themes and the static build | org-os, [`packages/portals`](https://github.com/regen-coordination/org-os-template/tree/main/packages/portals) | Published as `@org-os/portals` (0.3.2 now), built from org-os, where its source lives with its own install and tests. It moves into this repository later, with its history, under a folder of its own; the package does not change when it does |
+| **The engine**: the portal file, boards, sources, starters, themes and the static build | org-os, [`packages/portals`](https://github.com/regen-coordination/org-os-template/tree/main/packages/portals) | Published as `@org-os/portals` (0.4.0 now), built from org-os, where its source lives with its own install and tests. It moves into this repository later, with its history, under a folder of its own; the package does not change when it does |
 | **The index**: a rebuildable, read-only reading of what a list of accounts published | `index/` here | Prototype; runs on one machine; not hosted |
 | **A network's page**, drawn from the index | `portal/` here | Builds locally, on invented organisations; not hosted |
 | **First drafts of shared types** (`profile`, `link`, and the drafts `need` and `offer`) | `lexicons/` here, under a working name that is never published | Written and tested; they move to org-os, and nothing here will define a type |

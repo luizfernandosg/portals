@@ -28,11 +28,14 @@ changes for a caller of the engine; a portal file changes nothing.
   letters (a circled, full-width or ligature letter). Such a name was missed while the page drew it whole, in every
   earlier version, for every written source. The fold is for comparing only; the page's words are drawn as written.
   In `@org-os/show-rule` 0.2.0, which this release publishes.
-- **Amounts on boards read from the index**: a needs, asks or networks board, or a members board, drew another
-  group's own words as written, an amount of money in them included: a need's or an offer's title, the network a link
-  names, a member's name. Such a record is now left out, the board filled from what is left, and the build's line
-  counts them by the board's place, never naming it. A group's own amounts on its own page are drawn as before. In
-  every earlier version.
+- **Amounts on boards read from the index**: a needs, asks or networks board, or a members board, drew another group's
+  own words as written, an amount of money in them included. What is checked now is exactly the words a board draws
+  from another account's own record: a need's or an offer's title, the network a link names, and the name a profile or
+  a Certified organisation is drawn under. What states an amount is left out, the board filled from what is left, and
+  the build's line counts them by the board's place, never naming it. A page's own account is the one its file's
+  `about` names as a `did:`; its records are drawn as written on needs, asks, networks and members boards. Where
+  `about` names no account, as the group and network starters write it, every record read from the index is held to
+  the rule, the page's own included, and the two starters say so beside their `about`. In every earlier version.
 - **The leave-off list, finished**: an index says which list it applied (a sha256 of the list, nothing of what it
   holds), and a build handed a list refuses an index opened with another, a preview too (0.4.0's Known line). A listed
   item's picture is neither drawn nor read.
@@ -79,8 +82,19 @@ changes for a caller of the engine; a portal file changes nothing.
 - **A refusal about a calendar says its whole address**, query and all, and a build's lines can land in a shared log:
   do not write a calendar's secret address in a portal file, which is as public as the page. A later version prints an
   address's host and path only.
-- **A member's description**, read from its own public profile, is drawn as written on a members board, an amount in
-  it included; only a member's name is checked for one. A later version reads a long text in pieces.
+- **Nothing else a board reads from the index is checked for an amount**: not a member's description, read from its
+  own public profile; not what the index makes from records (a topic, a library's or a map's names); and not the names
+  on the network's own roster wherever a board prints them (a member's card made where a group published no profile, a
+  map's nodes and ties, the group named beside a need). A later version checks them, and reads a long text in pieces.
+- **A map board draws a tie as said by both** where each group published any link to the other, whatever each link
+  says: the index's own record can say that only one side claims it; and a networks board says a group is a member of
+  a network from the group's own record alone, whether or not the network confirms it. A later version draws only a
+  tie and a membership both sides confirm as theirs, and one side's claim as that side's saying.
+- **A library on the leave-off list is left off only by its site's address**, never by its account: the index does not
+  record a library's account, so the check by account never meets one. A later version records it.
+- **The amount check reads a text as written**: it does not take out what cannot be seen first, so a sum written with
+  an invisible character inside it (a zero-width space between its digits, say) is not read as a sum; nor are digits
+  of another script. A later version reads both.
 
 ## 0.4.0
 

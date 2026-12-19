@@ -4,6 +4,55 @@ The engine, published as `@org-os/portals`, with the two packages it needs: `@or
 show) and `@org-os/atproto-core` (reading an account). Their source is in
 [org-os](https://github.com/regen-coordination/org-os-template); this repository is their home and release page.
 
+## 0.4.2
+
+Ties between groups drawn as the network's index says them, one membership rule for every board; a sum hidden by a
+character nobody sees read as a sum; and a group's own amounts kept off its public page if it asks. It installs the
+show rule 0.2.1, released as `show-rule-v0.2.1`; the core stays at 0.1.0.
+
+### Changed on a page
+
+- **Ties between groups are the index's own.** A map board and a networks board drew a tie as said by both wherever
+  each group had published any link to the other, whatever each link said, and a networks board said a group was a
+  member of a network from the group's own record alone. Both now draw from the states the index wrote
+  (`links/state.json`), made by the index's own function, which the engine carries byte for byte: a tie both sides
+  state is drawn as said by both; one that one side states, as that side's saying (on a networks board, "says it is a
+  member (the network does not say so)"); one whose other side could not be read, or that no side states any more, is
+  not drawn. A snapshot without `links/state.json` draws no tie, and the build says so for each map and networks
+  board, by its place: make the snapshot again (`npm run index:snapshot` writes it). Ties and networks are drawn in
+  the roster's order.
+- **The amount check reads a title without what cannot be seen too** (the show rule 0.2.1): a zero-width space, a soft
+  hyphen or any other character the name matcher drops, inside a sum or its currency, hid it. A title is read as
+  written and without them; no title 0.4.1 read as stating an amount is read otherwise.
+- **The shipped sample** (`samples/snapshot`) now holds the link states, and its preview draws its two ties as the
+  index would. Its sha256 changes.
+
+### Added
+
+- **`own_amounts: preview`**, a key at the top of a portal file (its only value): the page's own notes whose titles
+  state an amount are drawn in a preview and left out of a public build, from every board that draws them as the
+  page's own, counted by the board's place, never named. A board naming a collection is read up to 1,000 records, and
+  past them the build says so. Without the key, as before. The group, library and collection starters carry it as a
+  hint line. A need's or an offer's title is a record, not a note: the page's own stay drawn as written.
+- **`networkLinks`**, the index's own function for the states of the links between a network's accounts, exported from
+  `@org-os/portals/sources/index`.
+
+### Fixed
+
+- **The line `new` prints quotes a `--repo` folder** where a shell would read it otherwise (a space, a quote, a dollar
+  sign): run as printed, it builds from the same folder.
+- **`new` with `--repo` says the path it wrote from where it ran** (`wrote <folder>/portals/<name>.yaml: nothing is
+  committed`), where it said the path inside the instance only.
+
+### Known
+
+- **Digits of other scripts** (Arabic-Indic, Devanagari and the like) are not read as digits by the amount check, so a
+  sum written with them is not read as a sum; nor is one with a character inside it that looks blank but is not one
+  the matcher drops (a Braille blank, U+2800, say). Currency words are a closed list.
+- From 0.4.1's Known, still so: look-alike letters, a browser's host names, pages built by 0.3.0 or earlier, what the
+  one gate's design still wants, a calendar's whole address in a refusal, what else a board reads from the index
+  unchecked for an amount, and a library left off by its site only.
+
 ## 0.4.1
 
 The first release since 0.3.0: it holds 0.3.1, 0.3.2 and 0.4.0, below, none of which was released on its own. Four
@@ -95,6 +144,11 @@ changes for a caller of the engine; a portal file changes nothing.
 - **The amount check reads a text as written**: it does not take out what cannot be seen first, so a sum written with
   an invisible character inside it (a zero-width space between its digits, say) is not read as a sum; nor are digits
   of another script. A later version reads both.
+- **A folder whose path holds a space**: the line `new` prints for `--repo` does not quote it; put the folder in
+  quotes before you run the line. Fixed in 0.4.2.
+- **With `--repo`, `new` writes the portal file in the instance's own `portals/` folder**, not in the folder it is run
+  from, and commits nothing. The path it says it wrote, `portals/<name>.yaml`, is inside that instance: the folder
+  named after `--repo` in the line it prints. Fixed in 0.4.2: it says the whole path.
 
 ## 0.4.0
 

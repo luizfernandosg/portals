@@ -10,7 +10,7 @@ reading side. This repository became the portals repository; its history and lin
 
 ## What works today
 
-- **The engine**, released as `@org-os/portals` 0.4.1 (see [CHANGELOG.md](CHANGELOG.md)): a portal file, boards,
+- **The engine**, released as `@org-os/portals` 0.4.2 (see [CHANGELOG.md](CHANGELOG.md)): a portal file, boards,
   sources, five starters, themes, a static build and its own command, `portals`; the same page can be made in a
   browser, and a page can name its own address on any static host. A page from one account builds with the package
   alone, as a preview; a public page needs the organisation's profile record on the account. Its source is in org-os (`packages/portals`) until it moves in.

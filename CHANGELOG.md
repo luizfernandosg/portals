@@ -4,6 +4,63 @@ The engine, published as `@org-os/portals`, with the two packages it needs: `@or
 show) and `@org-os/atproto-core` (reading an account). Their source is in
 [org-os](https://github.com/regen-coordination/org-os-template); this repository is their home and release page.
 
+## 0.4.3
+
+A public page for an account with no organisation's profile, named from its ordinary profile's display name; a name
+drawn without the characters that turn or hide what is around it; and refusals that say what to do. It asks for the
+show rule at 0.2.1, as 0.4.2 did; the core stays at 0.1.0.
+
+### Changed for callers
+
+- **A reader's refusal carries the answer's HTTP status.** The engine's readers (the command's, the browser's) say
+  `status` beside `problem` and `reason` when an answer was not 2xx; nothing draws it. An account reader handed to the
+  engine may say it too: the engine reads it only to tell a profile that is not there (400, 404) from a read that
+  failed.
+- **`portals publish --dry-run` of a file about an account asks that account which profile names it**: one request
+  more, nothing written. Offline, or where the account cannot be read, it fails with a sentence and does not guess. A
+  page named from an ordinary profile needs `--names <file>` for its dry run, as for its build, and the dry run
+  refuses what the build would. After the record it says whether the page is listed in Explore, and why: one line more
+  in its output.
+
+### Changed on a page
+
+- **A public page from an account's ordinary profile.** A page whose account has no organisation's profile is named by
+  the display name of its ordinary profile (`app.bsky.actor.profile`); where the account has both, the organisation's
+  names it, as before. No handle and no description are read. The display name is whatever the account's holder typed:
+  it passes the names list and the amount rule first, and one that holds a listed name or states an amount is not used
+  (refused, the name never said). The build and every page that draws that name say once that the page is named from
+  the ordinary profile. A page of an organisation's account is byte for byte as in 0.4.2.
+- **A name is drawn without the characters that turn or hide what is around it** (direction-turning and control
+  characters; joiners and selectors, which scripts and emoji need, are kept), an organisation's as an ordinary
+  profile's, and so are the members' names an index draws from their own profiles. A name of nothing seen is no name:
+  the roster's name is drawn instead.
+- **Explore lists a page named from an ordinary profile only where its file says `listed: true`.**
+
+### Added
+
+- **The build says when an index uses the older word `connect: false`**: once, by count and never by name, with
+  `connecting: "nobody"` as the word to write. Such an entry is still left off, as in 0.4.2.
+- **A library whose entry carries its account's DID is left off by that DID** as by its site.
+- **Begin from, in a browser**: `@org-os/portals/arrangement` is exported and reaches nothing of Node, and the browser
+  entry gains `ARRANGEMENT_FILE`, `arrangementAddress`, `arrangementText`, `pageOf` and `beginFromText`, which gives a
+  new portal's file begun from another's as text, the same text `beginFrom` writes on disk.
+
+### Fixed
+
+- **The refusal for an account with neither an organisation's profile nor a display name says what to do**: set a
+  display name on the account, or publish an organisation's profile record; `--preview` builds the page without it.
+  The line `new --starter group --account` prints says both ways.
+
+### Known
+
+- **A server that answers a missing profile with a 200 and no record**, against the lexicon, is refused as not read, a
+  preview included; the reference PDS answers 400.
+- **A library is left off by its account only where the network's keeper gave its DID** in the index's list of
+  libraries; one without it is left off by its site's address only.
+- From 0.4.2's Known, still so: other scripts' digits, look-alike letters, a browser's host names, pages built by
+  0.3.0 or earlier, what the one gate's design still wants, a calendar's whole address in a refusal, and what else a
+  board reads from the index unchecked for an amount.
+
 ## 0.4.2
 
 Ties between groups drawn as the network's index says them, one membership rule for every board; a sum hidden by a

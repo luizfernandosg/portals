@@ -8,7 +8,7 @@ already holds, such as an organisation's profile and the notes its [org-os](http
 library published, its reading lists from Semble and its datasets from Matadisco. An organisation running org-os can
 draw more from its own files.
 
-**Status:** 0.4.2, the engine as a package of its own, `@org-os/portals`, usable in a browser; a page can name its own
+**Status:** 0.4.3, the engine as a package of its own, `@org-os/portals`, usable in a browser; a page can name its own
 address on any static host, a library's notes can be drawn by subject, and every file of a build is read for the names
 list before any is written. 0.1.0 was a pre-release: a page begun from some starters did not build in an empty folder. Nothing is hosted from here. [CHANGELOG.md](CHANGELOG.md) says
 what is in each release; [ROADMAP.md](ROADMAP.md) says what comes next.
@@ -16,13 +16,13 @@ what is in each release; [ROADMAP.md](ROADMAP.md) says what comes next.
 ## Quickstart
 
 In an empty folder, with Node 22.13 or later. Until the packages are on npm, they install from this repository's
-release pages: the engine from 0.4.2, the show rule from 0.2.1 (its own release) and the core from 0.1.0:
+release pages: the engine from 0.4.3, the show rule from 0.2.1 (its own release) and the core from 0.1.0:
 
 ```bash
 R=https://github.com/luizfernandosg/portals/releases/download
 npm init -y
 npm install $R/portals-v0.1.0/org-os-atproto-core-0.1.0.tgz $R/show-rule-v0.2.1/org-os-show-rule-0.2.1.tgz \
-  $R/portals-v0.4.2/org-os-portals-0.4.2.tgz
+  $R/portals-v0.4.3/org-os-portals-0.4.3.tgz
 npx portals new our-page --starter group --account <your organisation's DID>
 touch names.txt
 npx portals build our-page --out site --names names.txt --preview
@@ -45,8 +45,10 @@ and in every file of the build, read before any is written (but the package's ow
 file that is not text, which the build's line counts). A page it refuses says which line of the list it met, by its
 number, never its words, and a refused build writes nothing.
 
-**A group's public build** (the same line without `--preview`) needs the organisation's profile record on the account,
-which org-os publishes. Without it, the build says so and points back to `--preview`.
+**A group's public build** (the same line without `--preview`) needs a name on the account: the organisation's profile
+record, which org-os publishes, or else the display name on the account's ordinary profile, checked by the names list
+and the amount rule like every word the page draws. Without either, the build says so, says how to set one, and points
+back to `--preview`.
 
 **The other starters.** Each one's `new` prints its own line:
 

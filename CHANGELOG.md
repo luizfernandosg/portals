@@ -4,6 +4,26 @@ The engine, published as `@org-os/portals`, with the two packages it needs: `@or
 show) and `@org-os/atproto-core` (reading an account). Their source is in
 [org-os](https://github.com/regen-coordination/org-os-template); this repository is their home and release page.
 
+## 0.4.4
+
+It asks for the show rule at 0.3.0, released before it as its own release (`show-rule-v0.3.0`), and exports the one check
+a snapshot is read through. The core stays at 0.1.0.
+
+### Changed for callers
+
+- **It asks for the show rule at 0.3.0**: the engine is tested against its leave-off rule, and installed with 0.2.1 it
+  would not be.
+- **`checkedSnapshot`** is exported from `@org-os/portals/sources/index`: the one check a snapshot folder is read
+  through, which a portal build already used. Every file `snapshot.json` lists is checked against its sum before any is
+  read, only those files are read, and a file that does not match, or a listed path that leaves the folder, is refused
+  in one sentence.
+
+### Changed on a page
+
+- **A leave-off address with a trailing dot on its host is the same address** (`https://example.org./a` is
+  `https://example.org/a`), so a group on the leave-off list under either spelling is left off; a port still counts, as
+  before.
+
 ## 0.4.3
 
 A public page for an account with no organisation's profile, named from its ordinary profile's display name; a name

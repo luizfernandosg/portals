@@ -4,6 +4,23 @@ The engine, published as `@org-os/portals`, with the two packages it needs: `@or
 show) and `@org-os/atproto-core` (reading an account). Their source is in
 [org-os](https://github.com/regen-coordination/org-os-template); this repository is their home and release page.
 
+## 0.4.6
+
+The engine writes the portal's record, the `site.standard.publication` by which readers find a public page on the
+group's own account. It asks for the show rule at 0.3.0 and the core at 0.1.0, as 0.4.5 did.
+
+### Added
+
+- **`portals record <name>`** shows the record, the account it goes to, the server that account's DID document names,
+  and whether it would create or update; nothing is written. **`--apply`** signs in with an app password read from
+  `ATPROTO_APP_PASSWORD` only (never from the file, never printed), writes it, reads it back and closes the session.
+- **The first write** keeps the record's address in the portal's file as `publication:`, added at its end by one rename,
+  and only if the file has not changed since it was read. Later writes change only `url`, `name`, `description` and
+  `preferences.showInDiscover`, keep every other field and name it, and say `unchanged` when nothing differs.
+- **One publication per site:** an update whose record names another address than the file's is refused unless
+  `--moved`. A handle in `about:` counts only where its own https file names a DID and that DID names it back.
+- There is no delete: the README inside the package says how a group deletes its record itself.
+
 ## 0.4.5
 
 For a page that sits inside another site, such as a person's page in a folder of their own site. Nothing changes for a

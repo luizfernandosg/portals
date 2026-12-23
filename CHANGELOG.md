@@ -4,6 +4,32 @@ The engine, published as `@org-os/portals`, with the two packages it needs: `@or
 show) and `@org-os/atproto-core` (reading an account). Their source is in
 [org-os](https://github.com/regen-coordination/org-os-template); this repository is their home and release page.
 
+## 0.4.9
+
+Two boards: Photos, galleries a group made on Grain, and Books, a group's own shelf on Bookhive. It asks for the show
+rule at 0.5.0, which already admits both, and the core at 0.1.0, as 0.4.8 did.
+
+### Added
+
+- **A Photos board** (`kind: photos`): from 1 to 6 galleries by their at:// address; each as a card with its title,
+  description, day and photos with their alt text; pictures read from the account's own server only, cleaned of their
+  metadata, at most 1 MB each and 24 MB a page. A public page shows a gallery only because the group's file named it.
+- **A Books board** (`kind: books`): the portal's own account's books, by status; each with its title, authors, status
+  and cover; never stars, reviews or reading dates. A book marked abandoned is always left out.
+- Both read an account's profile first, read every text as drawn and as written, need a names list; no starter has
+  either.
+
+### Changed on a page
+
+- Every page's stylesheet gains one rule, used only where a Photos board is drawn.
+- The profile check fails closed on Writing, News, Photos and Books; a profile the board's minute ran out on is said as
+  late, once.
+
+### Fixed
+
+- `portals record` leaves no temporary file when writing the portal's file fails; a first write that fails after sign-in
+  says to add `publication:` with the address tried; signing in as another account is refused in one sentence.
+
 ## 0.4.8
 
 Two boards: Writing, posts people wrote in their own tools (standard.site documents), and News, a group's own short

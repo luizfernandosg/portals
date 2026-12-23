@@ -8,21 +8,21 @@ already holds, such as an organisation's profile and the notes its [org-os](http
 library published, its reading lists from Semble and its datasets from Matadisco. An organisation running org-os can
 draw more from its own files.
 
-**Status:** 0.4.8, the engine as a package of its own, `@org-os/portals`, usable in a browser; a page can name its own
+**Status:** 0.4.9, the engine as a package of its own, `@org-os/portals`, usable in a browser; a page can name its own
 address on any static host, a library's notes can be drawn by subject, and every file of a build is read for the names
-list before any is written. A page can draw what people wrote in their own tools (a Writing board) and a group's own short posts (a News board), and every picture a build copies loses its metadata. 0.1.0 was a pre-release: a page begun from some starters did not build in an empty folder. Nothing is hosted from here. [CHANGELOG.md](CHANGELOG.md) says
+list before any is written. A page can draw what people wrote in their own tools (a Writing board) a group's own short posts (a News board), its photo galleries (a Photos board) and its books (a Books board), and every picture a build copies loses its metadata. 0.1.0 was a pre-release: a page begun from some starters did not build in an empty folder. Nothing is hosted from here. [CHANGELOG.md](CHANGELOG.md) says
 what is in each release; [ROADMAP.md](ROADMAP.md) says what comes next.
 
 ## Quickstart
 
 In an empty folder, with Node 22.13 or later. Until the packages are on npm, they install from this repository's
-release pages: the engine from 0.4.8, the show rule from 0.5.0 (its own release) and the core from 0.1.0:
+release pages: the engine from 0.4.9, the show rule from 0.5.0 (its own release) and the core from 0.1.0:
 
 ```bash
 R=https://github.com/luizfernandosg/portals/releases/download
 npm init -y
 npm install $R/portals-v0.1.0/org-os-atproto-core-0.1.0.tgz $R/show-rule-v0.5.0/org-os-show-rule-0.5.0.tgz \
-  $R/portals-v0.4.8/org-os-portals-0.4.8.tgz
+  $R/portals-v0.4.9/org-os-portals-0.4.9.tgz
 npx portals new our-page --starter group --account <your organisation's DID>
 touch names.txt
 npx portals build our-page --out site --names names.txt --preview

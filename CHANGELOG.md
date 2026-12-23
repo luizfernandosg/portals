@@ -4,6 +4,35 @@ The engine, published as `@org-os/portals`, with the two packages it needs: `@or
 show) and `@org-os/atproto-core` (reading an account). Their source is in
 [org-os](https://github.com/regen-coordination/org-os-template); this repository is their home and release page.
 
+## 0.4.8
+
+Two boards: Writing, posts people wrote in their own tools (standard.site documents), and News, a group's own short
+posts (`app.bsky.feed.post`). Every picture a build copies loses its metadata. It asks for the show rule at 0.5.0,
+released before it, which admits these records and reads a longer text for an amount; the core stays at 0.1.0.
+
+There is no 0.4.7 and no show rule 0.4.0: both were built, with the Writing board, and not released, because review
+found the Writing board drew posts from an account that asks not to be shown to people who are not signed in. 0.4.8
+reads that wish; everything else in them is here.
+
+### Added
+
+- **A Writing board** (`kind: writing`): publications by address and accounts by DID or handle, from 1 to 20; each post
+  by its title, description, day, tags, link, publication and a writer's handle verified both ways; verified by the
+  publication's well-known file or the post's own page, or marked *not verified*.
+- **A News board** (`kind: news`): from 1 to 5 accounts; each post as a card with its text, day, pictures with their
+  alt and an outside link's title. Replies, quotes, mentions, links to other accounts, reposts and self-labelled posts
+  are left out and counted; never a count of likes.
+- Both read an account's profile first and draw nothing of one that asks not to be shown to people who are not signed
+  in; both need a names list; no starter has either.
+
+### Changed on a page
+
+- **Pictures lose their metadata**: EXIF, XMP, comments, text chunks and ICC profiles are taken out of JPEG, PNG, WebP
+  and GIF; an AVIF, or a picture that cannot be cleaned, is not carried. An SVG is carried as written.
+- **The names list and the amount rule read every text as written and as a browser shows it**, on every board.
+- **The amount rule reads long texts** (a post, a description) by the show rule's `statesAmountInText`.
+- A profile read that fails other than "not there" is "could not be read", and nothing of the account is drawn.
+
 ## 0.4.6
 
 The engine writes the portal's record, the `site.standard.publication` by which readers find a public page on the

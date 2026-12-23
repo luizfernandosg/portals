@@ -4,6 +4,29 @@ The engine, published as `@org-os/portals`, with the two packages it needs: `@or
 show) and `@org-os/atproto-core` (reading an account). Their source is in
 [org-os](https://github.com/regen-coordination/org-os-template); this repository is their home and release page.
 
+## 0.4.5
+
+For a page that sits inside another site, such as a person's page in a folder of their own site. Nothing changes for a
+file that uses none of it, but the generator line and the stylesheets' bytes. It asks for the show rule at 0.3.0 and the
+core at 0.1.0, as 0.4.4 did.
+
+### Changed on a page
+
+- **`workings: false`** at the top of a portal file leaves off what shows how the page is made: each board's switch
+  between drawings, the line saying where it reads from, and the foot. Each board draws its one drawing, with everything
+  it holds. Unset or `true`, they are drawn.
+- **The stylesheets a build ships carry no comments**, and the package's own sheets ship without them too. Pages built
+  by 0.4.4 or earlier carry the engine's design notes in their stylesheets: build them again.
+- **A list item may link an email:** its `href` may be `mailto:` and one address, with nothing after it. Any other scheme
+  is still refused, and a page that was read keeps an `https://` address.
+- **A public page's head names the version that made it:** `<meta name="generator" content="portals 0.4.5" />`.
+
+### Added
+
+- **`portals build <name> --out <folder> --under-path`** builds for a path under a host: no `_headers` and no
+  `robots.txt`, which a server reads only at a domain's root, and the page as `index.html` alone, with no copy as
+  `portal.html`. A file whose `publication` is kept at a domain's root is refused with it.
+
 ## 0.4.4
 
 It asks for the show rule at 0.3.0, released before it as its own release (`show-rule-v0.3.0`), and exports the one check

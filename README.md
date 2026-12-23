@@ -8,7 +8,7 @@ already holds, such as an organisation's profile and the notes its [org-os](http
 library published, its reading lists from Semble and its datasets from Matadisco. An organisation running org-os can
 draw more from its own files.
 
-**Status:** 0.4.4, the engine as a package of its own, `@org-os/portals`, usable in a browser; a page can name its own
+**Status:** 0.4.5, the engine as a package of its own, `@org-os/portals`, usable in a browser; a page can name its own
 address on any static host, a library's notes can be drawn by subject, and every file of a build is read for the names
 list before any is written. 0.1.0 was a pre-release: a page begun from some starters did not build in an empty folder. Nothing is hosted from here. [CHANGELOG.md](CHANGELOG.md) says
 what is in each release; [ROADMAP.md](ROADMAP.md) says what comes next.
@@ -16,13 +16,13 @@ what is in each release; [ROADMAP.md](ROADMAP.md) says what comes next.
 ## Quickstart
 
 In an empty folder, with Node 22.13 or later. Until the packages are on npm, they install from this repository's
-release pages: the engine from 0.4.4, the show rule from 0.3.0 (its own release) and the core from 0.1.0:
+release pages: the engine from 0.4.5, the show rule from 0.3.0 (its own release) and the core from 0.1.0:
 
 ```bash
 R=https://github.com/luizfernandosg/portals/releases/download
 npm init -y
 npm install $R/portals-v0.1.0/org-os-atproto-core-0.1.0.tgz $R/show-rule-v0.3.0/org-os-show-rule-0.3.0.tgz \
-  $R/portals-v0.4.4/org-os-portals-0.4.4.tgz
+  $R/portals-v0.4.5/org-os-portals-0.4.5.tgz
 npx portals new our-page --starter group --account <your organisation's DID>
 touch names.txt
 npx portals build our-page --out site --names names.txt --preview
